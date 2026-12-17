@@ -399,7 +399,7 @@ export default function ParentHomePage() {
             </ul>
           </div>
           <div style={{ background: PAPER }} className="p-8 md:p-12">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-black/50">ITS <span className="gb-word">GoBrain</span> – Etap 1</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-black/50"><span className="gb-word">ITS</span> <span className="gb-word">GoBrain</span> – Etap 1</p>
             <p style={serif} className="mt-4 text-7xl md:text-8xl">{gb(formatPrice("its-etap1"))}</p>
             <div className="mt-8"><Cta href={AUTOMATER_PRODUCTS.itsEtap1}>Rozpocznij Etap 1</Cta></div>
             <p className="mt-4 text-sm text-black/55">Kod aktywacyjny przychodzi e-mailem po opłaceniu zamówienia.</p>

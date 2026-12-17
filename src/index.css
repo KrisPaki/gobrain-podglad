@@ -406,3 +406,7 @@ details > summary { transition: color .2s; }
 }
 /* obok szeryfowych nagłówków Inter wygląda na większy – lekko zmniejszamy */
 .mix h1 .gb-word, .mix h2 .gb-word, .mix-display .gb-word { font-size: 0.86em; letter-spacing: -0.03em; }
+/* w drobnych napisach wersalikami (nadtytuły, podpis pod logo) bez zmiany grubości i odstępów */
+.uppercase .gb-word, .eyebrow .gb-word, .tracking-widest .gb-word { font-weight: inherit; letter-spacing: inherit; font-size: inherit; }
+/* odręczny podtytuł (Caveat) – nazwa nieco mniejsza */
+.mix-hand .gb-word { font-size: 0.8em; }

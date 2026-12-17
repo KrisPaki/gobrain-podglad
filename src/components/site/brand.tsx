@@ -1,15 +1,15 @@
-// Nazwa „GoBrain” w tekstach zawsze czcionką znaku (jak w nagłówku i stopce).
+// Nazwy marki w tekstach zawsze czcionką znaku (jak w nagłówku i stopce):
+// „GoBrain”, „ITS” (także „ITS GoBrain …” jako całość) i „Interaktywny Trening (Słuchowy)”.
 // gb("Zobacz jak działa GoBrain") → „Zobacz jak działa <span class="gb-word">GoBrain</span>”.
-// W eksporcie do WordPressa (znaczniki __GB_COPY_) tekst zostaje bez zmian.
+// W eksporcie do WordPressa (znaczniki __GB_) tekst zostaje bez zmian.
 import { Fragment, type ReactNode } from "react";
 
+export const BRAND_RE = /(ITS GoBrain(?: Pro & School| Pro| School| Preschool)?|GoBrain|Interaktywny Trening(?: Słuchowy)?|\bITS\b)/g;
+
 export function gb(text: ReactNode): ReactNode {
-  if (typeof text !== "string" || !text.includes("GoBrain") || text.includes("__GB_")) return text;
-  const parts = text.split("GoBrain");
-  return parts.map((p, i) => (
-    <Fragment key={i}>
-      {p}
-      {i < parts.length - 1 && <span className="gb-word">GoBrain</span>}
-    </Fragment>
-  ));
+  if (typeof text !== "string" || text.includes("__GB_")) return text;
+  BRAND_RE.lastIndex = 0;
+  if (!BRAND_RE.test(text)) return text;
+  const parts = text.split(BRAND_RE); // nieparzyste indeksy = nazwy marki
+  return parts.map((p, i) => (i % 2 ? <span key={i} className="gb-word">{p}</span> : p ? <Fragment key={i}>{p}</Fragment> : null));
 }
