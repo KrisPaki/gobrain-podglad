@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
 };
 const staggerContainer: Variants = {
     hidden: { opacity: 0 },
@@ -25,10 +25,10 @@ export default function PomocPage() {
       <div className="pt-16">
 
         {/* Hero */}
-        <section className="py-16 md:py-24 bg-card/40 border-b border-border">
+        <section className="py-16 md:py-28 bg-slate-50/80 bg-glow">
           <div className="container mx-auto px-4 max-w-3xl text-center">
             <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
-              <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
+              <motion.div variants={fadeInUp} className="eyebrow">
                 <MessageSquare className="w-4 h-4"/>
                 <span>{cmsText("pages/PomocPage.tsx", "67ffea6b29dd3a", "Centrum pomocy")}</span>
               </motion.div>
@@ -41,7 +41,7 @@ export default function PomocPage() {
         </section>
 
         {/* Contact methods + form */}
-        <section className="py-16 bg-background">
+        <section className="py-16 md:py-28 bg-white">
           <div className="container mx-auto px-4 max-w-5xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-1 lg:grid-cols-2 gap-12">
 
@@ -50,7 +50,7 @@ export default function PomocPage() {
                 <h2 className="text-2xl font-bold text-foreground mb-8">{cmsText("pages/PomocPage.tsx", "32536220b8b725", "Dane kontaktowe")}</h2>
 
                 <div className="space-y-5 mb-10">
-                  <a href="tel:+48608650435" className="flex items-center gap-4 p-5 rounded-2xl border border-border bg-card hover:border-primary hover:shadow-md transition-all group">
+                  <a href="tel:+48608650435" className="flex items-center gap-4 p-5 rounded-3xl ring-1 ring-slate-200/80 bg-white shadow-sm lift hover:border-primary hover:shadow-md transition-all group">
                     <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                       <Phone className="w-5 h-5 text-primary"/>
                     </div>
@@ -59,7 +59,7 @@ export default function PomocPage() {
                       <p className="font-semibold text-foreground text-lg">{cmsText("pages/PomocPage.tsx", "83d60a270b12dc", "608 650 435")}</p>
                     </div>
                   </a>
-                  <a href="tel:+48572557326" className="flex items-center gap-4 p-5 rounded-2xl border border-border bg-card hover:border-primary hover:shadow-md transition-all group">
+                  <a href="tel:+48572557326" className="flex items-center gap-4 p-5 rounded-3xl ring-1 ring-slate-200/80 bg-white shadow-sm lift hover:border-primary hover:shadow-md transition-all group">
                     <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                       <Phone className="w-5 h-5 text-primary"/>
                     </div>
@@ -69,7 +69,7 @@ export default function PomocPage() {
                     </div>
                   </a>
 
-                  <a href="mailto:gobrainterapeuta@gmail.com" className="flex items-center gap-4 p-5 rounded-2xl border border-border bg-card hover:border-primary hover:shadow-md transition-all group">
+                  <a href="mailto:gobrainterapeuta@gmail.com" className="flex items-center gap-4 p-5 rounded-3xl ring-1 ring-slate-200/80 bg-white shadow-sm lift hover:border-primary hover:shadow-md transition-all group">
                     <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                       <Mail className="w-5 h-5 text-primary"/>
                     </div>
@@ -79,7 +79,7 @@ export default function PomocPage() {
                     </div>
                   </a>
 
-                  <a href="https://www.facebook.com/gobrainpl" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-5 rounded-2xl border border-border bg-card hover:border-primary hover:shadow-md transition-all group">
+                  <a href="https://www.facebook.com/gobrainpl" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-5 rounded-3xl ring-1 ring-slate-200/80 bg-white shadow-sm lift hover:border-primary hover:shadow-md transition-all group">
                     <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                       <Facebook className="w-5 h-5 text-primary"/>
                     </div>
@@ -155,7 +155,7 @@ export default function PomocPage() {
         </section>
 
         {/* Technical support */}
-        <section className="py-16 bg-card border-t border-border">
+        <section className="py-16 md:py-28 bg-slate-50/80 bg-glow">
           <div className="container mx-auto px-4 max-w-4xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <motion.div variants={fadeInUp} className="bg-background rounded-2xl border border-border p-6">

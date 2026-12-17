@@ -17,7 +17,7 @@ import childSuccessImg from "@/assets/DSC01020.jpg";
 import therapistOfficeImg from "@/assets/therapist-office.webp";
 const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
 };
 const staggerContainer: Variants = {
     hidden: { opacity: 0 },
@@ -43,7 +43,7 @@ function AnimatedBar({ label, before, after, color, barColor, delay = 0 }: {
       </div>
       <div className="relative h-5 bg-muted rounded-full overflow-hidden">
         <div className="absolute left-0 top-0 h-full bg-muted-foreground/30 rounded-full" style={{ width: `${before}%` }}/>
-        <motion.div className={`absolute left-0 top-0 h-full rounded-full ${barColor}`} initial={{ width: 0 }} animate={{ width: inView ? `${after}%` : 0 }} transition={{ duration: 1.2, ease: "easeOut", delay: inView ? delay + 0.1 : 0 }}/>
+        <motion.div className={`absolute left-0 top-0 h-full rounded-full ${barColor}`} initial={{ width: 0 }} animate={{ width: inView ? `${after}%` : 0 }} transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: inView ? delay + 0.1 : 0 }}/>
         <div className="absolute inset-0 flex items-center justify-end pr-2">
           <motion.span className="text-[10px] font-black text-white drop-shadow" initial={{ opacity: 0 }} animate={{ opacity: inView ? 1 : 0 }} transition={{ duration: 0.3, delay: 0.8 }}>{cmsText("pages/StrefaTerapeutyPage.tsx", "dc8f805e2b5d3c", "+")}{after - before}{cmsText("pages/StrefaTerapeutyPage.tsx", "de362e9dd1fc95", "%")}</motion.span>
         </div>
@@ -118,10 +118,10 @@ export default function StrefaTerapeutyPage() {
       <div className="pt-16">
 
         {/* ─── HERO ─── */}
-        <section className="relative py-20 md:py-28 overflow-hidden bg-primary text-white">
+        <section className="relative py-20 md:py-28 overflow-hidden bg-navy text-white grain">
           <div className="absolute inset-0">
             <img src={therapistPortraitHeroImg} srcSet={withBase(withBase("/wp-content/themes/gobrain-faithful/dist/img/therapist-portrait-hero-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/therapist-portrait-hero-1280w.webp 1280w"))} sizes="100vw" alt="Terapeutka logopedka pracuje z platformą interaktywnego treningu słuchowego GoBrain" className="w-full h-full object-cover opacity-60" style={{ objectPosition: "100% 15%" }} fetchPriority="high" decoding="async"/>
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/40 to-primary/10"/>
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0a1a3a] via-[#0a1a3a]/70 to-[#0a1a3a]/15"/>
           </div>
 
           {/* Floating icons */}
@@ -135,7 +135,7 @@ export default function StrefaTerapeutyPage() {
 
           <div className="relative z-10 container mx-auto px-4 max-w-5xl">
             <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="max-w-3xl">
-              <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white text-sm font-medium mb-6 border border-white/20">
+              <motion.div variants={fadeInUp} className="eyebrow eyebrow-light">
                 <ClipboardList className="w-4 h-4"/>
                 <span>{'Dla terapeutów: logopedów, pedagogów, psychologów'}</span>
               </motion.div>
@@ -184,7 +184,7 @@ export default function StrefaTerapeutyPage() {
         </section>
 
         {/* ─── STATS ─── */}
-        <section className="py-12 bg-primary">
+        <section className="py-12 bg-navy text-white">
           <div className="container mx-auto px-4">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-primary-foreground">
               {[
@@ -204,14 +204,14 @@ export default function StrefaTerapeutyPage() {
 
         <div id="platforma" className="scroll-mt-20" />
         {/* ─── VIDEO ─── */}
-        <section className="py-16 md:py-20 bg-background">
+        <section className="py-16 md:py-20 bg-white">
           <div className="container mx-auto px-4 max-w-5xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="text-center mb-10">
-              <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+              <motion.div variants={fadeInUp} className="eyebrow">
                 <span>{cmsText("pages/StrefaTerapeutyPage.tsx", "b132f869825e3b", "\u25B6")}</span>
                 <span>{cmsText("pages/StrefaTerapeutyPage.tsx", "bf85c0dd581d16", "Zobacz platform\u0119 w dzia\u0142aniu")}</span>
               </motion.div>
-              <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold text-foreground mb-4">{cmsText("pages/StrefaTerapeutyPage.tsx", "9d37afc9cb8560", "Platforma TERAPEUTA \u2014 prezentacja")}</motion.h2>
+              <motion.h2 variants={fadeInUp} className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-4">{cmsText("pages/StrefaTerapeutyPage.tsx", "9d37afc9cb8560", "Platforma TERAPEUTA \u2014 prezentacja")}</motion.h2>
               <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">{cmsText("pages/StrefaTerapeutyPage.tsx", "a23801228ab391", "Obejrzyj jak wygl\u0105da praca z platform\u0105 \u2014 od diagnozy, przez sesje treningowe, a\u017C po raporty wynik\u00F3w.")}</motion.p>
             </motion.div>
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="rounded-3xl overflow-hidden shadow-2xl bg-black">
@@ -222,14 +222,14 @@ export default function StrefaTerapeutyPage() {
         </section>
 
         {/* ─── BEFORE / AFTER ─── */}
-        <section className="py-24 bg-background">
+        <section className="py-24 md:py-32 bg-white">
           <div className="container mx-auto px-4 max-w-6xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-16">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-100 text-green-700 text-sm font-medium mb-4">
+              <div className="eyebrow !text-emerald-600">
                 <TrendingUp className="w-4 h-4"/>
                 <span>{cmsText("pages/StrefaTerapeutyPage.tsx", "f8e3be7e8583f2", "Wyniki treningu")}</span>
               </div>
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{cmsText("pages/StrefaTerapeutyPage.tsx", "cbc7ce7fd50384", "Por\u00F3wnanie wynik\u00F3w: przed i po terapii")}</h2>
+              <h2 className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-4">{cmsText("pages/StrefaTerapeutyPage.tsx", "cbc7ce7fd50384", "Por\u00F3wnanie wynik\u00F3w: przed i po terapii")}</h2>
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto">{cmsText("pages/StrefaTerapeutyPage.tsx", "0a7f4075b8f30b", "Platforma TERAPEUTA automatycznie generuje por\u00F3wnanie PreTest i PostTest. Poka\u017C rodzicom mierzalny post\u0119p dziecka.")}</p>
             </motion.div>
 
@@ -289,10 +289,10 @@ export default function StrefaTerapeutyPage() {
         </section>
 
         {/* ─── WORKFLOW ─── */}
-        <section className="py-24 bg-card border-y border-border">
+        <section className="py-24 md:py-32 bg-slate-50/80 bg-glow">
           <div className="container mx-auto px-4 max-w-6xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{cmsText("pages/StrefaTerapeutyPage.tsx", "86e3014a6ce4f8", "Jak dzia\u0142a platforma?")}</h2>
+              <h2 className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-4">{cmsText("pages/StrefaTerapeutyPage.tsx", "86e3014a6ce4f8", "Jak dzia\u0142a platforma?")}</h2>
               <p className="text-xl text-muted-foreground">{cmsText("pages/StrefaTerapeutyPage.tsx", "7cac14114b0fc8", "Cztery etapy do mierzalnych wynik\u00F3w")}</p>
             </motion.div>
 
@@ -423,10 +423,10 @@ export default function StrefaTerapeutyPage() {
         </section>
 
         {/* ─── FEATURES ─── */}
-        <section className="py-20 bg-background">
+        <section className="py-20 md:py-28 bg-white">
           <div className="container mx-auto px-4 max-w-5xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{cmsText("pages/StrefaTerapeutyPage.tsx", "c7c1ea343a88fe", "Co zawiera Platforma TERAPEUTA?")}</h2>
+              <h2 className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-4">{cmsText("pages/StrefaTerapeutyPage.tsx", "c7c1ea343a88fe", "Co zawiera Platforma TERAPEUTA?")}</h2>
               <p className="text-lg text-muted-foreground">{cmsText("pages/StrefaTerapeutyPage.tsx", "24bfe68cb432b1", "Kompletny zestaw diagnostyczny i monitoruj\u0105cy dla profesjonalist\u00F3w")}</p>
             </motion.div>
 
@@ -478,7 +478,7 @@ export default function StrefaTerapeutyPage() {
         </section>
 
         {/* ─── TESTIMONIAL strip ─── */}
-        <section className="py-16 bg-primary/5 border-y border-primary/10">
+        <section className="py-16 md:py-28 bg-primary/5 border-y border-primary/10">
           <div className="container mx-auto px-4 max-w-5xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[
@@ -509,7 +509,7 @@ export default function StrefaTerapeutyPage() {
         </section>
 
         {/* ─── SYSTEM REQUIREMENTS ─── */}
-        <section className="py-20 bg-card border-y border-border">
+        <section className="py-20 md:py-28 bg-slate-50/80 bg-glow">
           <div className="container mx-auto px-4 max-w-3xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-12">
               <h2 className="text-3xl font-bold text-foreground mb-4">{cmsText("pages/StrefaTerapeutyPage.tsx", "a186ac07b21051", "Wymagania systemowe")}</h2>
@@ -565,7 +565,7 @@ export default function StrefaTerapeutyPage() {
         </section>
 
         {/* ─── PROVIDER CTA ─── */}
-        <section className="py-20 bg-background">
+        <section className="py-20 md:py-28 bg-white">
           <div className="container mx-auto px-4 max-w-4xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="rounded-3xl bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/20 p-8 md:p-12">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
@@ -573,7 +573,7 @@ export default function StrefaTerapeutyPage() {
                   <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-6">
                     <GraduationCap className="w-7 h-7 text-primary"/>
                   </div>
-                  <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{cmsText("pages/StrefaTerapeutyPage.tsx", "93a2b97b3f56a1", "Do\u0142\u0105cz do sieci")}<br />{cmsText("pages/StrefaTerapeutyPage.tsx", "3c485ea4f5e18f", "Provider\u00F3w GoBrain")}</h2>
+                  <h2 className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-4">{cmsText("pages/StrefaTerapeutyPage.tsx", "93a2b97b3f56a1", "Do\u0142\u0105cz do sieci")}<br />{cmsText("pages/StrefaTerapeutyPage.tsx", "3c485ea4f5e18f", "Provider\u00F3w GoBrain")}</h2>
                   <p className="text-lg text-muted-foreground mb-4 leading-relaxed">{cmsText("pages/StrefaTerapeutyPage.tsx", "581b92db545329", "Kup Platform\u0119, uko\u0144cz szkolenie certyfikacyjne i zyskaj tytu\u0142 ")}<strong className="text-foreground">{cmsText("pages/StrefaTerapeutyPage.tsx", "8dbb594727561e", "Providera GoBrain")}</strong>{cmsText("pages/StrefaTerapeutyPage.tsx", "fe29a7db6c7649", ". Trafiasz na map\u0119 terapeut\u00F3w w ca\u0142ej Polsce.")}</p>
                   <div className="flex flex-col sm:flex-row gap-4">
                     <Button size="lg" className="h-12 px-8" asChild>

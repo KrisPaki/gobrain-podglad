@@ -368,3 +368,4 @@ details > summary { transition: color .2s; }
   html { scroll-behavior: auto; }
   .lift:hover { transform: none; }
 }
+.grain { position: relative; isolation: isolate; }

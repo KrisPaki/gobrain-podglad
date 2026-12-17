@@ -10,7 +10,7 @@ import childrenClassroomImg from "@/assets/children-classroom.webp";
 import { programsByCategory, programs } from "@/data/programyData";
 const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
 };
 const staggerContainer: Variants = {
     hidden: { opacity: 0 },
@@ -86,7 +86,7 @@ export default function ProgramyEdukacyjnePage() {
         <script type="application/ld+json">{JSON.stringify(programsSchema)}</script>
       </Helmet>
       {/* Hero */}
-      <section className="py-20 md:py-28 bg-gradient-to-br from-purple-50 via-white to-blue-50 border-b border-border">
+      <section className="py-20 md:py-28 bg-gradient-to-br from-purple-50 via-white to-blue-50">
         <div className="container mx-auto px-4 max-w-5xl">
           <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="text-center">
             <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-sm font-medium mb-6">
@@ -128,7 +128,7 @@ export default function ProgramyEdukacyjnePage() {
         </div>
       </section>
       {/* Games catalog */}
-      <section className="py-16 md:py-24">
+      <section className="py-16 md:py-28">
         <div className="container mx-auto px-4 max-w-6xl">
 
           {/* Zabawy logopedyczne */}
@@ -146,7 +146,7 @@ export default function ProgramyEdukacyjnePage() {
         </div>
       </section>
       {/* How to use */}
-      <section className="py-16 bg-card/40 border-y border-border">
+      <section className="py-16 md:py-28 bg-slate-50/80 bg-glow">
         <div className="container mx-auto px-4 max-w-5xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="text-center mb-12">
             <motion.h2 variants={fadeInUp} className="text-3xl font-bold text-foreground mb-3">{cmsText("pages/ProgramyEdukacyjnePage.tsx", "ab223cfdf83319", "Jak korzysta\u0107 z program\u00F3w?")}</motion.h2>
@@ -183,7 +183,7 @@ export default function ProgramyEdukacyjnePage() {
         </div>
       </section>
       {/* Image + description */}
-      <section className="py-16 md:py-24 bg-background">
+      <section className="py-16 md:py-28 bg-white">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="rounded-3xl overflow-hidden shadow-2xl">
@@ -217,7 +217,7 @@ export default function ProgramyEdukacyjnePage() {
       <section className="py-16 md:py-20 bg-purple-600">
         <div className="container mx-auto px-4 max-w-3xl text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer}>
-            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold text-white mb-4">{cmsText("pages/ProgramyEdukacyjnePage.tsx", "7485019c71c9de", "Masz pytania o programy?")}</motion.h2>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-white mb-4">{cmsText("pages/ProgramyEdukacyjnePage.tsx", "7485019c71c9de", "Masz pytania o programy?")}</motion.h2>
             <motion.p variants={fadeInUp} className="text-white/80 text-lg mb-8">{cmsText("pages/ProgramyEdukacyjnePage.tsx", "f446d0a4f415e0", "Skontaktuj si\u0119 z nami \u2014 ch\u0119tnie doradzamy w wyborze odpowiednich program\u00F3w dla dziecka lub gabinetu.")}</motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" variant="secondary" className="h-13 px-8 text-base font-semibold" asChild>

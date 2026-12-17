@@ -14,7 +14,7 @@ import therapistDashboardImg from "@/assets/therapist-dashboard.webp";
 import childTabletGame1Img from "@/assets/child-tablet-game1.jpg";
 const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
 };
 const staggerContainer: Variants = {
     hidden: { opacity: 0 },
@@ -149,7 +149,7 @@ export default function ItsSchoolPage() {
       </section>
 
       {/* ─── DLA KOGO: PRECYZYJNE GRUPY DOCELOWE (PREMIUM KAFELKI) ─── */}
-      <section className="py-20 md:py-28 bg-card/50 border-b border-border">
+      <section className="py-20 md:py-28 bg-slate-50/80 bg-glow">
         <div className="container mx-auto px-4 max-w-6xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="text-center mb-16 max-w-3xl mx-auto">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
@@ -210,7 +210,7 @@ export default function ItsSchoolPage() {
                 desc: "Wieloaspektowa diagnoza i trening słuchowy dla rejonu. Jedna opłata roczna pokrywa wszystkich specjalistów i pacjentów w placówce.",
                 bullets: ["1 licencja = wszyscy specjaliści", "Brak limitów stanowiskowych", "Faktura VAT na placówkę"],
             },
-        ].map((item, idx) => (<motion.div key={idx} variants={fadeInUp} className="bg-card border border-border rounded-3xl p-7 shadow-sm hover:shadow-xl hover:border-teal-300 transition-all flex flex-col justify-between">
+        ].map((item, idx) => (<motion.div key={idx} variants={fadeInUp} className="bg-white ring-1 ring-slate-200/80 rounded-3xl shadow-sm p-7 shadow-sm hover:shadow-xl hover:border-teal-300 transition-all flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-5">
                     <div className={`w-12 h-12 rounded-2xl ${item.color} border flex items-center justify-center`}>
@@ -235,14 +235,14 @@ export default function ItsSchoolPage() {
       </section>
 
       {/* ─── CO ZAWIERA LICENCJA PRE & SCHOOL (3 KONTENERY W TYM BONUS TERAPEUTA 799 ZŁ) ─── */}
-      <section className="py-20 bg-background border-b border-border">
+      <section className="py-20 md:py-28 bg-white">
         <div className="container mx-auto px-4 max-w-6xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="text-center mb-14">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold uppercase tracking-wider mb-3">
               <Gift className="w-4 h-4 text-teal-600"/>
               <span>{cmsText("pages/ItsSchoolPage.tsx", "dfe8892f4762d8", "Platforma Terapeuta o warto\u015Bci {cena:terapeuta} w cenie licencji")}</span>
             </div>
-            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-extrabold text-foreground mb-3">{cmsText("pages/ItsSchoolPage.tsx", "ca88b89e6fd887", "Co dok\u0142adnie zawiera licencja ")}<span className="whitespace-nowrap text-teal-600">{cmsText("pages/ItsSchoolPage.tsx", "0abbb3dce3cb5a", "Pre & School")}</span>{cmsText("pages/ItsSchoolPage.tsx", "e6683ad13d11ff", "?")}</motion.h2>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-3">{cmsText("pages/ItsSchoolPage.tsx", "ca88b89e6fd887", "Co dok\u0142adnie zawiera licencja ")}<span className="whitespace-nowrap text-teal-600">{cmsText("pages/ItsSchoolPage.tsx", "0abbb3dce3cb5a", "Pre & School")}</span>{cmsText("pages/ItsSchoolPage.tsx", "e6683ad13d11ff", "?")}</motion.h2>
             <motion.p variants={fadeInUp} className="text-base text-muted-foreground max-w-2xl mx-auto">{cmsText("pages/ItsSchoolPage.tsx", "0659df0146990f", "Wszystko, czego potrzebuje nowoczesny gabinet, przedszkole lub szko\u0142a \u2014 w\u0142\u0105cznie z pe\u0142n\u0105 licencj\u0105 terapeutyczn\u0105 w pakiecie.")}</motion.p>
           </motion.div>
 
@@ -368,14 +368,14 @@ export default function ItsSchoolPage() {
       </section>
 
       {/* ─── PANEL TERAPEUTY & DANE KLINICZNE (NOWOCZESNY DASHBOARD SHOWCASE) ─── */}
-      <section className="py-20 bg-card/40 border-y border-border">
+      <section className="py-20 md:py-28 bg-slate-50/80 bg-glow">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="lg:col-span-6 order-2 lg:order-1">
               <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
                 <BarChart3 className="w-4 h-4 text-teal-600"/>{cmsText("pages/ItsSchoolPage.tsx", "657a8664109ef8", "Panel Diagnostyczny Terapeuty")}</motion.div>
-              <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-extrabold text-foreground tracking-tight mb-4">{cmsText("pages/ItsSchoolPage.tsx", "22f575b8474d59", "Pe\u0142ny wgl\u0105d w post\u0119py ka\u017Cdego dziecka")}</motion.h2>
+              <motion.h2 variants={fadeInUp} className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-4">{cmsText("pages/ItsSchoolPage.tsx", "22f575b8474d59", "Pe\u0142ny wgl\u0105d w post\u0119py ka\u017Cdego dziecka")}</motion.h2>
               <motion.p variants={fadeInUp} className="text-muted-foreground text-base leading-relaxed mb-6">{cmsText("pages/ItsSchoolPage.tsx", "8c5bbb28f78405", "Intuicyjny pulpit w chmurze pozwala b\u0142yskawicznie monitorowa\u0107 wyniki prowadzonych terapii. Masz dost\u0119p do dok\u0142adnej historii sesji, czasu reakcji i procentowej skuteczno\u015Bci r\u00F3\u017Cnicowania bod\u017Ac\u00F3w s\u0142uchowych.")}</motion.p>
 
               {/* 4 konkretne metryki wartości */}
@@ -409,7 +409,7 @@ export default function ItsSchoolPage() {
       </section>
 
       {/* ─── SUPER ZALETA: ROZWINIĘCIE PROGRAMÓW EDUKACYJNYCH I LOGOPEDYCZNYCH ─── */}
-      <section className="py-20 md:py-28 bg-gradient-to-b from-background via-teal-50/20 to-background border-b border-border">
+      <section className="py-20 md:py-28 bg-gradient-to-b from-background via-teal-50/20 to-background">
         <div className="container mx-auto px-4 max-w-6xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="text-center mb-16 max-w-3xl mx-auto">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200 shadow-sm">
@@ -424,7 +424,7 @@ export default function ItsSchoolPage() {
           {/* Pełny pakiet 6 modułów w nowoczesnej siatce 3x2 */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
             {/* Moduł 1: Zabawy z Głoskami & Słuch Fonemowy */}
-            <motion.div variants={fadeInUp} className="rounded-3xl bg-card border-2 border-teal-100 p-7 shadow-sm hover:shadow-xl hover:border-teal-300 transition-all flex flex-col justify-between">
+            <motion.div variants={fadeInUp} className="rounded-3xl bg-white border border-teal-100 p-7 shadow-sm lift hover:shadow-xl hover:border-teal-300 transition-all flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-5">
                   <div className="w-12 h-12 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center shadow-sm">
@@ -459,7 +459,7 @@ export default function ItsSchoolPage() {
             </motion.div>
 
             {/* Moduł 2: Zabawy z Literkami */}
-            <motion.div variants={fadeInUp} className="rounded-3xl bg-card border-2 border-blue-100 p-7 shadow-sm hover:shadow-xl hover:border-blue-300 transition-all flex flex-col justify-between">
+            <motion.div variants={fadeInUp} className="rounded-3xl bg-white border border-blue-100 p-7 shadow-sm lift hover:shadow-xl hover:border-blue-300 transition-all flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-5">
                   <div className="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center shadow-sm">
@@ -494,7 +494,7 @@ export default function ItsSchoolPage() {
             </motion.div>
 
             {/* Moduł 3: Wsparcie Nauki Czytania */}
-            <motion.div variants={fadeInUp} className="rounded-3xl bg-card border-2 border-emerald-100 p-7 shadow-sm hover:shadow-xl hover:border-emerald-300 transition-all flex flex-col justify-between">
+            <motion.div variants={fadeInUp} className="rounded-3xl bg-white border border-emerald-100 p-7 shadow-sm lift hover:shadow-xl hover:border-emerald-300 transition-all flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-5">
                   <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shadow-sm">
@@ -529,7 +529,7 @@ export default function ItsSchoolPage() {
             </motion.div>
 
             {/* Moduł 4: Zabawy na Pamięć & Koncentrację */}
-            <motion.div variants={fadeInUp} className="rounded-3xl bg-card border-2 border-purple-100 p-7 shadow-sm hover:shadow-xl hover:border-purple-300 transition-all flex flex-col justify-between">
+            <motion.div variants={fadeInUp} className="rounded-3xl bg-white border border-purple-100 p-7 shadow-sm lift hover:shadow-xl hover:border-purple-300 transition-all flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-5">
                   <div className="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center shadow-sm">
@@ -564,7 +564,7 @@ export default function ItsSchoolPage() {
             </motion.div>
 
             {/* Moduł 5: Kreatywne BRZDĄC */}
-            <motion.div variants={fadeInUp} className="rounded-3xl bg-card border-2 border-amber-100 p-7 shadow-sm hover:shadow-xl hover:border-amber-300 transition-all flex flex-col justify-between">
+            <motion.div variants={fadeInUp} className="rounded-3xl bg-white border border-amber-100 p-7 shadow-sm lift hover:shadow-xl hover:border-amber-300 transition-all flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-5">
                   <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center shadow-sm">
@@ -599,7 +599,7 @@ export default function ItsSchoolPage() {
             </motion.div>
 
             {/* Moduł 6: Zabawy z Małą Matematyką & Logika */}
-            <motion.div variants={fadeInUp} className="rounded-3xl bg-card border-2 border-rose-100 p-7 shadow-sm hover:shadow-xl hover:border-rose-300 transition-all flex flex-col justify-between">
+            <motion.div variants={fadeInUp} className="rounded-3xl bg-white border border-rose-100 p-7 shadow-sm lift hover:shadow-xl hover:border-rose-300 transition-all flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-5">
                   <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center shadow-sm">
@@ -659,7 +659,7 @@ export default function ItsSchoolPage() {
       </section>
 
       {/* ─── PROFESJONALNE NARZĘDZIE DLA TERAPEUTÓW (NOWOCZESNY SPLIT FEATURE) ─── */}
-      <section className="py-20 md:py-28 bg-background border-b border-border">
+      <section className="py-20 md:py-28 bg-white">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
@@ -683,7 +683,7 @@ export default function ItsSchoolPage() {
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="lg:col-span-7">
               <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
                 <Stethoscope className="w-4 h-4 text-teal-600"/>{cmsText("pages/ItsSchoolPage.tsx", "6597e08cd0f83e", "Dla profesjonalist\u00F3w i plac\u00F3wek")}</motion.div>
-              <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-extrabold text-foreground tracking-tight mb-4">{cmsText("pages/ItsSchoolPage.tsx", "830a57ce624dd4", "Maksymalna kontrola nad procesem terapeutycznym")}</motion.h2>
+              <motion.h2 variants={fadeInUp} className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-4">{cmsText("pages/ItsSchoolPage.tsx", "830a57ce624dd4", "Maksymalna kontrola nad procesem terapeutycznym")}</motion.h2>
               <motion.p variants={fadeInUp} className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-8">{cmsText("pages/ItsSchoolPage.tsx", "381914059de80b", "ITS GoBrain Pre & School uwalnia terapeut\u0119 od rutyny. Automatyzuje proces doboru trudno\u015Bci, archiwizuje dane i pozwala skupi\u0107 si\u0119 na owocnej relacji z dzieckiem.")}</motion.p>
 
               {/* Siatka 4 profesjonalnych atutów */}
@@ -724,7 +724,7 @@ export default function ItsSchoolPage() {
       </section>
 
       {/* ─── SHOWCASE: TRENING W FORMIE ZABAWY (KINOWY BANER) ─── */}
-      <section className="py-16 md:py-20 bg-background overflow-hidden">
+      <section className="py-16 md:py-20 bg-white overflow-hidden">
         <div className="container mx-auto px-4 max-w-6xl">
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="rounded-3xl overflow-hidden shadow-2xl relative min-h-[420px] flex items-center bg-slate-950 text-white border border-slate-800">
             {/* Zdjęcie w tle */}
@@ -832,7 +832,7 @@ export default function ItsSchoolPage() {
       </section>
 
       {/* ─── PORÓWNANIE: PRE & SCHOOL VS DOMOWA (ELEGANCKA KARTA PORÓWNAWCZA) ─── */}
-      <section className="py-20 md:py-28 bg-background">
+      <section className="py-20 md:py-28 bg-white">
         <div className="container mx-auto px-4 max-w-5xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="text-center mb-14">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold uppercase tracking-wider mb-4">

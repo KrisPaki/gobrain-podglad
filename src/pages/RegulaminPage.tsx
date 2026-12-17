@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { FileText } from "lucide-react";
 const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
 };
 const Section = ({ title, children }: {
     title: string;
@@ -18,13 +18,13 @@ export default function RegulaminPage() {
     return (<div className="min-h-screen bg-background flex flex-col font-sans">
       <SEO title="Regulamin zakupu i użytkowania aplikacji — ITS GoBrain" description="Regulamin serwisu gobrain.pl i oprogramowania ITS GoBrain. Warunki licencji, płatności, dostawy i reklamacji." canonical="/regulamin"/>
       <div className="pt-16">
-        <section className="py-12 md:py-16 bg-card/40 border-b border-border">
+        <section className="py-12 md:py-16 bg-slate-50/80 bg-glow">
           <div className="container mx-auto px-4 max-w-3xl text-center">
             <motion.div initial="hidden" animate="visible" variants={fadeInUp}>
               <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary/10 mb-6">
                 <FileText className="w-7 h-7 text-primary"/>
               </div>
-              <h1 className="text-3xl md:text-4xl font-extrabold text-foreground tracking-tight mb-4">{cmsText("pages/RegulaminPage.tsx", "1127a329e30d5e", "Regulamin zakupu i u\u017Cytkowania aplikacji")}</h1>
+              <h1 className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-4">{cmsText("pages/RegulaminPage.tsx", "1127a329e30d5e", "Regulamin zakupu i u\u017Cytkowania aplikacji")}</h1>
               <p className="text-muted-foreground text-base max-w-xl mx-auto">{cmsText("pages/RegulaminPage.tsx", "955b721f2c6ac0", "Ostatnia aktualizacja: lipiec 2026")}</p>
             </motion.div>
           </div>

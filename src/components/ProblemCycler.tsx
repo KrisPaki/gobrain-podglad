@@ -31,6 +31,8 @@ export default function ProblemCycler() {
     const rafRef = useRef<number>(0);
     const [offset, setOffset] = useState(START);
     useEffect(() => {
+        if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+            return;
         const tick = (t: number) => {
             if (lastTRef.current !== null) {
                 const dt = (t - lastTRef.current) / 1000;
@@ -74,7 +76,7 @@ export default function ProblemCycler() {
                     willChange: "transform, opacity",
                     transition: "opacity 0.1s",
                 }}>
-            <div className="flex items-center gap-3.5 rounded-xl border border-border/70 bg-card px-3" style={{ height: ITEM_H }}>
+            <div className="flex items-center gap-3.5 rounded-2xl ring-1 ring-slate-200/80 bg-white px-3" style={{ height: ITEM_H }}>
               <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary/10 border border-primary/20 text-primary shrink-0 shadow-sm">
                 <span className="text-lg leading-none">{p.emoji}</span>
               </div>

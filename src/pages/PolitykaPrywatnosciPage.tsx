@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { Shield } from "lucide-react";
 const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
 };
 const Section = ({ title, children }: {
     title: string;
@@ -18,13 +18,13 @@ export default function PolitykaPrywatnosciPage() {
     return (<div className="min-h-screen bg-background flex flex-col font-sans">
       <SEO title="Polityka prywatności — ITS GoBrain" description="Polityka prywatności serwisu gobrain.pl. Dowiedz się, jakie dane osobowe zbieramy, jak je chronimy i jakie prawa Ci przysługują." canonical="/polityka-prywatnosci"/>
       <div className="pt-16">
-        <section className="py-12 md:py-16 bg-card/40 border-b border-border">
+        <section className="py-12 md:py-16 bg-slate-50/80 bg-glow">
           <div className="container mx-auto px-4 max-w-3xl text-center">
             <motion.div initial="hidden" animate="visible" variants={fadeInUp}>
               <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary/10 mb-6">
                 <Shield className="w-7 h-7 text-primary"/>
               </div>
-              <h1 className="text-3xl md:text-4xl font-extrabold text-foreground tracking-tight mb-4">{cmsText("pages/PolitykaPrywatnosciPage.tsx", "db947b20aa6c26", "Polityka prywatno\u015Bci")}</h1>
+              <h1 className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-4">{cmsText("pages/PolitykaPrywatnosciPage.tsx", "db947b20aa6c26", "Polityka prywatno\u015Bci")}</h1>
               <p className="text-muted-foreground text-base max-w-xl mx-auto">{cmsText("pages/PolitykaPrywatnosciPage.tsx", "11faf41ca26ebe", "Ostatnia aktualizacja: lipiec 2026")}</p>
             </motion.div>
           </div>

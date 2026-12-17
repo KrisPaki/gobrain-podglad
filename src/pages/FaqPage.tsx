@@ -4,11 +4,11 @@ import { Helmet } from "react-helmet-async";
 import { SEO } from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { HelpCircle } from "lucide-react";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, } from "@/components/ui/accordion";
+import { FaqGroups, type FaqGroup } from "@/components/site/motion";
 import { Button } from "@/components/ui/button";
 const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
 };
 const staggerContainer: Variants = {
     hidden: { opacity: 0 },
@@ -65,6 +65,19 @@ const originalFaqs = [
     },
 ];
 const faqs = cmsFaqs(originalFaqs);
+// Podział pytań na grupy (kolejność pytań w grupie jak w oryginale).
+const GROUPS: { id: string; label: string; idx: number[] }[] = [
+    { id: "program", label: "Program i efekty", idx: [0, 1, 2, 5, 11] },
+    { id: "zakup", label: "Zakup i faktura", idx: [3, 4] },
+    { id: "korzystanie", label: "Korzystanie z programu", idx: [7, 8, 9] },
+    { id: "placowki", label: "Placówki i terapeuci", idx: [6, 10] },
+];
+const used = new Set(GROUPS.flatMap((g) => g.idx));
+const faqGroups: FaqGroup[] = GROUPS.map((g, gi) => ({
+    id: g.id,
+    label: g.label,
+    items: [...g.idx.filter((i) => i < faqs.length), ...(gi === 0 ? faqs.map((_, i) => i).filter((i) => !used.has(i)) : [])].map((i) => faqs[i]),
+})).filter((g) => g.items.length > 0);
 const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -83,43 +96,32 @@ export default function FaqPage() {
       <div className="pt-16">
 
         {/* Hero */}
-        <section className="py-16 md:py-24 bg-card/40 border-b border-border">
+        <section className="py-14 md:py-20 bg-slate-50/80 bg-glow">
           <div className="container mx-auto px-4 max-w-3xl text-center">
             <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
-              <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
+              <motion.div variants={fadeInUp} className="eyebrow">
                 <HelpCircle className="w-4 h-4"/>
                 <span>{cmsText("pages/FaqPage.tsx", "eeb2b7a18c6424", "Pytania i odpowiedzi")}</span>
               </motion.div>
 
-              <motion.h1 variants={fadeInUp} className="text-4xl md:text-5xl font-extrabold text-foreground tracking-tight mb-4">{cmsText("pages/FaqPage.tsx", "67b80c49997e2a", "Najcz\u0119\u015Bciej zadawane pytania")}</motion.h1>
+              <motion.h1 variants={fadeInUp} className="text-3xl md:text-4xl font-extrabold text-foreground tracking-tight mb-4">{cmsText("pages/FaqPage.tsx", "67b80c49997e2a", "Najcz\u0119\u015Bciej zadawane pytania")}</motion.h1>
 
-              <motion.p variants={fadeInUp} className="text-xl text-muted-foreground">{cmsText("pages/FaqPage.tsx", "e53e451e81248a", "Znajd\u017A odpowiedzi na najcz\u0119stsze pytania dotycz\u0105ce program\u00F3w ITS GoBrain, zakupu i stosowania.")}</motion.p>
+              <motion.p variants={fadeInUp} className="text-lg text-muted-foreground">{cmsText("pages/FaqPage.tsx", "e53e451e81248a", "Znajd\u017A odpowiedzi na najcz\u0119stsze pytania dotycz\u0105ce program\u00F3w ITS GoBrain, zakupu i stosowania.")}</motion.p>
             </motion.div>
           </div>
         </section>
 
         {/* FAQ Accordion */}
-        <section className="py-16 bg-background">
+        <section className="py-12 md:py-20 bg-white">
           <div className="container mx-auto px-4 max-w-3xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer}>
-              <Accordion type="single" collapsible className="w-full space-y-3">
-                {faqs.map((faq, i) => (<motion.div key={i} variants={fadeInUp}>
-                    <AccordionItem value={`item-${i}`} className="border border-border rounded-2xl px-6 data-[state=open]:border-primary/40 data-[state=open]:bg-card transition-colors">
-                      <AccordionTrigger className="text-left font-semibold text-foreground py-5 hover:no-underline hover:text-primary transition-colors">
-                        {faq.q}
-                      </AccordionTrigger>
-                      <AccordionContent className="text-muted-foreground leading-relaxed pb-5">
-                        {faq.a}
-                      </AccordionContent>
-                    </AccordionItem>
-                  </motion.div>))}
-              </Accordion>
+              <motion.div variants={fadeInUp}><FaqGroups groups={faqGroups} initial={5}/></motion.div>
             </motion.div>
           </div>
         </section>
 
         {/* Still have questions */}
-        <section className="py-16 bg-card border-t border-border">
+        <section className="py-16 md:py-28 bg-slate-50/80 bg-glow">
           <div className="container mx-auto px-4 max-w-3xl text-center">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
               <h2 className="text-2xl font-bold text-foreground mb-4">{cmsText("pages/FaqPage.tsx", "0eb05f37c8b8ce", "Nie znalaz\u0142e\u015B odpowiedzi?")}</h2>

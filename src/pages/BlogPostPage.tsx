@@ -85,7 +85,7 @@ export default function BlogPostPage() {
       </Helmet>
 
       {/* Hero */}
-      <section className="py-12 md:py-16 bg-card/40 border-b border-border">
+      <section className="py-12 md:py-16 bg-slate-50/80 bg-glow">
         <div className="container mx-auto px-4 max-w-3xl">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             <Link to="/blog" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-6">
@@ -105,7 +105,7 @@ export default function BlogPostPage() {
               </div>
             </div>
 
-            <h1 className="text-3xl md:text-4xl font-extrabold text-foreground tracking-tight leading-tight">
+            <h1 className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground leading-tight">
               {article.title}
             </h1>
           </motion.div>

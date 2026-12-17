@@ -17,7 +17,7 @@ import childrenClassroomImg from "@/assets/children-classroom.webp";
 import { AUTOMATER_PRODUCTS } from "@/config/automater";
 const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
 };
 const staggerContainer: Variants = {
     hidden: { opacity: 0 },
@@ -209,10 +209,10 @@ export default function SklepPage() {
       </Helmet>
 
       {/* Hero */}
-      <section className="py-16 md:py-24 bg-card/30 border-b border-border">
+      <section className="py-16 md:py-28 bg-slate-50/80 bg-glow">
         <div className="container mx-auto px-4 text-center">
           <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
-            <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+            <motion.div variants={fadeInUp} className="eyebrow">
               <ShoppingCart className="w-4 h-4"/>{cmsText("pages/SklepPage.tsx", "5defc1e55145ab", "Sklep GoBrain")}</motion.div>
             <motion.h1 variants={fadeInUp} className="text-4xl md:text-5xl font-extrabold text-foreground mb-4 tracking-tight">{cmsText("pages/SklepPage.tsx", "37c51acb68bff4", "Wybierz program")}{" "}<br className="hidden md:block"/>{cmsText("pages/SklepPage.tsx", "43a7e6f45d3246", "dopasowany do potrzeb")}</motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
@@ -234,7 +234,7 @@ export default function SklepPage() {
       </section>
 
       {/* Products */}
-      <section className="py-16 md:py-24">
+      <section className="py-16 md:py-28">
         <div className="container mx-auto px-4">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {products.map((p) => (<motion.div key={p.id} variants={fadeInUp} className={`relative flex flex-col rounded-2xl border ${p.id === 'its-school' ? "border-2 border-teal-500 shadow-xl shadow-teal-500/15" : p.highlight ? "border-primary shadow-xl shadow-primary/10" : "border-border"} bg-card overflow-hidden`}>
@@ -298,14 +298,14 @@ export default function SklepPage() {
       </section>
 
       {/* Screenshots */}
-      <section className="py-20 bg-card/50 border-y border-border">
+      <section className="py-20 md:py-28 bg-slate-50/80 bg-glow">
         <div className="container mx-auto px-4">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="text-center mb-12">
-            <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+            <motion.div variants={fadeInUp} className="eyebrow">
               <ChevronRight className="w-4 h-4"/>
               <span>{cmsText("pages/SklepPage.tsx", "3d981aa6b94236", "Wygl\u0105d sesji treningowej")}</span>
             </motion.div>
-            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold text-foreground mb-4">{cmsText("pages/SklepPage.tsx", "ee2b0cdb2da965", "Jak wygl\u0105da interaktywny trening s\u0142uchowy?")}</motion.h2>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-4">{cmsText("pages/SklepPage.tsx", "ee2b0cdb2da965", "Jak wygl\u0105da interaktywny trening s\u0142uchowy?")}</motion.h2>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">{cmsText("pages/SklepPage.tsx", "f702bebe04b7d7", "Atrakcyjna grafika i anga\u017Cuj\u0105ce \u0107wiczenia \u2014 dziecko \u0107wiczy, nie zdaj\u0105c sobie sprawy, \u017Ce pracuje.")}</motion.p>
           </motion.div>
 
@@ -364,7 +364,7 @@ export default function SklepPage() {
       </section>
 
       {/* Provider Section */}
-      <section className="py-16 md:py-24 border-t border-border bg-gradient-to-br from-slate-900 via-primary/90 to-slate-900 text-white relative overflow-hidden">
+      <section className="py-16 md:py-28 bg-gradient-to-br from-slate-900 via-primary/90 to-slate-900 text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-10 pointer-events-none">
           <div className="absolute top-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl translate-x-1/2 -translate-y-1/2"/>
           <div className="absolute bottom-0 left-0 w-72 h-72 bg-white rounded-full blur-3xl -translate-x-1/2 translate-y-1/2"/>
@@ -372,7 +372,7 @@ export default function SklepPage() {
         <div className="container mx-auto px-4 max-w-5xl relative">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer}>
             <motion.div variants={fadeInUp} className="text-center mb-12">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 text-white text-sm font-semibold mb-6">
+              <div className="eyebrow eyebrow-light">
                 <Building2 className="w-4 h-4"/>{cmsText("pages/SklepPage.tsx", "b0723c9f0f162f", "Program partnerski")}</div>
               <h2 className="text-3xl md:text-4xl font-bold mb-4">{cmsText("pages/SklepPage.tsx", "4ad4249c9299e3", "Zosta\u0144 Providerem GoBrain")}</h2>
               <p className="text-lg text-white/80 max-w-2xl mx-auto leading-relaxed">{cmsText("pages/SklepPage.tsx", "2f4b49b02ad165", "Do\u0142\u0105cz do sieci plac\u00F3wek i terapeut\u00F3w korzystaj\u0105cych z GoBrain na co dzie\u0144. Uzyskaj dost\u0119p do specjalnych warunk\u00F3w, wsparcia i narz\u0119dzi dla profesjonalist\u00F3w.")}</p>
@@ -427,7 +427,7 @@ export default function SklepPage() {
       </section>
 
       {/* CTA Banner */}
-      <section className="py-16 bg-primary/5 border-t border-primary/10">
+      <section className="py-16 md:py-28 bg-primary/5 border-t border-primary/10">
         <div className="container mx-auto px-4 text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer}>
             <motion.h2 variants={fadeInUp} className="text-2xl md:text-3xl font-bold text-foreground mb-3">{cmsText("pages/SklepPage.tsx", "8cac912dde6bf4", "Gotowy na zmian\u0119?")}</motion.h2>

@@ -79,7 +79,7 @@ export default function ProgramPage() {
       </div>
 
       {/* Header */}
-      <section className="py-12 md:py-16 border-b border-border">
+      <section className="py-12 md:py-16">
         <div className="container mx-auto px-4 max-w-4xl">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             <div className="flex flex-wrap items-center gap-3 mb-5">
@@ -92,7 +92,7 @@ export default function ProgramPage() {
               </span>
             </div>
 
-            <h1 className="text-3xl md:text-4xl font-extrabold text-foreground tracking-tight leading-tight mb-4">
+            <h1 className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground leading-tight mb-4">
               <span className="mr-3">{program.emoji}</span>
               {program.title}
             </h1>
@@ -122,7 +122,7 @@ export default function ProgramPage() {
             {/* Sidebar */}
             <motion.aside initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.2 }} className="space-y-4">
               {/* Download */}
-              <div className="bg-card border border-border rounded-2xl p-5">
+              <div className="bg-white ring-1 ring-slate-200/80 rounded-3xl shadow-sm p-5">
                 <h3 className="text-sm font-bold text-foreground mb-3">{cmsText("pages/ProgramPage.tsx", "993444bceae07e", "Pobierz aplikacje")}</h3>
                 <div className="space-y-2.5">
                   <a href={program.pcDownload} className="flex items-center gap-2.5 text-sm text-muted-foreground hover:text-foreground transition-colors group">
@@ -149,7 +149,7 @@ export default function ProgramPage() {
         <div className="container mx-auto px-4 max-w-3xl text-center">
           <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
             <p className="text-purple-200 text-sm font-semibold uppercase tracking-widest mb-3">{cmsText("pages/ProgramPage.tsx", "3333015734b402", "Kod aktywacyjny")}</p>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4 leading-tight">{cmsText("pages/ProgramPage.tsx", "6e1828c213516d", "Gotowy, by zacz\u0105\u0107?")}</h2>
+            <h2 className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-white mb-4 leading-tight">{cmsText("pages/ProgramPage.tsx", "6e1828c213516d", "Gotowy, by zacz\u0105\u0107?")}</h2>
             <p className="text-purple-100 text-lg mb-8 max-w-xl mx-auto leading-relaxed">{cmsText("pages/ProgramPage.tsx", "43b572f41b72e5", "Kup kod aktywacyjny do programu")}{" "}
               <strong className="text-white">{program.title}</strong>{cmsText("pages/ProgramPage.tsx", "0435234d7473fd", "i zacznij terapi\u0119 przez zabaw\u0119. Kod jest jednorazowy i przypisywany do konkretnego urz\u0105dzenia.")}</p>
             <Button size="lg" className="h-14 px-10 text-base font-bold bg-white text-purple-700 hover:bg-purple-50 shadow-xl hover:shadow-2xl transition-all rounded-full" asChild>

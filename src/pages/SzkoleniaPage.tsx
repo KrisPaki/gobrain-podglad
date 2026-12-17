@@ -14,7 +14,7 @@ import { CheckCircle2, GraduationCap, Video, Award, Clock, BookOpen, Users, Exte
 import { Button } from "@/components/ui/button";
 const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
 };
 const staggerContainer: Variants = {
     hidden: { opacity: 0 },
@@ -125,15 +125,15 @@ export default function SzkoleniaPage() {
       <div className="pt-16">
 
         {/* Hero */}
-        <section className="relative py-20 md:py-28 overflow-hidden bg-primary text-white">
+        <section className="relative py-20 md:py-28 overflow-hidden bg-navy text-white grain">
           <div className="absolute inset-0">
             <img src={anetaPakielaImg} alt="Aneta Pakiela surdologopeda, twórczyni metody GoBrain" className="w-full h-full object-cover opacity-55" style={{ objectPosition: "70% center" }}/>
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/55 to-primary/10"/>
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0a1a3a] via-[#0a1a3a]/75 to-[#0a1a3a]/15"/>
           </div>
 
           <div className="relative z-10 container mx-auto px-4 max-w-5xl">
             <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="max-w-2xl">
-              <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white text-sm font-medium mb-6 border border-white/20">
+              <motion.div variants={fadeInUp} className="eyebrow eyebrow-light">
                 <GraduationCap className="w-4 h-4"/>
                 <span>{cmsText("pages/SzkoleniaPage.tsx", "0aec956106abf5", "Certyfikowany kurs online")}</span>
               </motion.div>
@@ -175,7 +175,7 @@ export default function SzkoleniaPage() {
         <TrainingHub onProviderForm={() => setShowModal(true)} />
 
         {/* Section: Zalety szkolenia + Zdjęcie terapeutki + Bonusy */}
-        <section className="py-20 bg-card border-y border-border overflow-hidden">
+        <section className="py-20 md:py-28 bg-slate-50/80 bg-glow overflow-hidden">
           <div className="container mx-auto px-4 max-w-6xl">
 
             {/* Header */}
@@ -330,7 +330,7 @@ export default function SzkoleniaPage() {
 
         <div className="container mx-auto px-4 max-w-6xl"><DecisionNote id={8} /><DecisionNote id={5}>„Ponad 500 certyfikowanych specjalistów” – a w Strefie terapeuty „100+ Providerów”. Która liczba jest prawdziwa?</DecisionNote></div>
         {/* Model Biznesowy Providera — Wyjustowanie Zarobków */}
-        <section className="py-24 bg-background border-t border-border overflow-hidden">
+        <section className="py-24 md:py-32 bg-white overflow-hidden">
           <div className="container mx-auto px-4 max-w-6xl">
 
             {/* Header */}
@@ -346,7 +346,7 @@ export default function SzkoleniaPage() {
             {/* 3 Kroki Modelu Biznesowego — Wyjustowane i z mocno podkreślonymi zarobkami */}
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10 items-stretch">
               {/* Krok 1 */}
-              <motion.div variants={fadeInUp} className="relative rounded-3xl p-7 bg-card border-2 border-border shadow-lg flex flex-col justify-between hover:shadow-xl transition-all">
+              <motion.div variants={fadeInUp} className="relative rounded-3xl p-7 bg-white ring-1 ring-slate-200/80 shadow-md lift flex flex-col justify-between hover:shadow-xl transition-all">
                 <div className="flex flex-col flex-1">
                   <div className="flex items-center justify-between mb-5">
                     <span className="w-10 h-10 rounded-2xl bg-blue-100 text-blue-700 font-black flex items-center justify-center text-sm shadow-sm">{cmsText("pages/SzkoleniaPage.tsx", "55ca90f9ecc1bd", "01")}</span>
@@ -414,7 +414,7 @@ export default function SzkoleniaPage() {
               </motion.div>
 
               {/* Krok 3 */}
-              <motion.div variants={fadeInUp} className="relative rounded-3xl p-7 bg-card border-2 border-border shadow-lg flex flex-col justify-between hover:shadow-xl transition-all">
+              <motion.div variants={fadeInUp} className="relative rounded-3xl p-7 bg-white ring-1 ring-slate-200/80 shadow-md lift flex flex-col justify-between hover:shadow-xl transition-all">
                 <div className="flex flex-col flex-1">
                   <div className="flex items-center justify-between mb-5">
                     <span className="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 font-black flex items-center justify-center text-sm shadow-sm">{cmsText("pages/SzkoleniaPage.tsx", "3095a008e36bf0", "03")}</span>
@@ -501,7 +501,7 @@ export default function SzkoleniaPage() {
         </section>
 
         {/* Akademia GoBrain */}
-        <section className="py-20 bg-background">
+        <section className="py-20 md:py-28 bg-white">
           <div className="container mx-auto px-4 max-w-5xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
               <motion.div variants={fadeInUp}>
@@ -539,10 +539,10 @@ export default function SzkoleniaPage() {
         </section>
 
         {/* Course Program */}
-        <section className="py-20 bg-background border-t border-border">
+        <section className="py-20 md:py-28 bg-white">
           <div className="container mx-auto px-4 max-w-4xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{cmsText("pages/SzkoleniaPage.tsx", "20d5d37551d63b", "Program szkolenia")}</h2>
+              <h2 className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-4">{cmsText("pages/SzkoleniaPage.tsx", "20d5d37551d63b", "Program szkolenia")}</h2>
               <p className="text-lg text-muted-foreground">{cmsText("pages/SzkoleniaPage.tsx", "6f25c89a13e6ae", "Pi\u0119\u0107 modu\u0142\u00F3w video, kt\u00F3re rozwin\u0105 Twoje kompetencje, otworz\u0105 nowe mo\u017Cliwo\u015Bci terapeutyczne.")}</p>
             </motion.div>
 
@@ -573,7 +573,7 @@ export default function SzkoleniaPage() {
                 title: "Model biznesowy GoBrain",
                 desc: "Jak zbudować dodatkowe źródło dochodu jako Provider GoBrain? Omawiamy możliwości sprzedaży kodów aktywacyjnych podopiecznym, odpłatne przeprowadzanie PreTestów i PostTestów słuchowych, rozszerzenie oferty gabinetu o profesjonalny trening słuchowy oraz budowanie długofalowych relacji z klientami w oparciu o system GoBrain.",
             },
-        ].map((mod, i) => (<motion.div key={i} variants={fadeInUp} className="flex gap-6 p-6 rounded-2xl border border-border bg-card hover:shadow-md transition-shadow">
+        ].map((mod, i) => (<motion.div key={i} variants={fadeInUp} className="flex gap-6 p-6 rounded-3xl ring-1 ring-slate-200/80 bg-white shadow-sm lift hover:shadow-md transition-shadow">
                   <div className="shrink-0">
                     <div className="w-12 h-12 bg-primary/10 rounded-2xl flex flex-col items-center justify-center">
                       <span className="text-xs text-primary font-medium leading-none">{mod.module.split(" ")[0]}</span>
@@ -590,16 +590,16 @@ export default function SzkoleniaPage() {
         </section>
 
         {/* Prowadząca szkolenie — Aneta Pakieła */}
-        <section className="py-24 bg-card/60 border-t border-border overflow-hidden">
+        <section className="py-24 md:py-32 bg-slate-50/80 bg-glow overflow-hidden">
           <div className="container mx-auto px-4 max-w-6xl">
 
             {/* Header */}
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-16">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+              <div className="eyebrow">
                 <GraduationCap className="w-4 h-4"/>
                 <span>{cmsText("pages/SzkoleniaPage.tsx", "752caba7745425", "Prowadz\u0105ca szkolenia i tw\u00F3rczyni metody")}</span>
               </div>
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{cmsText("pages/SzkoleniaPage.tsx", "aef040eb197432", "Aneta Pakie\u0142a")}</h2>
+              <h2 className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-4">{cmsText("pages/SzkoleniaPage.tsx", "aef040eb197432", "Aneta Pakie\u0142a")}</h2>
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto">{cmsText("pages/SzkoleniaPage.tsx", "9417a2f88f045c", "Neurologopeda, surdologopeda, tw\u00F3rczyni metody GoBrain \u2014 osobi\u015Bcie przeprowadza szkolenia certyfikacyjne dla specjalist\u00F3w")}</p>
             </motion.div>
 
@@ -681,7 +681,7 @@ export default function SzkoleniaPage() {
                 </motion.div>
 
                 {/* About / Quote */}
-                <motion.div variants={fadeInUp} className="bg-card border border-border rounded-2xl p-6">
+                <motion.div variants={fadeInUp} className="bg-white ring-1 ring-slate-200/80 rounded-3xl shadow-sm p-6">
                   <Quote className="w-8 h-8 text-primary/30 mb-3"/>
                   <blockquote className="text-base text-foreground leading-relaxed font-medium mb-4 space-y-3">
                     <p>{cmsText("pages/SzkoleniaPage.tsx", "65a2331e291758", "GoBrain to efekt ponad 20 lat praktyki klinicznej \u2014 metoda \u0142\u0105cz\u0105ca wiedz\u0119 neurologopedyczn\u0105 z nowoczesnymi technologiami. To nie tylko trening s\u0142uchowy, lecz kompleksowe narz\u0119dzie wspieraj\u0105ce prac\u0119 terapeuty i rozw\u00F3j dziecka w domu, szkole i gabinecie.")}</p>
@@ -717,7 +717,7 @@ export default function SzkoleniaPage() {
         </section>
 
         {/* CTA */}
-        <section className="py-20 bg-gradient-to-br from-primary to-blue-700 text-white text-center">
+        <section className="py-20 md:py-28 bg-navy text-white text-center">
           <div className="container mx-auto px-4">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="max-w-2xl mx-auto">
               <h2 className="text-3xl md:text-4xl font-bold mb-6">{cmsText("pages/SzkoleniaPage.tsx", "a432d479cffe16", "Chcesz zosta\u0107 terapeut\u0105 GoBrain?")}</h2>

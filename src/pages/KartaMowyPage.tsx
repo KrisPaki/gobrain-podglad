@@ -15,7 +15,7 @@ import anetaPakielaImg from "@/assets/aneta-pakiela.jpg";
 import { AUTOMATER_PRODUCTS } from "@/config/automater";
 const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
 };
 const staggerContainer: Variants = {
     hidden: { opacity: 0 },
@@ -59,12 +59,12 @@ export default function KartaMowyPage() {
       <section className="relative py-20 md:py-28 overflow-hidden bg-green-900 text-white">
         <div className="absolute inset-0">
           <img src={therapistChildImg} srcSet={withBase(withBase("/wp-content/themes/gobrain-faithful/dist/img/therapist-child-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/therapist-child-1280w.webp 1280w"))} sizes="100vw" alt="Logopedka pracuje z dzieckiem korzystając z Karty Mowy GoBrain" className="w-full h-full object-cover opacity-60" style={{ objectPosition: "center 15%" }} fetchPriority="high" decoding="async"/>
-          <div className="absolute inset-0 bg-gradient-to-r from-green-900/90 via-green-900/55 to-green-900/10"/>
+          <div className="absolute inset-0 bg-gradient-to-r from-emerald-950/95 via-emerald-950/70 to-emerald-950/15"/>
         </div>
 
         <div className="relative z-10 container mx-auto px-4 max-w-5xl">
           <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="max-w-2xl">
-            <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white text-sm font-medium mb-6 border border-white/20">
+            <motion.div variants={fadeInUp} className="eyebrow eyebrow-light">
               <Mic className="w-4 h-4"/>{cmsText("pages/KartaMowyPage.tsx", "09e803e721430e", "Narz\u0119dzie diagnostyczne")}</motion.div>
 
             <motion.h1 variants={fadeInUp} className="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6 text-white">{cmsText("pages/KartaMowyPage.tsx", "6cce9dbf6f1276", "Karta ")}<span className="text-green-300">{cmsText("pages/KartaMowyPage.tsx", "b0aae25ad32e47", "Mowy")}</span>
@@ -101,10 +101,10 @@ export default function KartaMowyPage() {
       </section>
 
       {/* What's included */}
-      <section className="py-16 md:py-24 bg-background">
+      <section className="py-16 md:py-28 bg-white">
         <div className="container mx-auto px-4 max-w-5xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="text-center mb-12">
-            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold text-foreground mb-3">{cmsText("pages/KartaMowyPage.tsx", "f53bbcc9398966", "Co zawiera Karta Mowy?")}</motion.h2>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-3">{cmsText("pages/KartaMowyPage.tsx", "f53bbcc9398966", "Co zawiera Karta Mowy?")}</motion.h2>
             <motion.p variants={fadeInUp} className="text-muted-foreground text-lg">{cmsText("pages/KartaMowyPage.tsx", "5ae9ffcaf3bab4", "Cztery modu\u0142y, kt\u00F3re zast\u0119puj\u0105 stos papier\u00F3w i segregator\u00F3w.")}</motion.p>
           </motion.div>
 
@@ -174,7 +174,7 @@ export default function KartaMowyPage() {
       </section>
 
       {/* For whom + image */}
-      <section className="py-16 bg-card/40 border-y border-border">
+      <section className="py-16 md:py-28 bg-slate-50/80 bg-glow">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="rounded-3xl overflow-hidden shadow-2xl">
@@ -182,7 +182,7 @@ export default function KartaMowyPage() {
             </motion.div>
 
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer}>
-              <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-100 text-green-700 text-sm font-medium mb-4">
+              <motion.div variants={fadeInUp} className="eyebrow !text-emerald-600">
                 <Users className="w-4 h-4"/>{cmsText("pages/KartaMowyPage.tsx", "631b364d184abb", "Dla kogo?")}</motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl font-bold text-foreground mb-4">{cmsText("pages/KartaMowyPage.tsx", "3edfc06b7a6ca7", "Skuteczne wsparcie bez chaosu i papierologii")}</motion.h2>
               <motion.p variants={fadeInUp} className="text-muted-foreground leading-relaxed mb-6">{cmsText("pages/KartaMowyPage.tsx", "7cdc7e16632f6a", "Karta Mowy jest stworzona dla wszystkich, kt\u00F3rzy chc\u0105 skutecznie wspiera\u0107 rozw\u00F3j mowy dzieci \u2014 bez stresu, bez stosu papier\u00F3w, z pe\u0142n\u0105 kontrol\u0105 nad dokumentacj\u0105 i wynikami.")}</motion.p>
@@ -204,7 +204,7 @@ export default function KartaMowyPage() {
       </section>
 
       {/* Child playing section */}
-      <section className="py-16 bg-background overflow-hidden">
+      <section className="py-16 md:py-28 bg-white overflow-hidden">
         <div className="container mx-auto px-4 max-w-6xl">
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="rounded-3xl overflow-hidden shadow-2xl">
             {/* Zdjęcie */}
@@ -231,11 +231,11 @@ export default function KartaMowyPage() {
       </section>
 
       {/* Specialist documents */}
-      <section className="py-16 md:py-24 bg-background">
+      <section className="py-16 md:py-28 bg-white">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer}>
-              <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+              <motion.div variants={fadeInUp} className="eyebrow">
                 <FileText className="w-4 h-4"/>{cmsText("pages/KartaMowyPage.tsx", "2b76f00ce66f72", "Dokumentacja specjalisty")}</motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl font-bold text-foreground mb-4">{cmsText("pages/KartaMowyPage.tsx", "ed743c99791b1d", "Wszystko dla specjalisty")}</motion.h2>
               <motion.p variants={fadeInUp} className="text-muted-foreground leading-relaxed mb-6">{cmsText("pages/KartaMowyPage.tsx", "04c8e02fbaca45", "Gotowe wzory dokument\u00F3w zaoszcz\u0119dzaj\u0105 czas i zapewniaj\u0105 profesjonaln\u0105 dokumentacj\u0119 pracy terapeutycznej.")}</motion.p>
@@ -261,7 +261,7 @@ export default function KartaMowyPage() {
       </section>
 
       {/* Technical details */}
-      <section className="py-16 bg-card/40 border-y border-border">
+      <section className="py-16 md:py-28 bg-slate-50/80 bg-glow">
         <div className="container mx-auto px-4 max-w-5xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="text-center mb-12">
             <motion.h2 variants={fadeInUp} className="text-3xl font-bold text-foreground mb-3">{cmsText("pages/KartaMowyPage.tsx", "a7e838d0d9880e", "Jak to dzia\u0142a?")}</motion.h2>
@@ -319,7 +319,7 @@ export default function KartaMowyPage() {
       <section className="py-16 md:py-20 bg-green-600">
         <div className="container mx-auto px-4 max-w-3xl text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer}>
-            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold text-white mb-4">{cmsText("pages/KartaMowyPage.tsx", "212912709a9ebe", "Zacznij ju\u017C dzi\u015B \u2013 Karta Mowy czeka na Ciebie")}</motion.h2>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-white mb-4">{cmsText("pages/KartaMowyPage.tsx", "212912709a9ebe", "Zacznij ju\u017C dzi\u015B \u2013 Karta Mowy czeka na Ciebie")}</motion.h2>
             <motion.p variants={fadeInUp} className="text-white/80 text-lg mb-3">{cmsText("pages/KartaMowyPage.tsx", "d4ff6fbf070808", "Licencja na 365 dni od aktywacji.")}</motion.p>
             <motion.p variants={fadeInUp} className="text-white font-bold text-2xl mb-8">{cmsText("pages/KartaMowyPage.tsx", "654eaac4fb1c15", "{cena:karty-mowy} (brutto)")}</motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center">

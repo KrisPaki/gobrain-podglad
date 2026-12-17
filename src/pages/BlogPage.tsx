@@ -8,7 +8,7 @@ import { Calendar, ArrowRight } from "lucide-react";
 import { blogArticles } from "@/data/blogData";
 const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
 };
 const staggerContainer: Variants = {
     hidden: { opacity: 0 },
@@ -40,7 +40,7 @@ export default function BlogPage() {
       <div className="pt-16">
 
         {/* Hero */}
-        <section className="py-16 md:py-24 bg-card/40 border-b border-border">
+        <section className="py-16 md:py-28 bg-slate-50/80 bg-glow">
           <div className="container mx-auto px-4 max-w-4xl text-center">
             <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
               <motion.h1 variants={fadeInUp} className="text-4xl md:text-5xl font-extrabold text-foreground tracking-tight mb-4">{cmsText("pages/BlogPage.tsx", "1a2b8cb7f9c3dd", "Blog GoBrain")}</motion.h1>
@@ -50,12 +50,12 @@ export default function BlogPage() {
         </section>
 
         {/* Articles */}
-        <section className="py-16 bg-background">
+        <section className="py-16 md:py-28 bg-white">
           <div className="container mx-auto px-4 max-w-4xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="space-y-6">
               {blogArticles.map((article, i) => (<motion.div key={i} variants={fadeInUp}>
                   <Link to={cmsHref(`/blog/${article.slug}`)} className="block group">
-                    <div className="rounded-2xl border border-border bg-card p-6 md:p-8 hover:shadow-md hover:border-primary/30 transition-all">
+                    <div className="rounded-3xl ring-1 ring-slate-200/80 bg-white shadow-sm lift p-6 md:p-8 hover:shadow-md hover:border-primary/30 transition-all">
                       <div className="flex flex-wrap gap-3 items-center mb-4">
                         <span className={`text-xs font-semibold px-2 py-1 rounded-full ${article.categoryColor}`}>
                           {article.category}

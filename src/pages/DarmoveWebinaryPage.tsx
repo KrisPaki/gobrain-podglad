@@ -5,7 +5,7 @@ import { Video, Users, CheckCircle2, Headphones, BookOpen, Star, Phone, } from "
 import { Button } from "@/components/ui/button";
 const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
 };
 const staggerContainer: Variants = {
     hidden: { opacity: 0 },
@@ -19,7 +19,7 @@ export default function DarmoveWebinaryPage() {
       <section className="pt-24 pb-16 md:pt-32 md:pb-20 bg-gradient-to-b from-primary/5 to-background">
         <div className="container mx-auto px-4 max-w-4xl text-center">
           <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
-            <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
+            <motion.div variants={fadeInUp} className="eyebrow">
               <Video className="w-4 h-4"/>{cmsText("pages/DarmoveWebinaryPage.tsx", "3dc149bc82477c", "Bezp\u0142atne webinary GoBrain")}</motion.div>
             <motion.h1 variants={fadeInUp} className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">{cmsText("pages/DarmoveWebinaryPage.tsx", "e60f4cfb95b0db", "Darmowe webinary")}<br />
               <span className="text-primary">{cmsText("pages/DarmoveWebinaryPage.tsx", "5e6806f6172880", "o treningu s\u0142uchowym")}</span>
@@ -40,7 +40,7 @@ export default function DarmoveWebinaryPage() {
       </section>
 
       {/* Stats bar */}
-      <section className="py-8 bg-card border-y border-border">
+      <section className="py-8 bg-slate-50/80 bg-glow">
         <div className="container mx-auto px-4 max-w-4xl">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {[
@@ -57,7 +57,7 @@ export default function DarmoveWebinaryPage() {
       </section>
 
       {/* Nagrane webinary */}
-      <section className="py-16 md:py-20 bg-background">
+      <section className="py-16 md:py-20 bg-white">
         <div className="container mx-auto px-4 max-w-5xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="text-center mb-10">
             <motion.h2 variants={fadeInUp} className="text-3xl font-bold text-foreground mb-3">{cmsText("pages/DarmoveWebinaryPage.tsx", "ee9e62f50880ee", "Nagrane webinary")}</motion.h2>
@@ -109,7 +109,7 @@ export default function DarmoveWebinaryPage() {
       </section>
 
       {/* Why attend */}
-      <section className="py-16 md:py-20 bg-card/40 border-y border-border">
+      <section className="py-16 md:py-20 bg-slate-50/80 bg-glow">
         <div className="container mx-auto px-4 max-w-5xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer}>
             <motion.div variants={fadeInUp} className="text-center mb-10">
@@ -137,12 +137,12 @@ export default function DarmoveWebinaryPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 md:py-20 bg-primary">
+      <section className="py-16 md:py-20 bg-navy text-white">
         <div className="container mx-auto px-4 max-w-3xl text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer}>
-            <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-white text-sm font-medium mb-6">
+            <motion.div variants={fadeInUp} className="eyebrow eyebrow-light">
               <Video className="w-4 h-4"/>{cmsText("pages/DarmoveWebinaryPage.tsx", "918d4aa89e8f86", "Bezp\u0142atny udzia\u0142")}</motion.div>
-            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold text-white mb-4">{cmsText("pages/DarmoveWebinaryPage.tsx", "38b89ddc45bcfd", "Chcesz wiedzie\u0107 wi\u0119cej o GoBrain?")}</motion.h2>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-white mb-4">{cmsText("pages/DarmoveWebinaryPage.tsx", "38b89ddc45bcfd", "Chcesz wiedzie\u0107 wi\u0119cej o GoBrain?")}</motion.h2>
             <motion.p variants={fadeInUp} className="text-white/80 text-lg mb-8">{cmsText("pages/DarmoveWebinaryPage.tsx", "6d7856e48ac410", "Zapisz si\u0119 na webinar lub skontaktuj si\u0119 bezpo\u015Brednio \u2014 opowiemy o metodzie i dobierzemy najlepsze rozwi\u0105zanie.")}</motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" className="h-13 px-8 text-base font-semibold bg-white text-primary hover:bg-white/90" asChild>
