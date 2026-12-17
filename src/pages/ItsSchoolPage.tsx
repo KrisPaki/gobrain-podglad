@@ -1,3 +1,4 @@
+import { DecisionNote } from "@/components/site/kit";
 import { withBase } from "@/lib/asset";
 import { priceOf, fillPrices } from "@/config/prices";
 import { cmsText, cmsPrice, cmsOffer, cmsFaqs, cmsBlogSlug, cmsProgramSlug, cmsHref, cmsBlogBody, cmsProgramBody } from "@/wordpress-cms";
@@ -141,6 +142,266 @@ export default function ItsSchoolPage() {
                     <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{card.desc}</p>
                   </div>
                 </div>))}
+            </motion.div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ─── DLA KOGO: PRECYZYJNE GRUPY DOCELOWE (PREMIUM KAFELKI) ─── */}
+      <section className="py-20 md:py-28 bg-card/50 border-b border-border">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="text-center mb-16 max-w-3xl mx-auto">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
+              <Users className="w-4 h-4 text-teal-600"/>
+              <span>{cmsText("pages/ItsSchoolPage.tsx", "555ba604968a08", "Dedykowane \u015Brodowisko dla specjalist\u00F3w")}</span>
+            </div>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-5xl font-extrabold text-foreground tracking-tight mb-4">{cmsText("pages/ItsSchoolPage.tsx", "7a88b5c9e5f6d4", "Dla kogo stworzyli\u015Bmy ")}<span className="whitespace-nowrap text-teal-600">{cmsText("pages/ItsSchoolPage.tsx", "4ccf33443e914b", "Pre & School")}</span>{cmsText("pages/ItsSchoolPage.tsx", "a4d537d678f610", "?")}</motion.h2>
+            <motion.p variants={fadeInUp} className="text-base sm:text-lg text-muted-foreground leading-relaxed">{cmsText("pages/ItsSchoolPage.tsx", "e65d57603ea145", "Elastyczna licencja plac\u00F3wkowa zaprojektowana do pracy indywidualnej 1:1, w ma\u0142ych grupach terapeutycznych oraz z ca\u0142ymi klasami.")}</motion.p>
+          </motion.div>
+
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+            {
+                icon: Stethoscope,
+                color: "bg-teal-100 text-teal-700 border-teal-200",
+                tag: "Gabinety & Poradnie",
+                title: "Gabinety Logopedyczne i Terapeutyczne",
+                desc: "Dla logopedów, neurologopedów i terapeutów pedagogicznych. Praca z dziesiątkami pacjentów bez dodatkowych opłat, urozmaicenie ćwiczeń tradycyjnych.",
+                bullets: ["Praca 1:1 na tablecie/laptopie", "Generowanie raportów dla rodziców", "Pomoce PDF do stolika"],
+            },
+            {
+                icon: School,
+                color: "bg-blue-100 text-blue-700 border-blue-200",
+                tag: "Edukacja wczesnoszkolna",
+                title: "Szkoły Podstawowe & Świetlice",
+                desc: "Zajęcia korekcyjno-kompensacyjne, rewalidacja, wsparcie uczniów ze SPE oraz dynamiczne zajęcia grupowe na tablicach interaktywnych.",
+                bullets: ["Praca z całą klasą na tablicy", "Zajęcia wyrównawcze ze SPE", "Lepsza uwaga na lekcjach"],
+            },
+            {
+                icon: GraduationCap,
+                color: "bg-purple-100 text-purple-700 border-purple-200",
+                tag: "Specjaliści w oświacie",
+                title: "Szkolni Logopedzi i Pedagodzy",
+                desc: "Kompletne narzędzie metodyczne do diagnozy i codziennej terapii. Dostęp do gotowych scenariuszy zajęć i testów przesiewowych (Pre/PostTest).",
+                bullets: ["Gotowe konspekty zajęć", "Oszczędność czasu na przygotowaniach", "Diagnoza przesiewowa"],
+            },
+            {
+                icon: Sparkles,
+                color: "bg-amber-100 text-amber-800 border-amber-200",
+                tag: "Wczesny start (od 5 lat)",
+                title: "Przedszkola & Oddziały Przedszkolne",
+                desc: "Wczesna profilaktyka wad wymowy, nauka liter, stymulacja uwagi i percepcji słuchowej w formie angażujących gier i animacji.",
+                bullets: ["Nauka liter i alfabetu", "Zapobieganie wadom wymowy", "Forma kolorowej gry"],
+            },
+            {
+                icon: Building2,
+                color: "bg-emerald-100 text-emerald-700 border-emerald-200",
+                tag: "Terapia specjalistyczna",
+                title: "Ośrodki Wczesnej Interwencji & SPE",
+                desc: "Dla placówek pracujących z dziećmi z autyzmem, alalią, ORM, niedosłuchem, CAPD i ADHD. Adaptacyjny poziom trudności radzi sobie w najtrudniejszych przypadkach.",
+                bullets: ["Niski próg wejścia (bez frustracji)", "Adaptacja do możliwości dziecka", "Stałe monitorowanie postępów"],
+            },
+            {
+                icon: BadgeCheck,
+                color: "bg-rose-100 text-rose-700 border-rose-200",
+                tag: "Licencja nielimitowana",
+                title: "Poradnie Psychologiczno-Pedagogiczne",
+                desc: "Wieloaspektowa diagnoza i trening słuchowy dla rejonu. Jedna opłata roczna pokrywa wszystkich specjalistów i pacjentów w placówce.",
+                bullets: ["1 licencja = wszyscy specjaliści", "Brak limitów stanowiskowych", "Faktura VAT na placówkę"],
+            },
+        ].map((item, idx) => (<motion.div key={idx} variants={fadeInUp} className="bg-card border border-border rounded-3xl p-7 shadow-sm hover:shadow-xl hover:border-teal-300 transition-all flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-5">
+                    <div className={`w-12 h-12 rounded-2xl ${item.color} border flex items-center justify-center`}>
+                      <item.icon className="w-6 h-6"/>
+                    </div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-100 text-slate-700">
+                      {item.tag}
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-bold text-foreground mb-2.5 leading-snug">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-6">{item.desc}</p>
+                </div>
+                <div className="pt-4 border-t border-border/80 space-y-2">
+                  {item.bullets.map((bullet, bIdx) => (<div key={bIdx} className="flex items-center gap-2 text-xs font-medium text-foreground/80">
+                      <Check className="w-3.5 h-3.5 text-teal-600 shrink-0"/>
+                      <span>{bullet}</span>
+                    </div>))}
+                </div>
+              </motion.div>))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ─── CO ZAWIERA LICENCJA PRE & SCHOOL (3 KONTENERY W TYM BONUS TERAPEUTA 799 ZŁ) ─── */}
+      <section className="py-20 bg-background border-b border-border">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="text-center mb-14">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold uppercase tracking-wider mb-3">
+              <Gift className="w-4 h-4 text-teal-600"/>
+              <span>{cmsText("pages/ItsSchoolPage.tsx", "dfe8892f4762d8", "Platforma Terapeuta o warto\u015Bci {cena:terapeuta} w cenie licencji")}</span>
+            </div>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-extrabold text-foreground mb-3">{cmsText("pages/ItsSchoolPage.tsx", "ca88b89e6fd887", "Co dok\u0142adnie zawiera licencja ")}<span className="whitespace-nowrap text-teal-600">{cmsText("pages/ItsSchoolPage.tsx", "0abbb3dce3cb5a", "Pre & School")}</span>{cmsText("pages/ItsSchoolPage.tsx", "e6683ad13d11ff", "?")}</motion.h2>
+            <motion.p variants={fadeInUp} className="text-base text-muted-foreground max-w-2xl mx-auto">{cmsText("pages/ItsSchoolPage.tsx", "0659df0146990f", "Wszystko, czego potrzebuje nowoczesny gabinet, przedszkole lub szko\u0142a \u2014 w\u0142\u0105cznie z pe\u0142n\u0105 licencj\u0105 terapeutyczn\u0105 w pakiecie.")}</motion.p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Kontener 1: Narzędzia interaktywne */}
+            <div className="bg-card rounded-3xl p-7 border border-border shadow-sm flex flex-col justify-between hover:border-teal-300 transition-all">
+              <div>
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-12 h-12 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center">
+                    <Laptop className="w-6 h-6"/>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-foreground">{cmsText("pages/ItsSchoolPage.tsx", "66032639adc5b0", "Platforma Cyfrowa")}</h3>
+                    <p className="text-xs text-muted-foreground">{cmsText("pages/ItsSchoolPage.tsx", "b16d892040eaf9", "Dost\u0119p w chmurze 24/7")}</p>
+                  </div>
+                </div>
+                <ul className="space-y-3.5 text-xs sm:text-sm text-foreground/90">
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5"/>
+                    <span><strong>{cmsText("pages/ItsSchoolPage.tsx", "e2541cc33dec17", "Trening stymulacji s\u0142uchowej")}</strong>{cmsText("pages/ItsSchoolPage.tsx", "0c169be99f52e8", "z adaptacyjnym poziomem trudno\u015Bci")}</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5"/>
+                    <span><strong>{cmsText("pages/ItsSchoolPage.tsx", "d8b950b1722d95", "Dost\u0119p do program\u00F3w edukacyjnych:")}</strong>{cmsText("pages/ItsSchoolPage.tsx", "06462797300e26", "s\u0142uch fonemowy, litery, czytanie, pami\u0119\u0107 i uwaga")}</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5"/>
+                    <span><strong>{cmsText("pages/ItsSchoolPage.tsx", "d433a5f4c64032", "Panel diagnostyczny:")}</strong>{cmsText("pages/ItsSchoolPage.tsx", "c9afba8fa0269c", "monitoring wynik\u00F3w i historia sesji podopiecznych")}</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5"/>
+                    <span><strong>{cmsText("pages/ItsSchoolPage.tsx", "5907eeb6d8bbbc", "Raporty do druku:")}</strong>{cmsText("pages/ItsSchoolPage.tsx", "88755322b08a58", "automatyczne podsumowania dla rodzica i dyrekcji")}</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="mt-7 pt-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
+                <span>{cmsText("pages/ItsSchoolPage.tsx", "7e2f4c7e729cc8", "Komputery, tablety, tablice")}</span>
+                <span className="font-bold text-teal-700">{cmsText("pages/ItsSchoolPage.tsx", "caf4ce3487a2d6", "Dost\u0119p 24/7")}</span>
+              </div>
+            </div>
+
+            {/* Kontener 2: Pomoce do druku i warunki licencyjne */}
+            <div className="bg-card rounded-3xl p-7 border border-border shadow-sm flex flex-col justify-between hover:border-emerald-300 transition-all">
+              <div>
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                    <Printer className="w-6 h-6"/>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-foreground">{cmsText("pages/ItsSchoolPage.tsx", "760192f1083554", "Materia\u0142y do Druku")}</h3>
+                    <p className="text-xs text-muted-foreground">{cmsText("pages/ItsSchoolPage.tsx", "c7a9234435b653", "Gwarancja ekonomiczna dla plac\u00F3wki")}</p>
+                  </div>
+                </div>
+                <ul className="space-y-3.5 text-xs sm:text-sm text-foreground/90">
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"/>
+                    <span><strong>{cmsText("pages/ItsSchoolPage.tsx", "fbaee9fde6bbfc", "Baza pomocy terapeutycznych (PDF):")}</strong>{cmsText("pages/ItsSchoolPage.tsx", "047a1d50df9c62", "karty pracy do pobrania i druku")}</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"/>
+                    <span><strong>{cmsText("pages/ItsSchoolPage.tsx", "0bc8d4b59e1e34", "Gotowe scenariusze zaj\u0119\u0107:")}</strong>{cmsText("pages/ItsSchoolPage.tsx", "329c54b5b5dda3", "konspekty metodyczne dla logoped\u00F3w i nauczycieli")}</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"/>
+                    <span><strong>{cmsText("pages/ItsSchoolPage.tsx", "eb7bcdbc82b804", "Bez limitu dzieci:")}</strong>{cmsText("pages/ItsSchoolPage.tsx", "c50877a0eb133a", "nielimitowana liczba uczni\u00F3w na 1 rocznej licencji")}</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"/>
+                    <span><strong>{cmsText("pages/ItsSchoolPage.tsx", "ba02b6847e0cb3", "Brak limit\u00F3w dobowych:")}</strong>{cmsText("pages/ItsSchoolPage.tsx", "201dbbe2289150", "trenuj z dowoln\u0105 liczb\u0105 dzieci w grafiku")}</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="mt-7 pt-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
+                <span>{cmsText("pages/ItsSchoolPage.tsx", "c787095dc11ed2", "Faktura VAT automatycznie")}</span>
+                <span className="font-bold text-emerald-700">{cmsText("pages/ItsSchoolPage.tsx", "9517f494260039", "Licencja plac\u00F3wkowa")}</span>
+              </div>
+            </div>
+
+            {/* Kontener 3: BONUS — Produkt Terapeuta (Wartość {cena:terapeuta}) */}
+            <div className="bg-gradient-to-b from-teal-50/80 via-card to-emerald-50/60 rounded-3xl p-7 border-2 border-teal-500 shadow-xl flex flex-col justify-between relative overflow-hidden group hover:border-teal-600 transition-all">
+              {/* Odznaka bonusu */}
+              <div className="absolute top-0 right-0 bg-gradient-to-l from-teal-600 to-emerald-600 text-white text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-bl-2xl shadow-sm flex items-center gap-1.5">
+                <Gift className="w-3.5 h-3.5"/>
+                <span>{cmsText("pages/ItsSchoolPage.tsx", "46fa8694deaeef", "Bonus w pakiecie")}</span>
+              </div>
+
+              <div>
+                <div className="flex items-center gap-3 mb-6 mt-1">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-600 to-emerald-600 text-white flex items-center justify-center shadow-md shadow-teal-600/30">
+                    <Stethoscope className="w-6 h-6"/>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-foreground">{cmsText("pages/ItsSchoolPage.tsx", "01e5a1392b06b0", "Produkt Terapeuta")}</h3>
+                    <p className="text-xs font-bold text-teal-700">{cmsText("pages/ItsSchoolPage.tsx", "ac84a943010832", "Warto\u015B\u0107 regularna: {cena:terapeuta}")}</p>
+                  </div>
+                </div>
+                <ul className="space-y-3.5 text-xs sm:text-sm text-foreground/90">
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5"/>
+                    <span><strong>{cmsText("pages/ItsSchoolPage.tsx", "f6150c787cd925", "Pe\u0142na licencja terapeutyczna:")}</strong>{cmsText("pages/ItsSchoolPage.tsx", "123df800c7551e", "profesjonalne narz\u0119dzie do gabinetu w cenie pakietu")}</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5"/>
+                    <span><strong>{cmsText("pages/ItsSchoolPage.tsx", "4bf7bd19eda52c", "Diagnoza PreTest & PostTest:")}</strong>{cmsText("pages/ItsSchoolPage.tsx", "eccba3c60090f2", "obiektywny pomiar percepcji s\u0142uchowej przed i po cyklu")}</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5"/>
+                    <span><strong>{cmsText("pages/ItsSchoolPage.tsx", "a5b10a8124002b", "Nadz\u00F3r nad treningami w domu:")}</strong>{cmsText("pages/ItsSchoolPage.tsx", "177ec44f78eb07", "mo\u017Cliwo\u015B\u0107 zlecania i podgl\u0105du \u0107wicze\u0144 domowych")}</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5"/>
+                    <span><strong>{cmsText("pages/ItsSchoolPage.tsx", "f85b7f7b8a9197", "Komplet narz\u0119dzi Providera:")}</strong>{cmsText("pages/ItsSchoolPage.tsx", "9ac17c57bb5594", "indywidualne \u015Bcie\u017Cki i dokumentacja kliniczna")}</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="mt-7 pt-4 border-t border-teal-200 flex items-center justify-between text-xs">
+                <span className="text-muted-foreground">{cmsText("pages/ItsSchoolPage.tsx", "7f16c89ed12231", "Warto\u015B\u0107: ")}<span className="line-through font-semibold text-slate-400">{cmsPrice("terapeuta", "799 z\u0142")}</span></span>
+                <span className="font-black text-emerald-800 bg-emerald-100 border border-emerald-300 px-2.5 py-1 rounded-lg">{cmsText("pages/ItsSchoolPage.tsx", "b2727b4bc08181", "W pakiecie: GRATIS")}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── PANEL TERAPEUTY & DANE KLINICZNE (NOWOCZESNY DASHBOARD SHOWCASE) ─── */}
+      <section className="py-20 bg-card/40 border-y border-border">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="lg:col-span-6 order-2 lg:order-1">
+              <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
+                <BarChart3 className="w-4 h-4 text-teal-600"/>{cmsText("pages/ItsSchoolPage.tsx", "657a8664109ef8", "Panel Diagnostyczny Terapeuty")}</motion.div>
+              <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-extrabold text-foreground tracking-tight mb-4">{cmsText("pages/ItsSchoolPage.tsx", "22f575b8474d59", "Pe\u0142ny wgl\u0105d w post\u0119py ka\u017Cdego dziecka")}</motion.h2>
+              <motion.p variants={fadeInUp} className="text-muted-foreground text-base leading-relaxed mb-6">{cmsText("pages/ItsSchoolPage.tsx", "8c5bbb28f78405", "Intuicyjny pulpit w chmurze pozwala b\u0142yskawicznie monitorowa\u0107 wyniki prowadzonych terapii. Masz dost\u0119p do dok\u0142adnej historii sesji, czasu reakcji i procentowej skuteczno\u015Bci r\u00F3\u017Cnicowania bod\u017Ac\u00F3w s\u0142uchowych.")}</motion.p>
+
+              {/* 4 konkretne metryki wartości */}
+              <motion.div variants={staggerContainer} className="grid grid-cols-2 gap-4">
+                {[
+            { value: "100%", label: "Obiektywizmu diagnozy", desc: "Twarde dane z PreTestów i PostTestów" },
+            { value: "PDF", label: "Raporty do druku", desc: "Gotowe zestawienia postępów dla rodzica" },
+            { value: "∞", label: "Bez limitu dzieci", desc: "1 licencja dla wszystkich uczniów placówki" },
+            { value: "24/7", label: "Dostęp w chmurze", desc: "Komputer, tablet i tablica interaktywna" },
+        ].map((stat, sIdx) => (<motion.div key={sIdx} variants={fadeInUp} className="bg-card rounded-2xl border border-border p-4 hover:border-teal-300 transition-colors shadow-sm">
+                    <p className="text-2xl sm:text-3xl font-black text-teal-600 mb-1">{stat.value}</p>
+                    <p className="text-xs font-bold text-foreground mb-1">{stat.label}</p>
+                    <p className="text-[11px] text-muted-foreground leading-tight">{stat.desc}</p>
+                  </motion.div>))}
+              </motion.div>
+            </motion.div>
+
+            {/* Dashboard Screenshot */}
+            <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="lg:col-span-6 order-1 lg:order-2 relative">
+              <div className="rounded-3xl overflow-hidden shadow-2xl border-2 border-teal-100 bg-white">
+                <img src={therapistDashboardImg} alt="Panel terapeuty ITS GoBrain Pre & School" className="w-full object-cover" loading="lazy" decoding="async"/>
+              </div>
+              <div className="absolute -top-4 -right-4 hidden sm:flex items-center gap-2.5 bg-slate-950 text-white rounded-2xl px-4 py-2.5 shadow-xl border border-teal-500/30 text-xs font-bold">
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"/>
+                <span>{cmsText("pages/ItsSchoolPage.tsx", "bec3cdca6a0e7c", "Pulpit dost\u0119pny na \u017Cywo")}</span>
+              </div>
             </motion.div>
 
           </div>
@@ -397,303 +658,6 @@ export default function ItsSchoolPage() {
         </div>
       </section>
 
-      {/* ─── EFEKTY W JĘZYKU KORZYŚCI: EFEKT WOW (LUKSUSOWY BENTO GRID) ─── */}
-      <section className="py-20 md:py-28 bg-slate-950 text-white relative overflow-hidden">
-        {/* Delikatne tła świetlne */}
-        <div className="absolute top-1/4 -left-32 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"/>
-        <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"/>
-
-        <div className="container mx-auto px-4 max-w-6xl relative z-10">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="text-center mb-16 max-w-3xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/20 text-teal-300 text-xs font-bold uppercase tracking-wider mb-4 border border-teal-400/30 backdrop-blur-md">
-              <Zap className="w-4 h-4 text-teal-300"/>
-              <span>{cmsText("pages/ItsSchoolPage.tsx", "a967daa7c99894", "Realne rezultaty w codziennej praktyce")}</span>
-            </div>
-            <motion.h2 variants={fadeInUp} className="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-4">{cmsText("pages/ItsSchoolPage.tsx", "0840c7bd7d1994", "Co zyskuje Tw\u00F3j gabinet, plac\u00F3wka i dziecko?")}</motion.h2>
-            <motion.p variants={fadeInUp} className="text-slate-300 text-base sm:text-lg leading-relaxed">{cmsText("pages/ItsSchoolPage.tsx", "a44ff2c5306dc4", "Rezultaty, kt\u00F3re zauwa\u017Cysz od pierwszych tygodni stosowania. Napisane j\u0119zykiem konkretnych korzy\u015Bci.")}</motion.p>
-          </motion.div>
-
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Duża karta 1 */}
-            <motion.div variants={fadeInUp} className="md:col-span-2 rounded-3xl bg-slate-900/90 border border-teal-500/30 p-8 sm:p-10 flex flex-col justify-between shadow-2xl relative overflow-hidden group hover:border-teal-400/60 transition-all">
-              <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-teal-500/10 rounded-full blur-2xl group-hover:bg-teal-500/20 transition-all"/>
-              <div>
-                <span className="text-xs font-bold uppercase px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/30 mb-4 inline-block">{cmsText("pages/ItsSchoolPage.tsx", "95c7fb265ada14", "Efektywno\u015B\u0107 i oszcz\u0119dno\u015B\u0107 czasu")}</span>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-3 leading-snug">{cmsText("pages/ItsSchoolPage.tsx", "20bcca0591ab7f", "Skr\u00F3cenie czasu tradycyjnej terapii nawet o po\u0142ow\u0119")}</h3>
-                <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 max-w-xl">{cmsText("pages/ItsSchoolPage.tsx", "a08119c2bc4559", "Przetwarzanie s\u0142uchowe to fundament mowy i nauki. Gdy m\u00F3zg dziecka zaczyna bezb\u0142\u0119dnie filtrowa\u0107 d\u017Awi\u0119ki, tradycyjne \u0107wiczenia logopedyczne i pedagogiczne przynosz\u0105 spektakularne efekty znacznie szybciej. Zamiast rocznego impasu \u2014 widoczne post\u0119py z miesi\u0105ca na miesi\u0105c.")}</p>
-              </div>
-              <div className="grid grid-cols-2 gap-4 pt-4 border-t border-slate-800 text-xs sm:text-sm">
-                <div className="flex items-center gap-2 text-teal-200">
-                  <CheckCircle2 className="w-5 h-5 text-teal-400 shrink-0"/>
-                  <span>{cmsText("pages/ItsSchoolPage.tsx", "1c5a5589e4963c", "Szybsze wywo\u0142ywanie g\u0142osek")}</span>
-                </div>
-                <div className="flex items-center gap-2 text-teal-200">
-                  <CheckCircle2 className="w-5 h-5 text-teal-400 shrink-0"/>
-                  <span>{cmsText("pages/ItsSchoolPage.tsx", "c86828f0b84a63", "Mniej frustracji u rodzica")}</span>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Karta 2 */}
-            <motion.div variants={fadeInUp} className="rounded-3xl bg-slate-900/90 border border-slate-800 p-8 flex flex-col justify-between shadow-2xl hover:border-teal-500/40 transition-all">
-              <div>
-                <div className="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-300 flex items-center justify-center mb-6 border border-amber-500/30">
-                  <Sparkles className="w-6 h-6"/>
-                </div>
-                <h3 className="text-xl font-bold text-white mb-2 leading-snug">{cmsText("pages/ItsSchoolPage.tsx", "814ba56497fb95", "100% zaanga\u017Cowania: Koniec z oporem dziecka")}</h3>
-                <p className="text-slate-300 text-sm leading-relaxed mb-4">{cmsText("pages/ItsSchoolPage.tsx", "5a044b52a1111e", "Dzieci nie chc\u0105 nudnych \u0107wicze\u0144 przy biurku. W ITS GoBrain \u0107wicz\u0105 z u\u015Bmiechem, zdobywaj\u0105c punkty w grach. Sami dopytuj\u0105, kiedy kolejne zaj\u0119cia!")}</p>
-              </div>
-              <div className="pt-4 border-t border-slate-800 text-xs font-semibold text-amber-300">{cmsText("pages/ItsSchoolPage.tsx", "bee00dda980e6a", "Zero p\u0142aczu i opor\u00F3w na sesjach terapeutycznych.")}</div>
-            </motion.div>
-
-            {/* Karta 3 */}
-            <motion.div variants={fadeInUp} className="rounded-3xl bg-slate-900/90 border border-slate-800 p-8 flex flex-col justify-between shadow-2xl hover:border-teal-500/40 transition-all">
-              <div>
-                <div className="w-12 h-12 rounded-2xl bg-blue-500/20 text-blue-300 flex items-center justify-center mb-6 border border-blue-500/30">
-                  <Ear className="w-6 h-6"/>
-                </div>
-                <h3 className="text-xl font-bold text-white mb-2 leading-snug">{cmsText("pages/ItsSchoolPage.tsx", "b8e0ca4de15751", "Uwa\u017Cne s\u0142uchanie w ha\u0142asie szkolnym")}</h3>
-                <p className="text-slate-300 text-sm leading-relaxed mb-4">{cmsText("pages/ItsSchoolPage.tsx", "a47b5062d3014a", "Ucze\u0144 przestaje \u201Ewy\u0142\u0105cza\u0107 si\u0119\u201D w g\u0142o\u015Bnej klasie. Zaczyna natychmiast wy\u0142apywa\u0107 polecenia nauczyciela i nie gubi w\u0105tku podczas lekcji.")}</p>
-              </div>
-              <div className="pt-4 border-t border-slate-800 text-xs font-semibold text-blue-300">{cmsText("pages/ItsSchoolPage.tsx", "ea7f649fb511d6", "Koniec powtarzania polece\u0144 po 5 razy.")}</div>
-            </motion.div>
-
-            {/* Duża karta 4 */}
-            <motion.div variants={fadeInUp} className="md:col-span-2 rounded-3xl bg-gradient-to-br from-slate-900 to-teal-950/80 border border-teal-500/30 p-8 sm:p-10 flex flex-col justify-between shadow-2xl relative overflow-hidden group hover:border-teal-400/60 transition-all">
-              <div>
-                <span className="text-xs font-bold uppercase px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 mb-4 inline-block">{cmsText("pages/ItsSchoolPage.tsx", "306c2a4745b280", "Ratunek dla trudnych przypadk\u00F3w (SPE)")}</span>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-3 leading-snug">{cmsText("pages/ItsSchoolPage.tsx", "e0ee1d7bb5fbb9", "Dzia\u0142a tam, gdzie inne treningi okaza\u0142y si\u0119 za trudne")}</h3>
-                <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 max-w-xl">{cmsText("pages/ItsSchoolPage.tsx", "1948b393acc34f", "Wiele program\u00F3w stymulacji s\u0142uchowej frustruje dzieci z op\u00F3\u017Anionym rozwojem mowy (ORM), alali\u0105, spektrum autyzmu czy CAPD ze wzgl\u0119du na zbyt wyg\u00F3rowany pr\u00F3g wej\u015Bcia. ITS GoBrain adaptacyjnie dopasowuje trudno\u015B\u0107, daj\u0105c dziecku poczucie natychmiastowego sukcesu i odbudowuj\u0105c wiar\u0119 we w\u0142asne mo\u017Cliwo\u015Bci.")}</p>
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4 border-t border-slate-800 text-xs text-slate-200">
-                <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-400"/>{cmsText("pages/ItsSchoolPage.tsx", "d61f892583d64a", "CAPD / APD")}</span>
-                <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-400"/>{cmsText("pages/ItsSchoolPage.tsx", "ec49bf25051efd", "Autyzm / Zesp\u00F3\u0142 Aspergera")}</span>
-                <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-400"/>{cmsText("pages/ItsSchoolPage.tsx", "e8d0dbf1971b7c", "Ryzyko dysleksji & ADHD")}</span>
-              </div>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ─── CO ZAWIERA LICENCJA PRE & SCHOOL (3 KONTENERY W TYM BONUS TERAPEUTA 799 ZŁ) ─── */}
-      <section className="py-20 bg-background border-b border-border">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="text-center mb-14">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold uppercase tracking-wider mb-3">
-              <Gift className="w-4 h-4 text-teal-600"/>
-              <span>{cmsText("pages/ItsSchoolPage.tsx", "dfe8892f4762d8", "Warto\u015B\u0107 bonusu ({cena:terapeuta}) r\u00F3wna cenie ca\u0142ej licencji!")}</span>
-            </div>
-            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-extrabold text-foreground mb-3">{cmsText("pages/ItsSchoolPage.tsx", "ca88b89e6fd887", "Co dok\u0142adnie zawiera licencja ")}<span className="whitespace-nowrap text-teal-600">{cmsText("pages/ItsSchoolPage.tsx", "0abbb3dce3cb5a", "Pre & School")}</span>{cmsText("pages/ItsSchoolPage.tsx", "e6683ad13d11ff", "?")}</motion.h2>
-            <motion.p variants={fadeInUp} className="text-base text-muted-foreground max-w-2xl mx-auto">{cmsText("pages/ItsSchoolPage.tsx", "0659df0146990f", "Wszystko, czego potrzebuje nowoczesny gabinet, przedszkole lub szko\u0142a \u2014 w\u0142\u0105cznie z pe\u0142n\u0105 licencj\u0105 terapeutyczn\u0105 w pakiecie.")}</motion.p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Kontener 1: Narzędzia interaktywne */}
-            <div className="bg-card rounded-3xl p-7 border border-border shadow-sm flex flex-col justify-between hover:border-teal-300 transition-all">
-              <div>
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center">
-                    <Laptop className="w-6 h-6"/>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-foreground">{cmsText("pages/ItsSchoolPage.tsx", "66032639adc5b0", "Platforma Cyfrowa")}</h3>
-                    <p className="text-xs text-muted-foreground">{cmsText("pages/ItsSchoolPage.tsx", "b16d892040eaf9", "Dost\u0119p w chmurze 24/7")}</p>
-                  </div>
-                </div>
-                <ul className="space-y-3.5 text-xs sm:text-sm text-foreground/90">
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5"/>
-                    <span><strong>{cmsText("pages/ItsSchoolPage.tsx", "e2541cc33dec17", "Trening stymulacji s\u0142uchowej")}</strong>{cmsText("pages/ItsSchoolPage.tsx", "0c169be99f52e8", "z adaptacyjnym poziomem trudno\u015Bci")}</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5"/>
-                    <span><strong>{cmsText("pages/ItsSchoolPage.tsx", "d8b950b1722d95", "Dost\u0119p do program\u00F3w edukacyjnych:")}</strong>{cmsText("pages/ItsSchoolPage.tsx", "06462797300e26", "s\u0142uch fonemowy, litery, czytanie, pami\u0119\u0107 i uwaga")}</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5"/>
-                    <span><strong>{cmsText("pages/ItsSchoolPage.tsx", "d433a5f4c64032", "Panel diagnostyczny:")}</strong>{cmsText("pages/ItsSchoolPage.tsx", "c9afba8fa0269c", "monitoring wynik\u00F3w i historia sesji podopiecznych")}</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5"/>
-                    <span><strong>{cmsText("pages/ItsSchoolPage.tsx", "5907eeb6d8bbbc", "Raporty do druku:")}</strong>{cmsText("pages/ItsSchoolPage.tsx", "88755322b08a58", "automatyczne podsumowania dla rodzica i dyrekcji")}</span>
-                  </li>
-                </ul>
-              </div>
-              <div className="mt-7 pt-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
-                <span>{cmsText("pages/ItsSchoolPage.tsx", "7e2f4c7e729cc8", "Komputery, tablety, tablice")}</span>
-                <span className="font-bold text-teal-700">{cmsText("pages/ItsSchoolPage.tsx", "caf4ce3487a2d6", "Dost\u0119p 24/7")}</span>
-              </div>
-            </div>
-
-            {/* Kontener 2: Pomoce do druku i warunki licencyjne */}
-            <div className="bg-card rounded-3xl p-7 border border-border shadow-sm flex flex-col justify-between hover:border-emerald-300 transition-all">
-              <div>
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
-                    <Printer className="w-6 h-6"/>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-foreground">{cmsText("pages/ItsSchoolPage.tsx", "760192f1083554", "Materia\u0142y do Druku")}</h3>
-                    <p className="text-xs text-muted-foreground">{cmsText("pages/ItsSchoolPage.tsx", "c7a9234435b653", "Gwarancja ekonomiczna dla plac\u00F3wki")}</p>
-                  </div>
-                </div>
-                <ul className="space-y-3.5 text-xs sm:text-sm text-foreground/90">
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"/>
-                    <span><strong>{cmsText("pages/ItsSchoolPage.tsx", "fbaee9fde6bbfc", "Baza pomocy terapeutycznych (PDF):")}</strong>{cmsText("pages/ItsSchoolPage.tsx", "047a1d50df9c62", "karty pracy do pobrania i druku")}</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"/>
-                    <span><strong>{cmsText("pages/ItsSchoolPage.tsx", "0bc8d4b59e1e34", "Gotowe scenariusze zaj\u0119\u0107:")}</strong>{cmsText("pages/ItsSchoolPage.tsx", "329c54b5b5dda3", "konspekty metodyczne dla logoped\u00F3w i nauczycieli")}</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"/>
-                    <span><strong>{cmsText("pages/ItsSchoolPage.tsx", "eb7bcdbc82b804", "Bez limitu dzieci:")}</strong>{cmsText("pages/ItsSchoolPage.tsx", "c50877a0eb133a", "nielimitowana liczba uczni\u00F3w na 1 rocznej licencji")}</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"/>
-                    <span><strong>{cmsText("pages/ItsSchoolPage.tsx", "ba02b6847e0cb3", "Brak limit\u00F3w dobowych:")}</strong>{cmsText("pages/ItsSchoolPage.tsx", "201dbbe2289150", "trenuj z dowoln\u0105 liczb\u0105 dzieci w grafiku")}</span>
-                  </li>
-                </ul>
-              </div>
-              <div className="mt-7 pt-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
-                <span>{cmsText("pages/ItsSchoolPage.tsx", "c787095dc11ed2", "Faktura VAT automatycznie")}</span>
-                <span className="font-bold text-emerald-700">{cmsText("pages/ItsSchoolPage.tsx", "9517f494260039", "Licencja plac\u00F3wkowa")}</span>
-              </div>
-            </div>
-
-            {/* Kontener 3: BONUS — Produkt Terapeuta (Wartość {cena:terapeuta}) */}
-            <div className="bg-gradient-to-b from-teal-50/80 via-card to-emerald-50/60 rounded-3xl p-7 border-2 border-teal-500 shadow-xl flex flex-col justify-between relative overflow-hidden group hover:border-teal-600 transition-all">
-              {/* Odznaka bonusu */}
-              <div className="absolute top-0 right-0 bg-gradient-to-l from-teal-600 to-emerald-600 text-white text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-bl-2xl shadow-sm flex items-center gap-1.5">
-                <Gift className="w-3.5 h-3.5"/>
-                <span>{cmsText("pages/ItsSchoolPage.tsx", "46fa8694deaeef", "Bonus w pakiecie")}</span>
-              </div>
-
-              <div>
-                <div className="flex items-center gap-3 mb-6 mt-1">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-600 to-emerald-600 text-white flex items-center justify-center shadow-md shadow-teal-600/30">
-                    <Stethoscope className="w-6 h-6"/>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-foreground">{cmsText("pages/ItsSchoolPage.tsx", "01e5a1392b06b0", "Produkt Terapeuta")}</h3>
-                    <p className="text-xs font-bold text-teal-700">{cmsText("pages/ItsSchoolPage.tsx", "ac84a943010832", "Warto\u015B\u0107 regularna: {cena:terapeuta}")}</p>
-                  </div>
-                </div>
-                <ul className="space-y-3.5 text-xs sm:text-sm text-foreground/90">
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5"/>
-                    <span><strong>{cmsText("pages/ItsSchoolPage.tsx", "f6150c787cd925", "Pe\u0142na licencja terapeutyczna:")}</strong>{cmsText("pages/ItsSchoolPage.tsx", "123df800c7551e", "profesjonalne narz\u0119dzie do gabinetu w cenie pakietu")}</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5"/>
-                    <span><strong>{cmsText("pages/ItsSchoolPage.tsx", "4bf7bd19eda52c", "Diagnoza PreTest & PostTest:")}</strong>{cmsText("pages/ItsSchoolPage.tsx", "eccba3c60090f2", "obiektywny pomiar percepcji s\u0142uchowej przed i po cyklu")}</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5"/>
-                    <span><strong>{cmsText("pages/ItsSchoolPage.tsx", "a5b10a8124002b", "Nadz\u00F3r nad treningami w domu:")}</strong>{cmsText("pages/ItsSchoolPage.tsx", "177ec44f78eb07", "mo\u017Cliwo\u015B\u0107 zlecania i podgl\u0105du \u0107wicze\u0144 domowych")}</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5"/>
-                    <span><strong>{cmsText("pages/ItsSchoolPage.tsx", "f85b7f7b8a9197", "Komplet narz\u0119dzi Providera:")}</strong>{cmsText("pages/ItsSchoolPage.tsx", "9ac17c57bb5594", "indywidualne \u015Bcie\u017Cki i dokumentacja kliniczna")}</span>
-                  </li>
-                </ul>
-              </div>
-              <div className="mt-7 pt-4 border-t border-teal-200 flex items-center justify-between text-xs">
-                <span className="text-muted-foreground">{cmsText("pages/ItsSchoolPage.tsx", "7f16c89ed12231", "Warto\u015B\u0107: ")}<span className="line-through font-semibold text-slate-400">{cmsPrice("terapeuta", "799 z\u0142")}</span></span>
-                <span className="font-black text-emerald-800 bg-emerald-100 border border-emerald-300 px-2.5 py-1 rounded-lg">{cmsText("pages/ItsSchoolPage.tsx", "b2727b4bc08181", "W pakiecie: GRATIS")}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── DLA KOGO: PRECYZYJNE GRUPY DOCELOWE (PREMIUM KAFELKI) ─── */}
-      <section className="py-20 md:py-28 bg-card/50 border-b border-border">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="text-center mb-16 max-w-3xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-              <Users className="w-4 h-4 text-teal-600"/>
-              <span>{cmsText("pages/ItsSchoolPage.tsx", "555ba604968a08", "Dedykowane \u015Brodowisko dla specjalist\u00F3w")}</span>
-            </div>
-            <motion.h2 variants={fadeInUp} className="text-3xl md:text-5xl font-extrabold text-foreground tracking-tight mb-4">{cmsText("pages/ItsSchoolPage.tsx", "7a88b5c9e5f6d4", "Dla kogo stworzyli\u015Bmy ")}<span className="whitespace-nowrap text-teal-600">{cmsText("pages/ItsSchoolPage.tsx", "4ccf33443e914b", "Pre & School")}</span>{cmsText("pages/ItsSchoolPage.tsx", "a4d537d678f610", "?")}</motion.h2>
-            <motion.p variants={fadeInUp} className="text-base sm:text-lg text-muted-foreground leading-relaxed">{cmsText("pages/ItsSchoolPage.tsx", "e65d57603ea145", "Elastyczna licencja plac\u00F3wkowa zaprojektowana do pracy indywidualnej 1:1, w ma\u0142ych grupach terapeutycznych oraz z ca\u0142ymi klasami.")}</motion.p>
-          </motion.div>
-
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-            {
-                icon: Stethoscope,
-                color: "bg-teal-100 text-teal-700 border-teal-200",
-                tag: "Gabinety & Poradnie",
-                title: "Gabinety Logopedyczne i Terapeutyczne",
-                desc: "Dla logopedów, neurologopedów i terapeutów pedagogicznych. Praca z dziesiątkami pacjentów bez dodatkowych opłat, urozmaicenie ćwiczeń tradycyjnych.",
-                bullets: ["Praca 1:1 na tablecie/laptopie", "Generowanie raportów dla rodziców", "Pomoce PDF do stolika"],
-            },
-            {
-                icon: School,
-                color: "bg-blue-100 text-blue-700 border-blue-200",
-                tag: "Edukacja wczesnoszkolna",
-                title: "Szkoły Podstawowe & Świetlice",
-                desc: "Zajęcia korekcyjno-kompensacyjne, rewalidacja, wsparcie uczniów ze SPE oraz dynamiczne zajęcia grupowe na tablicach interaktywnych.",
-                bullets: ["Praca z całą klasą na tablicy", "Zajęcia wyrównawcze ze SPE", "Lepsza uwaga na lekcjach"],
-            },
-            {
-                icon: GraduationCap,
-                color: "bg-purple-100 text-purple-700 border-purple-200",
-                tag: "Specjaliści w oświacie",
-                title: "Szkolni Logopedzi i Pedagodzy",
-                desc: "Kompletne narzędzie metodyczne do diagnozy i codziennej terapii. Dostęp do gotowych scenariuszy zajęć i testów przesiewowych (Pre/PostTest).",
-                bullets: ["Gotowe konspekty zajęć", "Oszczędność czasu na przygotowaniach", "Diagnoza przesiewowa"],
-            },
-            {
-                icon: Sparkles,
-                color: "bg-amber-100 text-amber-800 border-amber-200",
-                tag: "Wczesny start (od 5 lat)",
-                title: "Przedszkola & Oddziały Przedszkolne",
-                desc: "Wczesna profilaktyka wad wymowy, nauka liter, stymulacja uwagi i percepcji słuchowej w formie angażujących gier i animacji.",
-                bullets: ["Nauka liter i alfabetu", "Zapobieganie wadom wymowy", "Forma kolorowej gry"],
-            },
-            {
-                icon: Building2,
-                color: "bg-emerald-100 text-emerald-700 border-emerald-200",
-                tag: "Terapia specjalistyczna",
-                title: "Ośrodki Wczesnej Interwencji & SPE",
-                desc: "Dla placówek pracujących z dziećmi z autyzmem, alalią, ORM, niedosłuchem, CAPD i ADHD. Adaptacyjny poziom trudności radzi sobie w najtrudniejszych przypadkach.",
-                bullets: ["Niski próg wejścia (bez frustracji)", "Adaptacja do możliwości dziecka", "Stałe monitorowanie postępów"],
-            },
-            {
-                icon: BadgeCheck,
-                color: "bg-rose-100 text-rose-700 border-rose-200",
-                tag: "Licencja nielimitowana",
-                title: "Poradnie Psychologiczno-Pedagogiczne",
-                desc: "Wieloaspektowa diagnoza i trening słuchowy dla rejonu. Jedna opłata roczna pokrywa wszystkich specjalistów i pacjentów w placówce.",
-                bullets: ["1 licencja = wszyscy specjaliści", "Brak limitów stanowiskowych", "Faktura VAT na placówkę"],
-            },
-        ].map((item, idx) => (<motion.div key={idx} variants={fadeInUp} className="bg-card border border-border rounded-3xl p-7 shadow-sm hover:shadow-xl hover:border-teal-300 transition-all flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-5">
-                    <div className={`w-12 h-12 rounded-2xl ${item.color} border flex items-center justify-center`}>
-                      <item.icon className="w-6 h-6"/>
-                    </div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-100 text-slate-700">
-                      {item.tag}
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-bold text-foreground mb-2.5 leading-snug">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6">{item.desc}</p>
-                </div>
-                <div className="pt-4 border-t border-border/80 space-y-2">
-                  {item.bullets.map((bullet, bIdx) => (<div key={bIdx} className="flex items-center gap-2 text-xs font-medium text-foreground/80">
-                      <Check className="w-3.5 h-3.5 text-teal-600 shrink-0"/>
-                      <span>{bullet}</span>
-                    </div>))}
-                </div>
-              </motion.div>))}
-          </motion.div>
-        </div>
-      </section>
-
       {/* ─── PROFESJONALNE NARZĘDZIE DLA TERAPEUTÓW (NOWOCZESNY SPLIT FEATURE) ─── */}
       <section className="py-20 md:py-28 bg-background border-b border-border">
         <div className="container mx-auto px-4 max-w-6xl">
@@ -787,44 +751,83 @@ export default function ItsSchoolPage() {
         </div>
       </section>
 
-      {/* ─── PANEL TERAPEUTY & DANE KLINICZNE (NOWOCZESNY DASHBOARD SHOWCASE) ─── */}
-      <section className="py-20 bg-card/40 border-y border-border">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="lg:col-span-6 order-2 lg:order-1">
-              <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200">
-                <BarChart3 className="w-4 h-4 text-teal-600"/>{cmsText("pages/ItsSchoolPage.tsx", "657a8664109ef8", "Panel Diagnostyczny Terapeuty")}</motion.div>
-              <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-extrabold text-foreground tracking-tight mb-4">{cmsText("pages/ItsSchoolPage.tsx", "22f575b8474d59", "Pe\u0142ny wgl\u0105d w post\u0119py ka\u017Cdego dziecka")}</motion.h2>
-              <motion.p variants={fadeInUp} className="text-muted-foreground text-base leading-relaxed mb-6">{cmsText("pages/ItsSchoolPage.tsx", "8c5bbb28f78405", "Intuicyjny pulpit w chmurze pozwala b\u0142yskawicznie monitorowa\u0107 wyniki prowadzonych terapii. Masz dost\u0119p do dok\u0142adnej historii sesji, czasu reakcji i procentowej skuteczno\u015Bci r\u00F3\u017Cnicowania bod\u017Ac\u00F3w s\u0142uchowych.")}</motion.p>
+      <div className="container mx-auto px-4 max-w-6xl"><DecisionNote id={5}>Sekcja niżej obiecuje m.in. „skrócenie czasu terapii nawet o połowę” i „działa tam, gdzie inne treningi okazały się za trudne”. Zostawiamy, łagodzimy czy usuwamy?</DecisionNote></div>
 
-              {/* 4 konkretne metryki wartości */}
-              <motion.div variants={staggerContainer} className="grid grid-cols-2 gap-4">
-                {[
-            { value: "100%", label: "Obiektywizmu diagnozy", desc: "Twarde dane z PreTestów i PostTestów" },
-            { value: "PDF", label: "Raporty do druku", desc: "Gotowe zestawienia postępów dla rodzica" },
-            { value: "∞", label: "Bez limitu dzieci", desc: "1 licencja dla wszystkich uczniów placówki" },
-            { value: "24/7", label: "Dostęp w chmurze", desc: "Komputer, tablet i tablica interaktywna" },
-        ].map((stat, sIdx) => (<motion.div key={sIdx} variants={fadeInUp} className="bg-card rounded-2xl border border-border p-4 hover:border-teal-300 transition-colors shadow-sm">
-                    <p className="text-2xl sm:text-3xl font-black text-teal-600 mb-1">{stat.value}</p>
-                    <p className="text-xs font-bold text-foreground mb-1">{stat.label}</p>
-                    <p className="text-[11px] text-muted-foreground leading-tight">{stat.desc}</p>
-                  </motion.div>))}
-              </motion.div>
+      {/* ─── EFEKTY W JĘZYKU KORZYŚCI: EFEKT WOW (LUKSUSOWY BENTO GRID) ─── */}
+      <section className="py-20 md:py-28 bg-slate-950 text-white relative overflow-hidden">
+        {/* Delikatne tła świetlne */}
+        <div className="absolute top-1/4 -left-32 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"/>
+        <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"/>
+
+        <div className="container mx-auto px-4 max-w-6xl relative z-10">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="text-center mb-16 max-w-3xl mx-auto">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/20 text-teal-300 text-xs font-bold uppercase tracking-wider mb-4 border border-teal-400/30 backdrop-blur-md">
+              <Zap className="w-4 h-4 text-teal-300"/>
+              <span>{cmsText("pages/ItsSchoolPage.tsx", "a967daa7c99894", "Realne rezultaty w codziennej praktyce")}</span>
+            </div>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-4">{cmsText("pages/ItsSchoolPage.tsx", "0840c7bd7d1994", "Co zyskuje Tw\u00F3j gabinet, plac\u00F3wka i dziecko?")}</motion.h2>
+            <motion.p variants={fadeInUp} className="text-slate-300 text-base sm:text-lg leading-relaxed">{cmsText("pages/ItsSchoolPage.tsx", "a44ff2c5306dc4", "Rezultaty, kt\u00F3re zauwa\u017Cysz od pierwszych tygodni stosowania. Napisane j\u0119zykiem konkretnych korzy\u015Bci.")}</motion.p>
+          </motion.div>
+
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Duża karta 1 */}
+            <motion.div variants={fadeInUp} className="md:col-span-2 rounded-3xl bg-slate-900/90 border border-teal-500/30 p-8 sm:p-10 flex flex-col justify-between shadow-2xl relative overflow-hidden group hover:border-teal-400/60 transition-all">
+              <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-teal-500/10 rounded-full blur-2xl group-hover:bg-teal-500/20 transition-all"/>
+              <div>
+                <span className="text-xs font-bold uppercase px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/30 mb-4 inline-block">{cmsText("pages/ItsSchoolPage.tsx", "95c7fb265ada14", "Efektywno\u015B\u0107 i oszcz\u0119dno\u015B\u0107 czasu")}</span>
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-3 leading-snug">{cmsText("pages/ItsSchoolPage.tsx", "20bcca0591ab7f", "Skr\u00F3cenie czasu tradycyjnej terapii nawet o po\u0142ow\u0119")}</h3>
+                <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 max-w-xl">{cmsText("pages/ItsSchoolPage.tsx", "a08119c2bc4559", "Przetwarzanie s\u0142uchowe to fundament mowy i nauki. Gdy m\u00F3zg dziecka zaczyna bezb\u0142\u0119dnie filtrowa\u0107 d\u017Awi\u0119ki, tradycyjne \u0107wiczenia logopedyczne i pedagogiczne przynosz\u0105 spektakularne efekty znacznie szybciej. Zamiast rocznego impasu \u2014 widoczne post\u0119py z miesi\u0105ca na miesi\u0105c.")}</p>
+              </div>
+              <div className="grid grid-cols-2 gap-4 pt-4 border-t border-slate-800 text-xs sm:text-sm">
+                <div className="flex items-center gap-2 text-teal-200">
+                  <CheckCircle2 className="w-5 h-5 text-teal-400 shrink-0"/>
+                  <span>{cmsText("pages/ItsSchoolPage.tsx", "1c5a5589e4963c", "Szybsze wywo\u0142ywanie g\u0142osek")}</span>
+                </div>
+                <div className="flex items-center gap-2 text-teal-200">
+                  <CheckCircle2 className="w-5 h-5 text-teal-400 shrink-0"/>
+                  <span>{cmsText("pages/ItsSchoolPage.tsx", "c86828f0b84a63", "Mniej frustracji u rodzica")}</span>
+                </div>
+              </div>
             </motion.div>
 
-            {/* Dashboard Screenshot */}
-            <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="lg:col-span-6 order-1 lg:order-2 relative">
-              <div className="rounded-3xl overflow-hidden shadow-2xl border-2 border-teal-100 bg-white">
-                <img src={therapistDashboardImg} alt="Panel terapeuty ITS GoBrain Pre & School" className="w-full object-cover" loading="lazy" decoding="async"/>
+            {/* Karta 2 */}
+            <motion.div variants={fadeInUp} className="rounded-3xl bg-slate-900/90 border border-slate-800 p-8 flex flex-col justify-between shadow-2xl hover:border-teal-500/40 transition-all">
+              <div>
+                <div className="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-300 flex items-center justify-center mb-6 border border-amber-500/30">
+                  <Sparkles className="w-6 h-6"/>
+                </div>
+                <h3 className="text-xl font-bold text-white mb-2 leading-snug">{cmsText("pages/ItsSchoolPage.tsx", "814ba56497fb95", "100% zaanga\u017Cowania: Koniec z oporem dziecka")}</h3>
+                <p className="text-slate-300 text-sm leading-relaxed mb-4">{cmsText("pages/ItsSchoolPage.tsx", "5a044b52a1111e", "Dzieci nie chc\u0105 nudnych \u0107wicze\u0144 przy biurku. W ITS GoBrain \u0107wicz\u0105 z u\u015Bmiechem, zdobywaj\u0105c punkty w grach. Sami dopytuj\u0105, kiedy kolejne zaj\u0119cia!")}</p>
               </div>
-              <div className="absolute -top-4 -right-4 hidden sm:flex items-center gap-2.5 bg-slate-950 text-white rounded-2xl px-4 py-2.5 shadow-xl border border-teal-500/30 text-xs font-bold">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"/>
-                <span>{cmsText("pages/ItsSchoolPage.tsx", "bec3cdca6a0e7c", "Pulpit dost\u0119pny na \u017Cywo")}</span>
-              </div>
+              <div className="pt-4 border-t border-slate-800 text-xs font-semibold text-amber-300">{cmsText("pages/ItsSchoolPage.tsx", "bee00dda980e6a", "Zero p\u0142aczu i opor\u00F3w na sesjach terapeutycznych.")}</div>
             </motion.div>
 
-          </div>
+            {/* Karta 3 */}
+            <motion.div variants={fadeInUp} className="rounded-3xl bg-slate-900/90 border border-slate-800 p-8 flex flex-col justify-between shadow-2xl hover:border-teal-500/40 transition-all">
+              <div>
+                <div className="w-12 h-12 rounded-2xl bg-blue-500/20 text-blue-300 flex items-center justify-center mb-6 border border-blue-500/30">
+                  <Ear className="w-6 h-6"/>
+                </div>
+                <h3 className="text-xl font-bold text-white mb-2 leading-snug">{cmsText("pages/ItsSchoolPage.tsx", "b8e0ca4de15751", "Uwa\u017Cne s\u0142uchanie w ha\u0142asie szkolnym")}</h3>
+                <p className="text-slate-300 text-sm leading-relaxed mb-4">{cmsText("pages/ItsSchoolPage.tsx", "a47b5062d3014a", "Ucze\u0144 przestaje \u201Ewy\u0142\u0105cza\u0107 si\u0119\u201D w g\u0142o\u015Bnej klasie. Zaczyna natychmiast wy\u0142apywa\u0107 polecenia nauczyciela i nie gubi w\u0105tku podczas lekcji.")}</p>
+              </div>
+              <div className="pt-4 border-t border-slate-800 text-xs font-semibold text-blue-300">{cmsText("pages/ItsSchoolPage.tsx", "ea7f649fb511d6", "Koniec powtarzania polece\u0144 po 5 razy.")}</div>
+            </motion.div>
+
+            {/* Duża karta 4 */}
+            <motion.div variants={fadeInUp} className="md:col-span-2 rounded-3xl bg-gradient-to-br from-slate-900 to-teal-950/80 border border-teal-500/30 p-8 sm:p-10 flex flex-col justify-between shadow-2xl relative overflow-hidden group hover:border-teal-400/60 transition-all">
+              <div>
+                <span className="text-xs font-bold uppercase px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 mb-4 inline-block">{cmsText("pages/ItsSchoolPage.tsx", "306c2a4745b280", "Ratunek dla trudnych przypadk\u00F3w (SPE)")}</span>
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-3 leading-snug">{cmsText("pages/ItsSchoolPage.tsx", "e0ee1d7bb5fbb9", "Dzia\u0142a tam, gdzie inne treningi okaza\u0142y si\u0119 za trudne")}</h3>
+                <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 max-w-xl">{cmsText("pages/ItsSchoolPage.tsx", "1948b393acc34f", "Wiele program\u00F3w stymulacji s\u0142uchowej frustruje dzieci z op\u00F3\u017Anionym rozwojem mowy (ORM), alali\u0105, spektrum autyzmu czy CAPD ze wzgl\u0119du na zbyt wyg\u00F3rowany pr\u00F3g wej\u015Bcia. ITS GoBrain adaptacyjnie dopasowuje trudno\u015B\u0107, daj\u0105c dziecku poczucie natychmiastowego sukcesu i odbudowuj\u0105c wiar\u0119 we w\u0142asne mo\u017Cliwo\u015Bci.")}</p>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4 border-t border-slate-800 text-xs text-slate-200">
+                <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-400"/>{cmsText("pages/ItsSchoolPage.tsx", "d61f892583d64a", "CAPD / APD")}</span>
+                <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-400"/>{cmsText("pages/ItsSchoolPage.tsx", "ec49bf25051efd", "Autyzm / Zesp\u00F3\u0142 Aspergera")}</span>
+                <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-400"/>{cmsText("pages/ItsSchoolPage.tsx", "e8d0dbf1971b7c", "Ryzyko dysleksji & ADHD")}</span>
+              </div>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 

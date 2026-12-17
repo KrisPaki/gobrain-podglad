@@ -121,6 +121,26 @@ export const DECISIONS: Decision[] = [
     question: "Proszę o 2–3 zdania do każdego z 3 ekranów (albo wskazanie innych ekranów).",
     options: ["Przyślę opisy", "Wybierzmy inne ekrany (przyślę)"],
   },
+  {
+    id: 11,
+    title: "Linki do 5 webinarów w WebToLearn",
+    conflict: [
+      { where: "Twój mail (Szkolenia)", says: "przy każdym webinarze bezpośredni link do WebToLearn" },
+      { where: "Obecna strona", says: "5 nagrań jest na YouTube; linków do WebToLearn nie mamy" },
+    ],
+    question: "Proszę o 5 linków do WebToLearn (i informację, czy WebToLearn pozwala osadzić odtwarzacz na naszej stronie).",
+    options: ["Przyślę linki", "Zostajemy przy YouTube"],
+  },
+  {
+    id: 12,
+    title: "Warsztat Karta Mowy – szczegóły",
+    conflict: [
+      { where: "Twój mail (Szkolenia)", says: "osobny formularz zgłoszeniowy na warsztat Karta Mowy" },
+      { where: "Podgląd", says: "formularz gotowy; brakuje terminu, miejsca, ceny i skrzynki na zgłoszenia" },
+    ],
+    question: "Termin, miejsce/forma (online czy stacjonarnie), cena i na jaki e-mail mają przychodzić zgłoszenia?",
+    options: ["Przyślę szczegóły", "Na razie „termin wkrótce”"],
+  },
 ];
 
 export const decision = (id: number) => DECISIONS.find((d) => d.id === id)!;

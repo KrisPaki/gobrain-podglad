@@ -1,3 +1,4 @@
+import { DecisionNote } from "@/components/site/kit";
 import { withBase } from "@/lib/asset";
 import { priceOf, fillPrices } from "@/config/prices";
 import { cmsText, cmsPrice, cmsOffer, cmsFaqs, cmsBlogSlug, cmsProgramSlug, cmsHref, cmsBlogBody, cmsProgramBody } from "@/wordpress-cms";
@@ -161,6 +162,27 @@ export default function StrefaTerapeutyPage() {
           </div>
         </section>
 
+        {/* ─── WYBÓR OFERTY (z audytu: jasna ścieżka terapeuty) ─── */}
+        <section className="py-12 bg-white border-b border-slate-200">
+          <div className="container mx-auto px-4 max-w-6xl">
+            <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 mb-6">Co chcesz zrobić?</h2>
+            <div className="grid md:grid-cols-3 gap-4">
+              {[
+                { t: "Pracować z GoBrain w gabinecie", d: "Platforma Terapeuta: diagnoza PreTest/PostTest, profile dzieci, raporty postępów.", href: "#platforma", cta: "Poznaj Platformę" },
+                { t: "Zostać Providerem GoBrain", d: "Szkolenie certyfikacyjne – najbliższe otwarte szkolenie: 27 lutego 2027, Warszawa.", href: "/szkolenia-i-webinary#provider", cta: "Zobacz szkolenie" },
+                { t: "Wdrożyć GoBrain w placówce", d: "Pre & School: licencja dla szkoły, przedszkola, poradni lub gabinetu – bez limitu dzieci.", href: "/its-preschool", cta: "Poznaj Pre & School" },
+              ].map((o) => (
+                <div key={o.t} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col">
+                  <h3 className="text-lg font-bold text-slate-900">{o.t}</h3>
+                  <p className="mt-2 text-slate-600 flex-1">{o.d}</p>
+                  {o.href.startsWith("#") ? <a href={o.href} className="mt-4 font-semibold text-primary hover:underline">{o.cta} →</a> : <Link to={o.href} className="mt-4 font-semibold text-primary hover:underline">{o.cta} →</Link>}
+                </div>
+              ))}
+            </div>
+            <DecisionNote id={5}>Liczniki niżej („100+ Providerów”, „98%”, „100% skuteczność terapii”, „5000+ dzieci”) – na które mamy źródło?</DecisionNote>
+          </div>
+        </section>
+
         {/* ─── STATS ─── */}
         <section className="py-12 bg-primary">
           <div className="container mx-auto px-4">
@@ -180,6 +202,7 @@ export default function StrefaTerapeutyPage() {
           </div>
         </section>
 
+        <div id="platforma" className="scroll-mt-20" />
         {/* ─── VIDEO ─── */}
         <section className="py-16 md:py-20 bg-background">
           <div className="container mx-auto px-4 max-w-5xl">

@@ -1,3 +1,5 @@
+import TrainingHub from "@/components/site/TrainingHub";
+import { DecisionNote } from "@/components/site/kit";
 import { sendForm, type SendResult } from "@/lib/forms";
 import FormStatus, { Honeypot } from "@/components/FormStatus";
 import { cmsText, cmsPrice, cmsOffer, cmsFaqs, cmsBlogSlug, cmsProgramSlug, cmsHref, cmsBlogBody, cmsProgramBody } from "@/wordpress-cms";
@@ -170,6 +172,8 @@ export default function SzkoleniaPage() {
           </div>
         </section>
 
+        <TrainingHub onProviderForm={() => setShowModal(true)} />
+
         {/* Section: Zalety szkolenia + Zdjęcie terapeutki + Bonusy */}
         <section className="py-20 bg-card border-y border-border overflow-hidden">
           <div className="container mx-auto px-4 max-w-6xl">
@@ -324,6 +328,7 @@ export default function SzkoleniaPage() {
           </div>
         </section>
 
+        <div className="container mx-auto px-4 max-w-6xl"><DecisionNote id={8} /><DecisionNote id={5}>„Ponad 500 certyfikowanych specjalistów” – a w Strefie terapeuty „100+ Providerów”. Która liczba jest prawdziwa?</DecisionNote></div>
         {/* Model Biznesowy Providera — Wyjustowanie Zarobków */}
         <section className="py-24 bg-background border-t border-border overflow-hidden">
           <div className="container mx-auto px-4 max-w-6xl">
