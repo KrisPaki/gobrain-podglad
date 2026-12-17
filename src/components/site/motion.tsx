@@ -3,6 +3,7 @@
 import { motion, useInView, useReducedMotion, useMotionValue, useSpring, animate, AnimatePresence, type Variants } from "framer-motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Play, ChevronDown } from "lucide-react";
+import { gb } from "@/components/site/brand";
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -20,7 +21,7 @@ export function Reveal({ children, className = "", delay = 0, y = 28, as = "div"
   const C = motion[as] as typeof motion.div;
   return (
     <C className={className} initial={{ opacity: 0, y }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.75, ease: EASE, delay }}>
-      {children}
+      {gb(children)}
     </C>
   );
 }
@@ -37,7 +38,7 @@ export function CountUp({ to, suffix = "", duration = 1.8 }: { to: number; suffi
     const c = animate(0, to, { duration, ease: EASE, onUpdate: (x) => setV(Math.round(x)) });
     return c.stop;
   }, [inView, to, duration, reduce]);
-  return <span ref={ref} className="tabular-nums">{v.toLocaleString("pl-PL")}{suffix}</span>;
+  return <span ref={ref} className="tabular-nums">{gb(v.toLocaleString("pl-PL"))}{gb(suffix)}</span>;
 }
 
 /**
@@ -52,7 +53,7 @@ export function VideoCard({ src, poster, label, duration, className = "", playLa
   }, [playing]);
   return (
     <div className={`relative aspect-video overflow-hidden rounded-[28px] bg-slate-950 shadow-2xl ring-1 ring-black/5 ${className}`}>
-      {playing ? (
+      {gb(playing ? (
         <video ref={ref} src={src} poster={poster} controls playsInline preload="auto" className="absolute inset-0 h-full w-full object-contain bg-black" />
       ) : (
         <button type="button" onClick={() => setPlaying(true)} className="group absolute inset-0 block w-full text-left" aria-label={playLabel}>
@@ -64,14 +65,14 @@ export function VideoCard({ src, poster, label, duration, className = "", playLa
               <Play className="ml-1 h-8 w-8 fill-current md:h-9 md:w-9" />
             </span>
           </span>
-          {(label || duration) && (
+          {gb((label || duration) && (
             <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 text-white md:p-6">
-              <span className="text-sm font-semibold leading-snug md:text-base">{label}</span>
-              {duration && <span className="shrink-0 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur">{duration}</span>}
+              <span className="text-sm font-semibold leading-snug md:text-base">{gb(label)}</span>
+              {gb(duration && <span className="shrink-0 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur">{gb(duration)}</span>)}
             </span>
-          )}
+          ))}
         </button>
-      )}
+      ))}
     </div>
   );
 }
@@ -82,10 +83,10 @@ export function Expandable({ children, lines = 5, more = "Czytaj całość", les
   return (
     <div className={className}>
       <div className="relative">
-        <div style={open ? undefined : { display: "-webkit-box", WebkitLineClamp: lines, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{children}</div>
+        <div style={open ? undefined : { display: "-webkit-box", WebkitLineClamp: lines, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{gb(children)}</div>
       </div>
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
-        {open ? less : more}
+        {gb(open ? less : more)}
         <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
       </button>
     </div>
@@ -108,39 +109,39 @@ export function FaqGroups({ groups, initial = 5 }: { groups: FaqGroup[]; initial
   return (
     <div>
       <div className="mb-6 flex flex-wrap gap-2" role="tablist" aria-label="Grupy pytań">
-        {[{ id: "all", label: "Wszystkie", n: all.length }, ...groups.map((g) => ({ id: g.id, label: g.label, n: g.items.length }))].map((t) => {
+        {gb([{ id: "all", label: "Wszystkie", n: all.length }, ...groups.map((g) => ({ id: g.id, label: g.label, n: g.items.length }))].map((t) => {
           const on = active === t.id;
           return (
             <button key={t.id} type="button" role="tab" aria-selected={on} onClick={() => { setActive(t.id); setShowAll(false); }} className={`relative rounded-full px-4 py-2 text-sm font-semibold transition-colors ${on ? "text-white" : "text-slate-600 hover:text-slate-900 bg-white ring-1 ring-slate-200"}`}>
-              {on && <motion.span layoutId="faq-pill" className="absolute inset-0 rounded-full bg-primary" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
-              <span className="relative">{t.label} <span className={on ? "text-white/70" : "text-slate-400"}>{t.n}</span></span>
+              {gb(on && <motion.span layoutId="faq-pill" className="absolute inset-0 rounded-full bg-primary" transition={{ type: "spring", stiffness: 420, damping: 34 }} />)}
+              <span className="relative">{gb(t.label)} <span className={on ? "text-white/70" : "text-slate-400"}>{gb(t.n)}</span></span>
             </button>
           );
-        })}
+        }))}
       </div>
       <ul className="divide-y divide-slate-200/80 overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm">
         <AnimatePresence initial={false}>
-          {visible.map((it) => (
+          {gb(visible.map((it) => (
             <motion.li key={it.q} layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35, ease: EASE }}>
               <details className="group px-5 py-4 md:px-7 md:py-5 [&_summary::-webkit-details-marker]:hidden">
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-4">
-                  <h3 className="text-[15px] font-semibold leading-snug text-slate-900 group-hover:text-primary md:text-base">{it.q}</h3>
+                  <h3 className="text-[15px] font-semibold leading-snug text-slate-900 group-hover:text-primary md:text-base">{gb(it.q)}</h3>
                   <span aria-hidden="true" className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-primary transition-transform duration-300 group-open:rotate-45">+</span>
                 </summary>
-                <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-slate-600">{it.a}</p>
+                <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-slate-600">{gb(it.a)}</p>
               </details>
             </motion.li>
-          ))}
+          )))}
         </AnimatePresence>
       </ul>
-      {list.length > initial && (
+      {gb(list.length > initial && (
         <div className="mt-6 text-center">
           <button type="button" onClick={() => setShowAll((s) => !s)} aria-expanded={showAll} className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 transition-colors hover:border-primary hover:text-primary">
-            {showAll ? "Pokaż mniej" : `Pokaż wszystkie (${list.length})`}
+            {gb(showAll ? "Pokaż mniej" : `Pokaż wszystkie (${list.length})`)}
             <ChevronDown className={`h-4 w-4 transition-transform ${showAll ? "rotate-180" : ""}`} />
           </button>
         </div>
-      )}
+      ))}
     </div>
   );
 }
@@ -175,7 +176,7 @@ export function Tilt({ children, className = "", max = 8 }: { children: ReactNod
         style={{ rotateX: srx, rotateY: sry, transformStyle: "preserve-3d" }}
         className={className}
       >
-        {children}
+        {gb(children)}
       </motion.div>
     </div>
   );

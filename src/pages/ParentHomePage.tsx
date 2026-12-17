@@ -13,6 +13,7 @@ import { allReviews } from "@/components/ReviewsCarousel";
 import anetaImg from "@/assets/aneta-pakiela-new.webp";
 import trainingVideo from "@/assets/hero-gobrain.mp4";
 import { Ear, Brain, AudioLines, ListChecks, BookOpen, ArrowRight, ArrowDown, Plus, ArrowUpRight } from "lucide-react";
+import { gb } from "@/components/site/brand";
 
 const PROBLEMS = [
   "często trzeba kilka razy powtarzać polecenia",
@@ -94,30 +95,30 @@ const photo = (name: string) => ({
 });
 
 function Wrap({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto max-w-[1200px] px-6 md:px-10 ${className}`}>{children}</div>;
+  return <div className={`mx-auto max-w-[1200px] px-6 md:px-10 ${className}`}>{gb(children)}</div>;
 }
 function Label({ n, children, light = false }: { n: string; children: ReactNode; light?: boolean }) {
   return (
     <p className={`flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.22em] ${light ? "text-white/70" : "text-black/50"}`}>
-      {n && <><span>{n}</span><span className={`h-px w-10 ${light ? "bg-white/40" : "bg-black/25"}`} /></>}<span>{children}</span>
+      {gb(n && <><span>{gb(n)}</span><span className={`h-px w-10 ${light ? "bg-white/40" : "bg-black/25"}`} /></>)}<span>{gb(children)}</span>
     </p>
   );
 }
 function Display({ children, as: Tag = "h2", light = false, className = "" }: { children: ReactNode; as?: "h1" | "h2" | "h3"; light?: boolean; className?: string }) {
-  return <Tag style={serif} className={`leading-[1.02] tracking-[-0.01em] ${light ? "text-white" : ""} ${className}`}>{children}</Tag>;
+  return <Tag style={serif} className={`leading-[1.02] tracking-[-0.01em] ${light ? "text-white" : ""} ${className}`}>{gb(children)}</Tag>;
 }
 function P({ children, className = "", light = false }: { children: ReactNode; className?: string; light?: boolean }) {
-  return <p className={`max-w-[58ch] text-[1.075rem] leading-[1.7] ${light ? "text-white/80" : "text-black/65"} ${className}`}>{children}</p>;
+  return <p className={`max-w-[58ch] text-[1.075rem] leading-[1.7] ${light ? "text-white/80" : "text-black/65"} ${className}`}>{gb(children)}</p>;
 }
 function Cta({ href, children, light = false }: { href: string; children: ReactNode; light?: boolean }) {
   const cls = `group inline-flex min-h-14 items-center gap-3 rounded-full px-8 text-[0.95rem] font-semibold transition-colors ${light ? "bg-white text-black hover:bg-white/90" : "text-white hover:opacity-90"}`;
   const style = light ? undefined : { background: ACCENT };
-  const inner = <>{children}<ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" /></>;
-  return href.startsWith("http") ? <a href={href} target="_blank" rel="noopener noreferrer" className={cls} style={style}>{inner}</a> : <a href={href} className={cls} style={style}>{inner}</a>;
+  const inner = <>{gb(children)}<ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" /></>;
+  return href.startsWith("http") ? <a href={href} target="_blank" rel="noopener noreferrer" className={cls} style={style}>{gb(inner)}</a> : <a href={href} className={cls} style={style}>{gb(inner)}</a>;
 }
 function Quiet({ href, children, light = false }: { href: string; children: ReactNode; light?: boolean }) {
   const cls = `inline-flex items-center gap-2 border-b pb-0.5 text-[0.95rem] font-semibold ${light ? "border-white/50 text-white hover:border-white" : "border-black/30 hover:border-black"}`;
-  return href.startsWith("/") ? <Link to={href} className={cls}>{children}</Link> : <a href={href} className={cls}>{children}</a>;
+  return href.startsWith("/") ? <Link to={href} className={cls}>{gb(children)}</Link> : <a href={href} className={cls}>{gb(children)}</a>;
 }
 function FullPhoto({ name, alt, className = "", position = "50% 50%" }: { name: string; alt: string; className?: string; position?: string }) {
   const ph = photo(name);
@@ -162,9 +163,9 @@ export default function ParentHomePage() {
         <Wrap className="relative w-full pb-16 md:pb-24">
           <Label n="" light>Interaktywny trening słuchowy dla dzieci</Label>
           <Display as="h1" light className="mt-6 max-w-[16ch] text-[3.1rem] md:text-[5.6rem]">Pomóż dziecku lepiej słuchać, koncentrować się i zapamiętywać polecenia.</Display>
-          <P light className="mt-7">GoBrain to interaktywny trening słuchowy dla dzieci od 5. roku życia. Ćwiczy funkcje słuchowe ważne dla koncentracji, pamięci, rozumienia poleceń i uczenia się, a system dopasowuje poziom zadań do odpowiedzi dziecka.</P>
+          <P light className="mt-7"><span className="gb-word">GoBrain</span> to interaktywny trening słuchowy dla dzieci od 5. roku życia. Ćwiczy funkcje słuchowe ważne dla koncentracji, pamięci, rozumienia poleceń i uczenia się, a system dopasowuje poziom zadań do odpowiedzi dziecka.</P>
           <div className="mt-10 flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-10">
-            <Cta href="#czy-rozpoznajesz">Sprawdź, czy GoBrain jest dla mojego dziecka</Cta>
+            <Cta href="#czy-rozpoznajesz">Sprawdź, czy <span className="gb-word">GoBrain</span> jest dla mojego dziecka</Cta>
             <Quiet href="#trening" light>Zobacz, jak wygląda trening</Quiet>
           </div>
         </Wrap>
@@ -173,9 +174,9 @@ export default function ParentHomePage() {
       {/* Trzy sytuacje z domu – typograficzny pas */}
       <section style={{ background: PAPER }} className="py-14 md:py-20">
         <Wrap className="grid gap-8 md:grid-cols-3 md:gap-12">
-          {["Musisz kilka razy powtarzać polecenie?", "Dziecko łatwo się rozprasza?", "Zapomina, co przed chwilą usłyszało?"].map((q) => (
-            <p key={q} style={serif} className="border-t border-black/15 pt-6 text-[1.9rem] italic leading-[1.15] md:text-[2.2rem]">{q}</p>
-          ))}
+          {gb(["Musisz kilka razy powtarzać polecenie?", "Dziecko łatwo się rozprasza?", "Zapomina, co przed chwilą usłyszało?"].map((q) => (
+            <p key={q} style={serif} className="border-t border-black/15 pt-6 text-[1.9rem] italic leading-[1.15] md:text-[2.2rem]">{gb(q)}</p>
+          )))}
         </Wrap>
       </section>
 
@@ -188,12 +189,12 @@ export default function ParentHomePage() {
             <P className="mt-7">Nie zawsze problem polega na tym, że dziecko „nie słucha”. Czasem trudność dotyczy skupienia uwagi na informacji słuchowej, zapamiętania jej albo prawidłowego wykorzystania.</P>
           </div>
           <ol className="border-t border-black/15 lg:mt-2">
-            {PROBLEMS.map((p, i) => (
+            {gb(PROBLEMS.map((p, i) => (
               <li key={p} className="flex gap-6 border-b border-black/15 py-5 md:py-6">
-                <span className="w-6 shrink-0 pt-1 text-xs font-semibold tabular-nums text-black/40">{String(i + 1).padStart(2, "0")}</span>
-                <span className="text-lg md:text-xl">{p.charAt(0).toUpperCase() + p.slice(1)}</span>
+                <span className="w-6 shrink-0 pt-1 text-xs font-semibold tabular-nums text-black/40">{gb(String(i + 1).padStart(2, "0"))}</span>
+                <span className="text-lg md:text-xl">{gb(p.charAt(0).toUpperCase() + p.slice(1))}</span>
               </li>
-            ))}
+            )))}
           </ol>
         </Wrap>
       </section>
@@ -206,18 +207,18 @@ export default function ParentHomePage() {
           <div className="grid gap-10 lg:grid-cols-[5fr_7fr]">
             <div>
               <Label n="02">Co ćwiczymy</Label>
-              <Display className="mt-6 text-[2.6rem] md:text-[3.8rem]">Co trenuje GoBrain?</Display>
+              <Display className="mt-6 text-[2.6rem] md:text-[3.8rem]">Co trenuje <span className="gb-word">GoBrain</span>?</Display>
             </div>
-            <P className="lg:pt-14">GoBrain poprzez interaktywne zadania angażuje funkcje słuchowe i poznawcze wykorzystywane każdego dnia podczas rozmowy, wykonywania poleceń i nauki.</P>
+            <P className="lg:pt-14"><span className="gb-word">GoBrain</span> poprzez interaktywne zadania angażuje funkcje słuchowe i poznawcze wykorzystywane każdego dnia podczas rozmowy, wykonywania poleceń i nauki.</P>
           </div>
           <div className="mt-16 grid border-t border-black/15 md:grid-cols-5">
-            {AREAS.map((a, i) => (
+            {gb(AREAS.map((a, i) => (
               <div key={a.t} className="border-b border-black/15 py-8 md:border-b-0 md:border-r md:px-6 md:py-10 md:first:pl-0 md:last:border-r-0">
-                <p style={serif} className="text-5xl text-black/20">{i + 1}</p>
-                <h3 className="mt-6 text-lg font-semibold leading-snug">{a.t}</h3>
-                <p className="mt-3 text-[0.95rem] leading-relaxed text-black/60">{a.d}</p>
+                <p style={serif} className="text-5xl text-black/20">{gb(i + 1)}</p>
+                <h3 className="mt-6 text-lg font-semibold leading-snug">{gb(a.t)}</h3>
+                <p className="mt-3 text-[0.95rem] leading-relaxed text-black/60">{gb(a.d)}</p>
               </div>
-            ))}
+            )))}
           </div>
         </Wrap>
       </section>
@@ -226,21 +227,21 @@ export default function ParentHomePage() {
       <section id="trening" style={{ background: INK }} className="scroll-mt-20 py-24 text-white md:py-36">
         <Wrap>
           <Label n="03" light>Trening</Label>
-          <Display light className="mt-6 max-w-[18ch] text-[2.6rem] md:text-[3.8rem]">Zobacz, jak wygląda trening GoBrain</Display>
+          <Display light className="mt-6 max-w-[18ch] text-[2.6rem] md:text-[3.8rem]">Zobacz, jak wygląda trening <span className="gb-word">GoBrain</span></Display>
           <div className="mt-14 aspect-video overflow-hidden rounded-sm bg-black">
             <video src={trainingVideo} controls preload="none" poster={asset("screenshots/game-screenshot-1.webp")} playsInline className="h-full w-full object-contain">Twoja przeglądarka nie odtwarza wideo.</video>
           </div>
           <div className="mt-14 grid gap-10 md:grid-cols-3">
-            {[
+            {gb([
               ["Co dziecko słyszy?", "np. dźwięk, sekwencję dźwięków albo polecenie."],
               ["Co ma zrobić?", "np. rozpoznać, zapamiętać, uporządkować albo wskazać prawidłową odpowiedź."],
               ["Co dzieje się po odpowiedzi?", "Program analizuje reakcję i wykorzystuje ją przy dalszym doborze zadań."],
             ].map(([q, a]) => (
               <div key={q} className="border-t border-white/20 pt-6">
-                <h3 style={serif} className="text-[1.9rem] leading-tight">{q}</h3>
-                <p className="mt-3 leading-relaxed text-white/65">{a}</p>
+                <h3 style={serif} className="text-[1.9rem] leading-tight">{gb(q)}</h3>
+                <p className="mt-3 leading-relaxed text-white/65">{gb(a)}</p>
               </div>
-            ))}
+            )))}
           </div>
           <DecisionNote id={10} />
         </Wrap>
@@ -250,18 +251,18 @@ export default function ParentHomePage() {
       <section id="dopasowanie" className="scroll-mt-20 py-24 md:py-36">
         <Wrap>
           <Label n="04">Najważniejsze</Label>
-          <Display className="mt-6 max-w-[20ch] text-[2.6rem] md:text-[4.4rem]">GoBrain dopasowuje trening do odpowiedzi dziecka</Display>
+          <Display className="mt-6 max-w-[20ch] text-[2.6rem] md:text-[4.4rem]"><span className="gb-word">GoBrain</span> dopasowuje trening do odpowiedzi dziecka</Display>
           <div className="mt-10 grid gap-8 md:grid-cols-2 md:gap-16">
-            <P>Dzieci różnią się tempem pracy i poziomem poszczególnych umiejętności. Dlatego w GoBrain dziecko nie musi rozpoczynać każdego ćwiczenia od tego samego poziomu.</P>
+            <P>Dzieci różnią się tempem pracy i poziomem poszczególnych umiejętności. Dlatego w <span className="gb-word">GoBrain</span> dziecko nie musi rozpoczynać każdego ćwiczenia od tego samego poziomu.</P>
             <P>System analizuje udzielane odpowiedzi i na ich podstawie dopasowuje dalszy przebieg treningu. Rodzic nie musi sam decydować, które zadanie lub poziom trudności wybrać.</P>
           </div>
           <ol className="mt-20 grid border-t-2 border-black md:grid-cols-4" aria-label="Jak GoBrain dopasowuje trening">
-            {FLOW.map((step, i) => (
+            {gb(FLOW.map((step, i) => (
               <li key={step} className="border-b border-black/15 py-8 md:border-b-0 md:pr-8">
-                <p style={serif} className="text-6xl md:text-7xl">{i + 1}</p>
-                <p className="mt-4 text-lg leading-snug">{step}</p>
+                <p style={serif} className="text-6xl md:text-7xl">{gb(i + 1)}</p>
+                <p className="mt-4 text-lg leading-snug">{gb(step)}</p>
               </li>
-            ))}
+            )))}
           </ol>
           <figure style={{ background: PAPER }} className="mt-20 px-8 py-12 md:px-16 md:py-16">
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-black/50">Pierwsza sesja pomaga dopasować dalszy trening</h3>
@@ -276,7 +277,7 @@ export default function ParentHomePage() {
           <div className="grid gap-10 lg:grid-cols-[5fr_7fr]">
             <div>
               <Label n="05">Zasady</Label>
-              <Display className="mt-6 text-[2.6rem] md:text-[3.8rem]">Jak długo trwa trening GoBrain?</Display>
+              <Display className="mt-6 text-[2.6rem] md:text-[3.8rem]">Jak długo trwa trening <span className="gb-word">GoBrain</span>?</Display>
             </div>
             <div className="lg:pt-14">
               <P>Przebieg treningu jest dopasowywany indywidualnie na podstawie odpowiedzi dziecka. Cały trening obejmuje od 12 do 32 sesji. Czas pojedynczej sesji i liczba sesji są ze sobą powiązane — przy krótszych sesjach ich liczba może być większa, a przy dłuższych mniejsza.</P>
@@ -284,18 +285,18 @@ export default function ParentHomePage() {
             </div>
           </div>
           <dl className="mt-16 grid grid-cols-2 border-t border-black/15 md:grid-cols-4">
-            {[
+            {gb([
               ["5+", "Wiek", "od 5. roku życia"],
               ["12–32", "Liczba sesji", "cały trening"],
               ["3×", "W tygodniu", "rekomendowane minimum"],
               ["~", "Czas sesji", "dopasowywany indywidualnie"],
             ].map(([big, label, note]) => (
               <div key={label} className="border-b border-black/15 py-8 pr-4 md:border-b-0">
-                <dd style={serif} className="text-6xl md:text-8xl">{big}</dd>
-                <dt className="mt-3 text-sm font-semibold">{label}</dt>
-                <p className="text-sm text-black/55">{note}</p>
+                <dd style={serif} className="text-6xl md:text-8xl">{gb(big)}</dd>
+                <dt className="mt-3 text-sm font-semibold">{gb(label)}</dt>
+                <p className="text-sm text-black/55">{gb(note)}</p>
               </div>
-            ))}
+            )))}
           </dl>
           <DecisionNote id={2} />
         </Wrap>
@@ -308,28 +309,28 @@ export default function ParentHomePage() {
         <Wrap className="grid gap-20 lg:grid-cols-2">
           <div>
             <Label n="06">Metoda</Label>
-            <Display className="mt-6 text-[2.4rem] md:text-[3.2rem]">Dlaczego trening GoBrain dopasowuje się do dziecka?</Display>
+            <Display className="mt-6 text-[2.4rem] md:text-[3.2rem]">Dlaczego trening <span className="gb-word">GoBrain</span> dopasowuje się do dziecka?</Display>
             <ol className="mt-12 border-t border-black/15">
-              {WHY.map((w, i) => (
+              {gb(WHY.map((w, i) => (
                 <li key={w.t} className="grid grid-cols-[2.5rem_1fr] border-b border-black/15 py-6">
-                  <span className="pt-1 text-xs font-semibold tabular-nums text-black/40">{String(i + 1).padStart(2, "0")}</span>
-                  <div><h3 className="text-lg font-semibold">{w.t}</h3><p className="mt-1.5 leading-relaxed text-black/60">{w.d}</p></div>
+                  <span className="pt-1 text-xs font-semibold tabular-nums text-black/40">{gb(String(i + 1).padStart(2, "0"))}</span>
+                  <div><h3 className="text-lg font-semibold">{gb(w.t)}</h3><p className="mt-1.5 leading-relaxed text-black/60">{gb(w.d)}</p></div>
                 </li>
-              ))}
+              )))}
             </ol>
           </div>
           <div>
             <Label n="07">Technologia</Label>
-            <Display className="mt-6 text-[2.4rem] md:text-[3.2rem]">Jak działa adaptacyjny trening GoBrain?</Display>
+            <Display className="mt-6 text-[2.4rem] md:text-[3.2rem]">Jak działa adaptacyjny trening <span className="gb-word">GoBrain</span>?</Display>
             <div className="mt-12 border-t border-black/15">
-              {TERMS.map((t) => (
+              {gb(TERMS.map((t) => (
                 <details key={t.t} className="group border-b border-black/15 py-6 [&_summary::-webkit-details-marker]:hidden">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold">
-                    {t.t}<Plus className="h-5 w-5 shrink-0 transition-transform group-open:rotate-45" aria-hidden="true" />
+                    {gb(t.t)}<Plus className="h-5 w-5 shrink-0 transition-transform group-open:rotate-45" aria-hidden="true" />
                   </summary>
-                  <p className="mt-3 max-w-[56ch] leading-relaxed text-black/60">{t.d}</p>
+                  <p className="mt-3 max-w-[56ch] leading-relaxed text-black/60">{gb(t.d)}</p>
                 </details>
-              ))}
+              )))}
             </div>
             <ProposalNote>Objaśnienia terminów napisaliśmy my – do sprawdzenia przez Anetę.</ProposalNote>
           </div>
@@ -343,10 +344,10 @@ export default function ParentHomePage() {
           <div className="flex items-center px-6 py-20 md:px-16 lg:py-28">
             <div>
               <Label n="08">Twórczyni metody</Label>
-              <Display className="mt-6 text-[2.6rem] md:text-[3.8rem]">Kto stworzył GoBrain?</Display>
+              <Display className="mt-6 text-[2.6rem] md:text-[3.8rem]">Kto stworzył <span className="gb-word">GoBrain</span>?</Display>
               <p style={serif} className="mt-10 text-4xl">Aneta Pakieła</p>
-              <p className="mt-2 text-black/60">Neurologopeda, surdologopeda, twórczyni metody GoBrain</p>
-              <P className="mt-8">Program GoBrain to efekt działań specjalistów z wielu dziedzin — połączenie doświadczenia i wiedzy merytorycznej poradni LogoMedic Anety Pakieły z pasją informatyczną i wiedzą o nowoczesnych technologiach firmy DGD Rafała Sadowskiego.</P>
+              <p className="mt-2 text-black/60">Neurologopeda, surdologopeda, twórczyni metody <span className="gb-word">GoBrain</span></p>
+              <P className="mt-8">Program <span className="gb-word">GoBrain</span> to efekt działań specjalistów z wielu dziedzin — połączenie doświadczenia i wiedzy merytorycznej poradni LogoMedic Anety Pakieły z pasją informatyczną i wiedzą o nowoczesnych technologiach firmy DGD Rafała Sadowskiego.</P>
               <dl className="mt-10 grid grid-cols-2 gap-8 border-t border-black/15 pt-8">
                 <div><dd style={serif} className="text-5xl">20+</dd><dt className="mt-2 text-sm text-black/60">lat praktyki klinicznej i terapeutycznej</dt></div>
                 <div><dd style={serif} className="text-[1.9rem] leading-tight">Badania doktoranckie</dd><dt className="mt-2 text-sm text-black/60">Warszawski Uniwersytet Medyczny</dt></div>
@@ -363,12 +364,12 @@ export default function ParentHomePage() {
         <Wrap>
           <Label n="09">Opinie</Label>
           <div className="mt-12 grid gap-14 md:grid-cols-3 md:gap-10">
-            {reviews.map((r) => (
+            {gb(reviews.map((r) => (
               <figure key={r.name} className="border-t border-black/15 pt-8">
-                <blockquote style={serif} className="text-[1.65rem] leading-[1.25]">„{r.text}”</blockquote>
-                <figcaption className="mt-6 text-sm"><span className="font-semibold">{r.name}</span><span className="text-black/50"> — {r.role}</span></figcaption>
+                <blockquote style={serif} className="text-[1.65rem] leading-[1.25]">„{gb(r.text)}”</blockquote>
+                <figcaption className="mt-6 text-sm"><span className="font-semibold">{gb(r.name)}</span><span className="text-black/50"> — {gb(r.role)}</span></figcaption>
               </figure>
-            ))}
+            )))}
           </div>
           <DecisionNote id={7} />
           <DecisionNote id={5}>Na tej stronie celowo nie ma procentów ani „potwierdzone klinicznie”. Które liczby mają źródło?</DecisionNote>
@@ -380,8 +381,8 @@ export default function ParentHomePage() {
         <FullPhoto name="child-tablet-game1" alt="Dziecko gra w ćwiczenie słuchowe GoBrain" className="h-[80vh] min-h-[520px]" position="50% 50%" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
         <Wrap className="absolute inset-x-0 bottom-0 pb-14 md:pb-20">
-          <Display light className="max-w-[18ch] text-[2.4rem] md:text-[3.6rem]">Dla kogo przeznaczony jest GoBrain?</Display>
-          <P light className="mt-6">GoBrain jest przeznaczony dla dzieci od 5. roku życia i może być wykorzystywany jako element wspierający rozwój funkcji słuchowych i poznawczych ważnych podczas nauki i codziennej komunikacji.</P>
+          <Display light className="max-w-[18ch] text-[2.4rem] md:text-[3.6rem]">Dla kogo przeznaczony jest <span className="gb-word">GoBrain</span>?</Display>
+          <P light className="mt-6"><span className="gb-word">GoBrain</span> jest przeznaczony dla dzieci od 5. roku życia i może być wykorzystywany jako element wspierający rozwój funkcji słuchowych i poznawczych ważnych podczas nauki i codziennej komunikacji.</P>
         </Wrap>
       </section>
 
@@ -392,14 +393,14 @@ export default function ParentHomePage() {
             <Label n="10">Start</Label>
             <Display className="mt-6 text-[3rem] md:text-[5rem]">Zacznij od Etapu&nbsp;1</Display>
             <ul className="mt-10 border-t border-black/15">
-              {["Dla dzieci od 5. roku życia", "12–32 sesje", "Minimum 3 treningi tygodniowo", "Indywidualnie dopasowywany przebieg", "Trening w domu"].map((f) => (
-                <li key={f} className="border-b border-black/15 py-4 text-lg">{f}</li>
-              ))}
+              {gb(["Dla dzieci od 5. roku życia", "12–32 sesje", "Minimum 3 treningi tygodniowo", "Indywidualnie dopasowywany przebieg", "Trening w domu"].map((f) => (
+                <li key={f} className="border-b border-black/15 py-4 text-lg">{gb(f)}</li>
+              )))}
             </ul>
           </div>
           <div style={{ background: PAPER }} className="p-8 md:p-12">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-black/50">ITS GoBrain – Etap 1</p>
-            <p style={serif} className="mt-4 text-7xl md:text-8xl">{formatPrice("its-etap1")}</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-black/50">ITS <span className="gb-word">GoBrain</span> – Etap 1</p>
+            <p style={serif} className="mt-4 text-7xl md:text-8xl">{gb(formatPrice("its-etap1"))}</p>
             <div className="mt-8"><Cta href={AUTOMATER_PRODUCTS.itsEtap1}>Rozpocznij Etap 1</Cta></div>
             <p className="mt-4 text-sm text-black/55">Kod aktywacyjny przychodzi e-mailem po opłaceniu zamówienia.</p>
             <DecisionNote id={1} />
@@ -425,15 +426,15 @@ export default function ParentHomePage() {
             <p className="mt-8"><Quiet href="/pomoc">Nie ma Twojego pytania? Napisz do nas</Quiet></p>
           </div>
           <div className="border-t border-black/20">
-            {FAQ.map((it) => (
+            {gb(FAQ.map((it) => (
               <details key={it.q} className="group border-b border-black/20 py-6 [&_summary::-webkit-details-marker]:hidden">
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-6">
-                  <h3 className="text-lg font-semibold">{it.q}</h3>
+                  <h3 className="text-lg font-semibold">{gb(it.q)}</h3>
                   <Plus className="mt-1 h-5 w-5 shrink-0 transition-transform group-open:rotate-45" aria-hidden="true" />
                 </summary>
-                <p className="mt-3 max-w-[60ch] leading-relaxed text-black/65">{it.a}</p>
+                <p className="mt-3 max-w-[60ch] leading-relaxed text-black/65">{gb(it.a)}</p>
               </details>
-            ))}
+            )))}
             <DecisionNote id={3}>W FAQ słuchawki są „opcjonalne”, w regulaminie „wymagane”. Które jest prawdziwe?</DecisionNote>
             <DecisionNote id={4} />
           </div>
@@ -445,12 +446,12 @@ export default function ParentHomePage() {
         <FullPhoto name="DSC01020" alt="" className="absolute inset-0 h-full" position="60% 35%" />
         <div aria-hidden="true" className="absolute inset-0 bg-black/60" />
         <Wrap className="relative w-full py-24 text-center">
-          <Display light className="mx-auto max-w-[16ch] text-[3rem] md:text-[5rem]">Zacznij trening GoBrain od Etapu 1</Display>
+          <Display light className="mx-auto max-w-[16ch] text-[3rem] md:text-[5rem]">Zacznij trening <span className="gb-word">GoBrain</span> od Etapu 1</Display>
           <p className="mx-auto mt-8 max-w-3xl text-sm font-semibold uppercase tracking-[0.18em] text-white/75">Dla dzieci od 5. roku życia · 12–32 sesje · minimum 3 razy w tygodniu · indywidualnie dopasowywany przebieg</p>
           <P light className="mx-auto mt-6 text-center">Rozpocznij od Etapu 1. System analizuje odpowiedzi dziecka i dopasowuje dalszy przebieg treningu.</P>
           <div className="mt-12 flex flex-col items-center gap-6">
             <Cta href={AUTOMATER_PRODUCTS.itsEtap1}>Rozpocznij trening dziecka</Cta>
-            <Quiet href="#trening" light>Najpierw zobacz, jak działa GoBrain</Quiet>
+            <Quiet href="#trening" light>Najpierw zobacz, jak działa <span className="gb-word">GoBrain</span></Quiet>
           </div>
         </Wrap>
       </section>
@@ -458,7 +459,7 @@ export default function ParentHomePage() {
       {/* 20. Inne rozwiązania – małe, na dole */}
       <section className="border-b border-black/10 py-12">
         <Wrap className="grid gap-6 md:grid-cols-[1fr_1fr_1fr] md:items-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-black/50">Inne rozwiązania GoBrain</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-black/50">Inne rozwiązania <span className="gb-word">GoBrain</span></p>
           <p className="text-black/70">Jestem terapeutą — <Quiet href="/strefa-terapeuty">Platforma Terapeuta</Quiet></p>
           <p className="text-black/70">Reprezentuję szkołę, przedszkole lub poradnię — <Quiet href="/its-preschool">Pre &amp; School</Quiet></p>
         </Wrap>

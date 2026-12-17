@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { cmsText } from "@/wordpress-cms";
 import logoImg from "@/assets/gobrain-logo-new.png";
 import BrandMark from "@/components/site/BrandMark";
+import { gb } from "@/components/site/brand";
 
 const KEY = "gobrain_intro_seen";
 const DURATION = 5.6; // s
@@ -373,7 +374,7 @@ export default function Intro3D() {
 
   return (
     <AnimatePresence>
-      {show && phase < 2 && (
+      {gb(show && phase < 2 && (
         <motion.div key="intro" className="fixed inset-0 z-[100] bg-[#FBF7EF]" initial={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.04 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} onClick={finish} role="dialog" aria-label="Intro GoBrain">
           <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_55%,#fff_0%,#FBF7EF_60%,#F3ECDF_100%)]" />
           <div ref={hostRef} className="absolute inset-0" />
@@ -383,7 +384,7 @@ export default function Intro3D() {
               <BrandMark tagline logoClassName="h-12 w-12 md:h-14 md:w-14" textClassName="text-5xl md:text-6xl text-[#0a1a3a]" />
             </motion.div>
             <motion.p className="mix-display mt-3 max-w-2xl text-[1.7rem] leading-tight text-[#0a1a3a]/85 md:text-4xl" initial={{ opacity: 0, y: 14 }} animate={{ opacity: phase >= 1 ? 1 : 0, y: phase >= 1 ? 0 : 14 }} transition={{ duration: 0.9, delay: 1.1 }}>
-              {title}
+              {gb(title)}
             </motion.p>
             <motion.span className="mt-3 block h-1 rounded-full bg-orange-500" initial={{ width: 0 }} animate={{ width: phase >= 1 ? 120 : 0 }} transition={{ duration: 0.9, delay: 1.6 }} />
           </div>
@@ -392,7 +393,7 @@ export default function Intro3D() {
           </button>
           <motion.span className="absolute bottom-0 left-0 h-1 bg-orange-500" initial={{ width: "0%" }} animate={{ width: phase >= 1 ? "100%" : "8%" }} transition={{ duration: phase >= 1 ? DURATION : 0.5, ease: "linear" }} />
         </motion.div>
-      )}
+      ))}
     </AnimatePresence>
   );
 }

@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { HelpCircle } from "lucide-react";
 import { FaqGroups, type FaqGroup } from "@/components/site/motion";
 import { Button } from "@/components/ui/button";
+import { gb } from "@/components/site/brand";
 const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 30 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
@@ -101,12 +102,12 @@ export default function FaqPage() {
             <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
               <motion.div variants={fadeInUp} className="eyebrow">
                 <HelpCircle className="w-4 h-4"/>
-                <span>{cmsText("pages/FaqPage.tsx", "eeb2b7a18c6424", "Pytania i odpowiedzi")}</span>
+                <span>{gb(cmsText("pages/FaqPage.tsx", "eeb2b7a18c6424", "Pytania i odpowiedzi"))}</span>
               </motion.div>
 
-              <motion.h1 variants={fadeInUp} className="text-3xl md:text-4xl font-extrabold text-foreground tracking-tight mb-4">{cmsText("pages/FaqPage.tsx", "67b80c49997e2a", "Najcz\u0119\u015Bciej zadawane pytania")}</motion.h1>
+              <motion.h1 variants={fadeInUp} className="text-3xl md:text-4xl font-extrabold text-foreground tracking-tight mb-4">{gb(cmsText("pages/FaqPage.tsx", "67b80c49997e2a", "Najcz\u0119\u015Bciej zadawane pytania"))}</motion.h1>
 
-              <motion.p variants={fadeInUp} className="text-lg text-muted-foreground">{cmsText("pages/FaqPage.tsx", "e53e451e81248a", "Znajd\u017A odpowiedzi na najcz\u0119stsze pytania dotycz\u0105ce program\u00F3w ITS GoBrain, zakupu i stosowania.")}</motion.p>
+              <motion.p variants={fadeInUp} className="text-lg text-muted-foreground">{gb(cmsText("pages/FaqPage.tsx", "e53e451e81248a", "Znajd\u017A odpowiedzi na najcz\u0119stsze pytania dotycz\u0105ce program\u00F3w ITS GoBrain, zakupu i stosowania."))}</motion.p>
             </motion.div>
           </div>
         </section>
@@ -124,14 +125,14 @@ export default function FaqPage() {
         <section className="py-16 md:py-28 bg-slate-50/80 bg-glow">
           <div className="container mx-auto px-4 max-w-3xl text-center">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
-              <h2 className="text-2xl font-bold text-foreground mb-4">{cmsText("pages/FaqPage.tsx", "0eb05f37c8b8ce", "Nie znalaz\u0142e\u015B odpowiedzi?")}</h2>
-              <p className="text-muted-foreground mb-8">{cmsText("pages/FaqPage.tsx", "cf340c8a33fad4", "Skontaktuj si\u0119 z nami \u2014 odpowiemy na wszystkie Twoje pytania.")}</p>
+              <h2 className="text-2xl font-bold text-foreground mb-4">{gb(cmsText("pages/FaqPage.tsx", "0eb05f37c8b8ce", "Nie znalaz\u0142e\u015B odpowiedzi?"))}</h2>
+              <p className="text-muted-foreground mb-8">{gb(cmsText("pages/FaqPage.tsx", "cf340c8a33fad4", "Skontaktuj si\u0119 z nami \u2014 odpowiemy na wszystkie Twoje pytania."))}</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button asChild>
-                  <Link to="/pomoc">{cmsText("pages/FaqPage.tsx", "947431860436f6", "Przejd\u017A do centrum pomocy")}</Link>
+                  <Link to="/pomoc">{gb(cmsText("pages/FaqPage.tsx", "947431860436f6", "Przejd\u017A do centrum pomocy"))}</Link>
                 </Button>
                 <Button variant="outline" asChild>
-                  <a href="mailto:gobrainterapeuta@gmail.com">{cmsText("pages/FaqPage.tsx", "3594f66ee0de84", "Napisz do nas")}</a>
+                  <a href="mailto:gobrainterapeuta@gmail.com">{gb(cmsText("pages/FaqPage.tsx", "3594f66ee0de84", "Napisz do nas"))}</a>
                 </Button>
               </div>
             </motion.div>

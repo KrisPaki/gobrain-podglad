@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { X, GraduationCap, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { gb } from "@/components/site/brand";
 const SESSION_KEY = "gobrain_training_popup_dismissed";
 export default function TrainingPopup() {
     const [visible, setVisible] = useState(false);
@@ -34,10 +35,10 @@ export default function TrainingPopup() {
           </div>
 
           <h2 className="text-2xl font-extrabold mb-2 leading-tight">
-            {'Chcesz zostać terapeutą GoBrain?'}
+            {gb('Chcesz zostać terapeutą GoBrain?')}
           </h2>
           <p className="text-white/80 text-base">
-            {'Dołącz do grona certyfikowanych specjalistów metody GoBrain.'}
+            {gb('Dołącz do grona certyfikowanych specjalistów metody GoBrain.')}
           </p>
         </div>
 
@@ -49,10 +50,10 @@ export default function TrainingPopup() {
 
           <div className="flex flex-col gap-3">
             <Button size="lg" className="w-full bg-primary hover:bg-primary/90 text-white font-semibold h-12 rounded-xl" asChild onClick={dismiss}>
-              <Link to="/szkolenia-i-webinary">{cmsText("components/TrainingPopup.tsx", "a05ff1e7b0886c", "Zapisz si\u0119 na szkolenie")}</Link>
+              <Link to="/szkolenia-i-webinary">{gb(cmsText("components/TrainingPopup.tsx", "a05ff1e7b0886c", "Zapisz si\u0119 na szkolenie"))}</Link>
             </Button>
 
-            <button onClick={dismiss} className="text-sm text-muted-foreground hover:text-foreground transition-colors py-1">{cmsText("components/TrainingPopup.tsx", "75b0b4ba091332", "Nie teraz")}</button>
+            <button onClick={dismiss} className="text-sm text-muted-foreground hover:text-foreground transition-colors py-1">{gb(cmsText("components/TrainingPopup.tsx", "75b0b4ba091332", "Nie teraz"))}</button>
           </div>
         </div>
       </div>

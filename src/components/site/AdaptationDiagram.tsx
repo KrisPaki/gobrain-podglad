@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useInView, useMotionValue, useReducedMotion, u
 import { Check, X, Gamepad2, Ear, Gauge, SlidersHorizontal } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { EASE } from "./motion";
+import { gb } from "@/components/site/brand";
 
 const ANSWERS = [1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1];
 const STEPS = [
@@ -60,7 +61,7 @@ function Block({ level, active }: { level: number; active: boolean }) {
         animate={{ background: active ? `linear-gradient(135deg, #fff7ed, ${c.top})` : `linear-gradient(135deg, ${c.top}, ${c.s})`, boxShadow: active ? `0 0 40px 6px ${c.s}aa, inset 0 0 0 2px #ffffffcc` : "0 0 0 0 rgba(0,0,0,0), inset 0 0 0 1px #ffffff55" }}
         transition={{ duration: 0.5, ease: EASE }}
       >
-        <span className="font-black text-4xl" style={{ color: active ? c.e : "rgba(255,255,255,.85)", transform: "rotateZ(38deg)" }}>{level}</span>
+        <span className="font-black text-4xl" style={{ color: active ? c.e : "rgba(255,255,255,.85)", transform: "rotateZ(38deg)" }}>{gb(level)}</span>
       </motion.div>
     </div>
   );
@@ -103,22 +104,22 @@ export default function AdaptationDiagram({ title }: { title: string }) {
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-orange-500/20 blur-3xl" />
 
       <div className="relative flex items-center justify-between gap-4">
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-sky-300">{title}</p>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-sky-300">{gb(title)}</p>
         <span className="flex shrink-0 items-center gap-2 whitespace-nowrap text-xs text-white/60"><span className="h-2 w-2 rounded-full bg-emerald-400 motion-safe:animate-pulse" />na żywo</span>
       </div>
 
       {/* Pętla: zadanie → odpowiedź → ocena → poziom */}
       <ol className="relative mt-4 flex flex-wrap gap-1.5">
-        {STEPS.map((s, i) => {
+        {gb(STEPS.map((s, i) => {
           const on = reduce || i === activeStep;
           return (
             <li key={s.label} className="relative">
               <motion.span animate={{ backgroundColor: on ? "rgba(56,189,248,0.22)" : "rgba(255,255,255,0.05)", color: on ? "#fff" : "rgba(255,255,255,0.55)" }} transition={{ duration: 0.4 }} className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-white/10 sm:text-xs">
-                <s.icon className="h-3.5 w-3.5" />{s.label}
+                <s.icon className="h-3.5 w-3.5" />{gb(s.label)}
               </motion.span>
             </li>
           );
-        })}
+        }))}
       </ol>
 
       {/* Scena 3D */}
@@ -128,7 +129,7 @@ export default function AdaptationDiagram({ title }: { title: string }) {
             <div style={{ position: "absolute", left: -(4 * BW + 3 * GAP) / 2, top: -BD / 2, width: 4 * BW + 3 * GAP, height: BD, transform: SCENE, transformStyle: "preserve-3d" }}>
               {/* podłoga z siatką */}
               <div style={{ position: "absolute", inset: "-90px -110px", borderRadius: 28, background: "radial-gradient(closest-side, rgba(56,189,248,.18), transparent), repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 1px, transparent 1px 34px), repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, transparent 1px 34px)", WebkitMaskImage: "radial-gradient(closest-side, #000 55%, transparent)", maskImage: "radial-gradient(closest-side, #000 55%, transparent)" }} />
-              {[1, 2, 3, 4].map((l) => <Block key={l} level={l} active={l === now.level} />)}
+              {gb([1, 2, 3, 4].map((l) => <Block key={l} level={l} active={l === now.level} />))}
 
               {/* Kulka = dziecko; skacze na aktualny poziom */}
               <motion.div
@@ -140,12 +141,12 @@ export default function AdaptationDiagram({ title }: { title: string }) {
                 <div style={{ transform: BILLBOARD, transformStyle: "preserve-3d" }}>
                   <div className="relative -ml-[22px] -mt-[22px] h-11 w-11 rounded-full shadow-[0_10px_30px_rgba(249,115,22,.6)]" style={{ background: "radial-gradient(circle at 32% 28%, #fff 0 8%, #fdba74 22%, #f97316 55%, #9a3412 100%)" }} />
                   {/* odpowiedź unosi się nad kulką */}
-                  {!reduce && (
+                  {gb(!reduce && (
                     <motion.span key={`a${tick}`} initial={{ opacity: 0, y: -10, scale: 0.6 }} animate={{ opacity: [0, 1, 1, 0], y: -70, scale: 1 }} transition={{ duration: 1.5, ease: "easeOut" }}
                       className={`absolute left-1/2 top-0 -ml-[18px] -mt-[18px] flex h-9 w-9 items-center justify-center rounded-xl ring-1 backdrop-blur ${now.ok ? "bg-emerald-400/25 text-emerald-200 ring-emerald-300/50" : "bg-amber-400/25 text-amber-200 ring-amber-300/50"}`}>
-                      {now.ok ? <Check className="h-5 w-5" /> : <X className="h-5 w-5" />}
+                      {gb(now.ok ? <Check className="h-5 w-5" /> : <X className="h-5 w-5" />)}
                     </motion.span>
-                  )}
+                  ))}
                 </div>
               </motion.div>
             </div>
@@ -159,17 +160,17 @@ export default function AdaptationDiagram({ title }: { title: string }) {
           <p className="mb-2.5 text-xs font-medium text-white/55">Ostatnie odpowiedzi</p>
           <div className="flex h-9 gap-1.5 overflow-hidden">
             <AnimatePresence initial={false} mode="popLayout">
-              {recent.map((h) => (
+              {gb(recent.map((h) => (
                 <motion.span key={h.key} layout initial={{ opacity: 0, scale: 0.4, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.4 }} transition={{ duration: 0.45, ease: EASE }}
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 ${h.ok ? "bg-emerald-400/15 text-emerald-300 ring-emerald-400/30" : "bg-amber-400/15 text-amber-300 ring-amber-400/30"}`}>
-                  {h.ok ? <Check className="h-4 w-4" /> : <X className="h-4 w-4" />}
+                  {gb(h.ok ? <Check className="h-4 w-4" /> : <X className="h-4 w-4" />)}
                 </motion.span>
-              ))}
+              )))}
             </AnimatePresence>
           </div>
           <AnimatePresence mode="wait">
             <motion.p key={status.t + tick} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.3 }} className={`mt-3 inline-flex rounded-full px-3 py-1 text-xs font-semibold ring-1 ${status.c}`}>
-              {status.t}
+              {gb(status.t)}
             </motion.p>
           </AnimatePresence>
         </div>
@@ -178,7 +179,7 @@ export default function AdaptationDiagram({ title }: { title: string }) {
           <p className="text-xs text-white/55">Poziom</p>
           <p className="mix-display text-6xl leading-none tabular-nums">
             <AnimatePresence mode="popLayout" initial={false}>
-              <motion.span key={now.level} className="inline-block" initial={{ y: now.change === -1 ? -24 : 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4, ease: EASE }}>{now.level}</motion.span>
+              <motion.span key={now.level} className="inline-block" initial={{ y: now.change === -1 ? -24 : 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4, ease: EASE }}>{gb(now.level)}</motion.span>
             </AnimatePresence>
             <span className="text-2xl text-white/40">/4</span>
           </p>

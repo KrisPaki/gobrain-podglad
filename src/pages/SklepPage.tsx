@@ -15,6 +15,7 @@ import productTerapeutaImg from "@/assets/product-terapeuta.webp";
 import therapistChildImg from "@/assets/therapist-child.webp";
 import childrenClassroomImg from "@/assets/children-classroom.webp";
 import { AUTOMATER_PRODUCTS } from "@/config/automater";
+import { gb } from "@/components/site/brand";
 const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 30 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
@@ -213,21 +214,21 @@ export default function SklepPage() {
         <div className="container mx-auto px-4 text-center">
           <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
             <motion.div variants={fadeInUp} className="eyebrow">
-              <ShoppingCart className="w-4 h-4"/>{cmsText("pages/SklepPage.tsx", "5defc1e55145ab", "Sklep GoBrain")}</motion.div>
-            <motion.h1 variants={fadeInUp} className="text-4xl md:text-5xl font-extrabold text-foreground mb-4 tracking-tight">{cmsText("pages/SklepPage.tsx", "37c51acb68bff4", "Wybierz program")}{" "}<br className="hidden md:block"/>{cmsText("pages/SklepPage.tsx", "43a7e6f45d3246", "dopasowany do potrzeb")}</motion.h1>
+              <ShoppingCart className="w-4 h-4"/>{gb(cmsText("pages/SklepPage.tsx", "5defc1e55145ab", "Sklep GoBrain"))}</motion.div>
+            <motion.h1 variants={fadeInUp} className="text-4xl md:text-5xl font-extrabold text-foreground mb-4 tracking-tight">{gb(cmsText("pages/SklepPage.tsx", "37c51acb68bff4", "Wybierz program"))}{" "}<br className="hidden md:block"/>{gb(cmsText("pages/SklepPage.tsx", "43a7e6f45d3246", "dopasowany do potrzeb"))}</motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
               {'Interaktywny trening słuchowy dla dzieci od piątego roku życia. Bezpieczna płatność, natychmiastowy dostęp, faktura VAT.'}
             </motion.p>
 
             <motion.div variants={fadeInUp} className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">
-              {[
+              {gb([
             { icon: Shield, label: "Bezpieczna płatność" },
             { icon: Truck, label: "Natychmiastowy dostęp" },
             { icon: CreditCard, label: "Faktura VAT" },
         ].map(({ icon: Icon, label }) => (<div key={label} className="flex items-center gap-2">
                   <Icon className="w-4 h-4 text-primary"/>
-                  <span>{label}</span>
-                </div>))}
+                  <span>{gb(label)}</span>
+                </div>)))}
             </motion.div>
           </motion.div>
         </div>
@@ -237,11 +238,11 @@ export default function SklepPage() {
       <section className="py-16 md:py-28">
         <div className="container mx-auto px-4">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-            {products.map((p) => (<motion.div key={p.id} variants={fadeInUp} className={`relative flex flex-col rounded-2xl border ${p.id === 'its-school' ? "border-2 border-teal-500 shadow-xl shadow-teal-500/15" : p.highlight ? "border-primary shadow-xl shadow-primary/10" : "border-border"} bg-card overflow-hidden`}>
+            {gb(products.map((p) => (<motion.div key={p.id} variants={fadeInUp} className={`relative flex flex-col rounded-2xl border ${p.id === 'its-school' ? "border-2 border-teal-500 shadow-xl shadow-teal-500/15" : p.highlight ? "border-primary shadow-xl shadow-primary/10" : "border-border"} bg-card overflow-hidden`}>
                 {/* Badge */}
                 <div className="absolute top-3 left-3 z-10">
                   <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${p.badgeColor}`}>
-                    {p.badge}
+                    {gb(p.badge)}
                   </span>
                 </div>
 
@@ -254,45 +255,45 @@ export default function SklepPage() {
 
                 {/* Content */}
                 <div className="flex flex-col flex-1 p-6">
-                  <h2 className="text-lg font-bold text-foreground">{p.title}</h2>
-                  <p className={`text-sm font-medium mb-2 ${p.id === 'its-school' ? "text-teal-700 font-semibold" : "text-primary"}`}>{p.subtitle}</p>
-                  <p className="text-xs text-muted-foreground mb-4">{p.target}</p>
+                  <h2 className="text-lg font-bold text-foreground">{gb(p.title)}</h2>
+                  <p className={`text-sm font-medium mb-2 ${p.id === 'its-school' ? "text-teal-700 font-semibold" : "text-primary"}`}>{gb(p.subtitle)}</p>
+                  <p className="text-xs text-muted-foreground mb-4">{gb(p.target)}</p>
 
                   {/* Price */}
                   <div className="mb-5">
-                    {p.price ? (<div>
-                        <span className="text-3xl font-extrabold text-foreground">{p.price}</span>
-                        <span className="text-sm text-muted-foreground ml-1">{p.priceNote}</span>
-                      </div>) : (<span className="text-lg font-semibold text-muted-foreground">{p.priceNote}</span>)}
-                    {p.id === 'its-school' && (<div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-200/80 text-xs font-bold">
+                    {gb(p.price ? (<div>
+                        <span className="text-3xl font-extrabold text-foreground">{gb(p.price)}</span>
+                        <span className="text-sm text-muted-foreground ml-1">{gb(p.priceNote)}</span>
+                      </div>) : (<span className="text-lg font-semibold text-muted-foreground">{gb(p.priceNote)}</span>))}
+                    {gb(p.id === 'its-school' && (<div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-200/80 text-xs font-bold">
                         <Sparkles className="w-3.5 h-3.5 text-teal-600"/>
-                        <span>{cmsText("pages/SklepPage.tsx", "c6737d6ed37ba9", "W pakiecie: Produkt Terapeuta ({cena:terapeuta}) GRATIS")}</span>
-                      </div>)}
+                        <span>{gb(cmsText("pages/SklepPage.tsx", "c6737d6ed37ba9", "W pakiecie: Produkt Terapeuta ({cena:terapeuta}) GRATIS"))}</span>
+                      </div>))}
                   </div>
 
                   {/* Features */}
                   <ul className="space-y-2 mb-6 flex-1">
-                    {p.features.map((f) => fillPrices(f)).map((f) => (<li key={f} className="flex items-start gap-2 text-sm text-muted-foreground">
+                    {gb(p.features.map((f) => fillPrices(f)).map((f) => (<li key={f} className="flex items-start gap-2 text-sm text-muted-foreground">
                         <CheckCircle2 className={`w-4 h-4 ${p.id === 'its-school' ? "text-teal-600" : "text-primary"} mt-0.5 shrink-0`}/>
-                        {f}
-                      </li>))}
+                        {gb(f)}
+                      </li>)))}
                   </ul>
 
                   {/* CTA */}
                   <Button asChild className={`w-full font-semibold ${p.id === 'its-school' ? "bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-600 hover:to-emerald-700 text-white shadow-lg shadow-teal-900/20 border-0" : p.highlight ? "shadow-lg shadow-primary/20" : ""}`} variant={p.id === 'its-school' ? "default" : p.highlight ? "default" : "outline"}>
-                    {p.internal ? (<Link to={p.ctaHref}>
-                        {p.id === 'its-school' ? <Sparkles className="w-4 h-4 mr-2"/> : <ShoppingCart className="w-4 h-4 mr-2"/>}
-                        {p.cta}
+                    {gb(p.internal ? (<Link to={p.ctaHref}>
+                        {gb(p.id === 'its-school' ? <Sparkles className="w-4 h-4 mr-2"/> : <ShoppingCart className="w-4 h-4 mr-2"/>)}
+                        {gb(p.cta)}
                       </Link>) : (<a href={p.ctaHref} target={p.ctaHref.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">
                         <ShoppingCart className="w-4 h-4 mr-2"/>
-                        {p.cta}
-                      </a>)}
+                        {gb(p.cta)}
+                      </a>))}
                   </Button>
-                  {p.id === 'its-school' ? (<p className="flex items-center justify-center gap-1 text-xs text-teal-700 font-medium mt-2">
-                      <ChevronRight className="w-3 h-3 text-teal-600"/>{cmsText("pages/SklepPage.tsx", "913295d34f748c", "Przejd\u017A do pe\u0142nej oferty dla plac\u00F3wek")}</p>) : !p.internal ? (<p className="flex items-center justify-center gap-1 text-xs text-muted-foreground mt-2">
-                      <Lock className="w-3 h-3"/>{cmsText("pages/SklepPage.tsx", "079789423a6101", "Bezpieczna p\u0142atno\u015B\u0107 przez Automater.pl")}</p>) : null}
+                  {gb(p.id === 'its-school' ? (<p className="flex items-center justify-center gap-1 text-xs text-teal-700 font-medium mt-2">
+                      <ChevronRight className="w-3 h-3 text-teal-600"/>{gb(cmsText("pages/SklepPage.tsx", "913295d34f748c", "Przejd\u017A do pe\u0142nej oferty dla plac\u00F3wek"))}</p>) : !p.internal ? (<p className="flex items-center justify-center gap-1 text-xs text-muted-foreground mt-2">
+                      <Lock className="w-3 h-3"/>{gb(cmsText("pages/SklepPage.tsx", "079789423a6101", "Bezpieczna p\u0142atno\u015B\u0107 przez Automater.pl"))}</p>) : null)}
                 </div>
-              </motion.div>))}
+              </motion.div>)))}
           </motion.div>
         </div>
       </section>
@@ -303,15 +304,15 @@ export default function SklepPage() {
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="text-center mb-12">
             <motion.div variants={fadeInUp} className="eyebrow">
               <ChevronRight className="w-4 h-4"/>
-              <span>{cmsText("pages/SklepPage.tsx", "3d981aa6b94236", "Wygl\u0105d sesji treningowej")}</span>
+              <span>{gb(cmsText("pages/SklepPage.tsx", "3d981aa6b94236", "Wygl\u0105d sesji treningowej"))}</span>
             </motion.div>
-            <motion.h2 variants={fadeInUp} className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-4">{cmsText("pages/SklepPage.tsx", "ee2b0cdb2da965", "Jak wygl\u0105da interaktywny trening s\u0142uchowy?")}</motion.h2>
-            <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">{cmsText("pages/SklepPage.tsx", "f702bebe04b7d7", "Atrakcyjna grafika i anga\u017Cuj\u0105ce \u0107wiczenia \u2014 dziecko \u0107wiczy, nie zdaj\u0105c sobie sprawy, \u017Ce pracuje.")}</motion.p>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-4">{gb(cmsText("pages/SklepPage.tsx", "ee2b0cdb2da965", "Jak wygl\u0105da interaktywny trening s\u0142uchowy?"))}</motion.h2>
+            <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">{gb(cmsText("pages/SklepPage.tsx", "f702bebe04b7d7", "Atrakcyjna grafika i anga\u017Cuj\u0105ce \u0107wiczenia \u2014 dziecko \u0107wiczy, nie zdaj\u0105c sobie sprawy, \u017Ce pracuje."))}</motion.p>
           </motion.div>
 
           <div className="overflow-hidden -mx-4">
             <motion.div animate={{ x: ["0%", "-50%"] }} transition={{ duration: 28, repeat: Infinity, ease: "linear" }} className="flex gap-4 w-max">
-              {[
+              {gb([
             { src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-1.webp"), alt: "GoBrain interaktywny trening słuchowy — ćwiczenie z ptakami na półkach" },
             { src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-2.webp"), alt: "GoBrain interaktywny trening słuchowy — zadanie z domkami i chłopcem" },
             { src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-3.png"), alt: "GoBrain interaktywny trening słuchowy — ćwiczenie z krową i owcą" },
@@ -326,7 +327,7 @@ export default function SklepPage() {
             { src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-6.png"), alt: "GoBrain interaktywny trening słuchowy — wyniki Hall of Fame po treningu" },
         ].map((img, i) => (<div key={i} className="flex-shrink-0 w-72 rounded-2xl overflow-hidden border border-border shadow-md">
                   <img src={img.src} alt={img.alt} className="w-full h-44 object-cover" loading="lazy"/>
-                </div>))}
+                </div>)))}
             </motion.div>
           </div>
         </div>
@@ -339,26 +340,26 @@ export default function SklepPage() {
       <section className="py-16 md:py-20">
         <div className="container mx-auto px-4 max-w-3xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="text-center">
-            <motion.h2 variants={fadeInUp} className="text-2xl md:text-3xl font-bold text-foreground mb-10">{cmsText("pages/SklepPage.tsx", "29d54cf3c7e589", "Jak kupi\u0107 i zacz\u0105\u0107?")}</motion.h2>
+            <motion.h2 variants={fadeInUp} className="text-2xl md:text-3xl font-bold text-foreground mb-10">{gb(cmsText("pages/SklepPage.tsx", "29d54cf3c7e589", "Jak kupi\u0107 i zacz\u0105\u0107?"))}</motion.h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
-              {[
+              {gb([
             { n: "1", title: "Wybierz produkt", desc: "Kliknij 'Kup teraz' przy wybranym programie. Zostaniesz przekierowany na bezpieczną platformę płatności." },
             { n: "2", title: "Opłać i odbierz kod", desc: "Po opłaceniu zamówienia otrzymasz mailem unikalny kod aktywacyjny — natychmiast po zaksięgowaniu płatności." },
             { n: "3", title: "Zainstaluj i trenuj", desc: "Pobierz aplikację na Android lub PC, albo korzystaj przez przeglądarkę. Wpisz kod i zacznij trening!" },
         ].map((step) => (<motion.div key={step.n} variants={fadeInUp} className="flex gap-4">
                   <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                    <span className="text-primary font-bold">{step.n}</span>
+                    <span className="text-primary font-bold">{gb(step.n)}</span>
                   </div>
                   <div>
-                    <h3 className="font-bold text-foreground mb-1">{step.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{step.desc}</p>
+                    <h3 className="font-bold text-foreground mb-1">{gb(step.title)}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{gb(step.desc)}</p>
                   </div>
-                </motion.div>))}
+                </motion.div>)))}
             </div>
 
-            <motion.div variants={fadeInUp} className="mt-12 pt-8 border-t border-border text-sm text-muted-foreground">{cmsText("pages/SklepPage.tsx", "0e3285c7068ac1", "Masz pytania?")}{" "}
-              <Link to="/pytania_faq" className="text-primary hover:underline font-medium">{cmsText("pages/SklepPage.tsx", "7a223a7b56f51e", "Sprawd\u017A FAQ")}</Link>{" "}{cmsText("pages/SklepPage.tsx", "aea8f9042bbb58", "lub")}{" "}
-              <Link to="/pomoc" className="text-primary hover:underline font-medium">{cmsText("pages/SklepPage.tsx", "46d62e5e9b33ff", "skontaktuj si\u0119 z nami")}</Link>{cmsText("pages/SklepPage.tsx", "7982294a9eb61e", ".")}</motion.div>
+            <motion.div variants={fadeInUp} className="mt-12 pt-8 border-t border-border text-sm text-muted-foreground">{gb(cmsText("pages/SklepPage.tsx", "0e3285c7068ac1", "Masz pytania?"))}{" "}
+              <Link to="/pytania_faq" className="text-primary hover:underline font-medium">{gb(cmsText("pages/SklepPage.tsx", "7a223a7b56f51e", "Sprawd\u017A FAQ"))}</Link>{" "}{gb(cmsText("pages/SklepPage.tsx", "aea8f9042bbb58", "lub"))}{" "}
+              <Link to="/pomoc" className="text-primary hover:underline font-medium">{gb(cmsText("pages/SklepPage.tsx", "46d62e5e9b33ff", "skontaktuj si\u0119 z nami"))}</Link>{gb(cmsText("pages/SklepPage.tsx", "7982294a9eb61e", "."))}</motion.div>
           </motion.div>
         </div>
       </section>
@@ -373,13 +374,13 @@ export default function SklepPage() {
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer}>
             <motion.div variants={fadeInUp} className="text-center mb-12">
               <div className="eyebrow eyebrow-light">
-                <Building2 className="w-4 h-4"/>{cmsText("pages/SklepPage.tsx", "b0723c9f0f162f", "Program partnerski")}</div>
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">{cmsText("pages/SklepPage.tsx", "4ad4249c9299e3", "Zosta\u0144 Providerem GoBrain")}</h2>
-              <p className="text-lg text-white/80 max-w-2xl mx-auto leading-relaxed">{cmsText("pages/SklepPage.tsx", "2f4b49b02ad165", "Do\u0142\u0105cz do sieci plac\u00F3wek i terapeut\u00F3w korzystaj\u0105cych z GoBrain na co dzie\u0144. Uzyskaj dost\u0119p do specjalnych warunk\u00F3w, wsparcia i narz\u0119dzi dla profesjonalist\u00F3w.")}</p>
+                <Building2 className="w-4 h-4"/>{gb(cmsText("pages/SklepPage.tsx", "b0723c9f0f162f", "Program partnerski"))}</div>
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">{gb(cmsText("pages/SklepPage.tsx", "4ad4249c9299e3", "Zosta\u0144 Providerem GoBrain"))}</h2>
+              <p className="text-lg text-white/80 max-w-2xl mx-auto leading-relaxed">{gb(cmsText("pages/SklepPage.tsx", "2f4b49b02ad165", "Do\u0142\u0105cz do sieci plac\u00F3wek i terapeut\u00F3w korzystaj\u0105cych z GoBrain na co dzie\u0144. Uzyskaj dost\u0119p do specjalnych warunk\u00F3w, wsparcia i narz\u0119dzi dla profesjonalist\u00F3w."))}</p>
             </motion.div>
 
             <motion.div variants={fadeInUp} className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-              {[
+              {gb([
             {
                 icon: <Users className="w-6 h-6"/>,
                 title: "Licencje grupowe",
@@ -397,28 +398,28 @@ export default function SklepPage() {
             },
         ].map((item, i) => (<div key={i} className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/15">
                   <div className="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center mb-4">
-                    {item.icon}
+                    {gb(item.icon)}
                   </div>
-                  <h3 className="font-bold text-lg mb-2">{item.title}</h3>
-                  <p className="text-white/70 text-sm leading-relaxed">{item.desc}</p>
-                </div>))}
+                  <h3 className="font-bold text-lg mb-2">{gb(item.title)}</h3>
+                  <p className="text-white/70 text-sm leading-relaxed">{gb(item.desc)}</p>
+                </div>)))}
             </motion.div>
 
             <motion.div variants={fadeInUp} className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/15 flex flex-col md:flex-row items-center gap-6">
               <div className="flex-1">
-                <p className="font-semibold text-lg mb-1">{cmsText("pages/SklepPage.tsx", "64c63e1b16049a", "Zainteresowany programem Provider?")}</p>
-                <p className="text-white/70 text-sm">{cmsText("pages/SklepPage.tsx", "7b9c7261a320ea", "Skontaktuj si\u0119 z nami \u2014 przygotujemy ofert\u0119 dopasowan\u0105 do potrzeb Twojej plac\u00F3wki lub gabinetu.")}</p>
+                <p className="font-semibold text-lg mb-1">{gb(cmsText("pages/SklepPage.tsx", "64c63e1b16049a", "Zainteresowany programem Provider?"))}</p>
+                <p className="text-white/70 text-sm">{gb(cmsText("pages/SklepPage.tsx", "7b9c7261a320ea", "Skontaktuj si\u0119 z nami \u2014 przygotujemy ofert\u0119 dopasowan\u0105 do potrzeb Twojej plac\u00F3wki lub gabinetu."))}</p>
               </div>
               <div className="flex flex-col sm:flex-row gap-3 shrink-0">
                 <Button size="lg" className="bg-white text-primary hover:bg-white/90 font-semibold h-12 px-6" asChild>
                   <a href="mailto:gobrainterapeuta@gmail.com?subject=Program%20Provider%20GoBrain">
-                    <Mail className="w-4 h-4 mr-2"/>{cmsText("pages/SklepPage.tsx", "88a955959923bc", "Napisz do nas")}</a>
+                    <Mail className="w-4 h-4 mr-2"/>{gb(cmsText("pages/SklepPage.tsx", "88a955959923bc", "Napisz do nas"))}</a>
                 </Button>
                 <Button size="lg" variant="outline" className="border-white/40 text-white hover:bg-white/10 h-12 px-6 bg-transparent" asChild>
-                  <a href="tel:+48608650435">{cmsText("pages/SklepPage.tsx", "fe4af08085d12d", "tel. 608 650 435")}</a>
+                  <a href="tel:+48608650435">{gb(cmsText("pages/SklepPage.tsx", "fe4af08085d12d", "tel. 608 650 435"))}</a>
                 </Button>
                 <Button size="lg" variant="outline" className="border-white/40 text-white hover:bg-white/10 h-12 px-6 bg-transparent" asChild>
-                  <a href="tel:+48572557326">{cmsText("pages/SklepPage.tsx", "86d294f5a1a17c", "tel. 572 557 326")}</a>
+                  <a href="tel:+48572557326">{gb(cmsText("pages/SklepPage.tsx", "86d294f5a1a17c", "tel. 572 557 326"))}</a>
                 </Button>
               </div>
             </motion.div>
@@ -430,15 +431,15 @@ export default function SklepPage() {
       <section className="py-16 md:py-28 bg-primary/5 border-t border-primary/10">
         <div className="container mx-auto px-4 text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer}>
-            <motion.h2 variants={fadeInUp} className="text-2xl md:text-3xl font-bold text-foreground mb-3">{cmsText("pages/SklepPage.tsx", "8cac912dde6bf4", "Gotowy na zmian\u0119?")}</motion.h2>
-            <motion.p variants={fadeInUp} className="text-muted-foreground mb-8 max-w-xl mx-auto">{cmsText("pages/SklepPage.tsx", "7cf352d2a0fd4e", "Do\u0142\u0105cz do tysi\u0119cy rodzin, kt\u00F3re ju\u017C poprawi\u0142y koncentracj\u0119 i wyniki edukacyjne swoich dzieci.")}</motion.p>
+            <motion.h2 variants={fadeInUp} className="text-2xl md:text-3xl font-bold text-foreground mb-3">{gb(cmsText("pages/SklepPage.tsx", "8cac912dde6bf4", "Gotowy na zmian\u0119?"))}</motion.h2>
+            <motion.p variants={fadeInUp} className="text-muted-foreground mb-8 max-w-xl mx-auto">{gb(cmsText("pages/SklepPage.tsx", "7cf352d2a0fd4e", "Do\u0142\u0105cz do tysi\u0119cy rodzin, kt\u00F3re ju\u017C poprawi\u0142y koncentracj\u0119 i wyniki edukacyjne swoich dzieci."))}</motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" className="font-semibold shadow-lg shadow-primary/20 h-14 px-8 text-base" asChild>
                 <a href={AUTOMATER_PRODUCTS.itsEtap1} target="_blank" rel="noopener noreferrer">
-                  <ShoppingCart className="w-5 h-5 mr-2"/>{cmsText("pages/SklepPage.tsx", "0d9aa03fc0b66b", "Kup kod aktywacyjny")}</a>
+                  <ShoppingCart className="w-5 h-5 mr-2"/>{gb(cmsText("pages/SklepPage.tsx", "0d9aa03fc0b66b", "Kup kod aktywacyjny"))}</a>
               </Button>
               <Button size="lg" variant="outline" className="h-14 px-8 text-base bg-background" asChild>
-                <Link to="/its">{cmsText("pages/SklepPage.tsx", "779198af8bab8b", "Dowiedz si\u0119 wi\u0119cej ")}<ChevronRight className="w-4 h-4 ml-1"/>
+                <Link to="/its">{gb(cmsText("pages/SklepPage.tsx", "779198af8bab8b", "Dowiedz si\u0119 wi\u0119cej "))}<ChevronRight className="w-4 h-4 ml-1"/>
                 </Link>
               </Button>
             </motion.div>

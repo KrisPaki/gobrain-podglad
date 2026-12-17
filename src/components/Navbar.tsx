@@ -7,6 +7,7 @@ import { ScrollProgress, EASE } from "@/components/site/motion";
 import { Button } from "@/components/ui/button";
 import logoImg from "@/assets/gobrain-logo-new.png";
 import { AUTOMATER_PRODUCTS } from "@/config/automater";
+import { gb } from "@/components/site/brand";
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
@@ -27,8 +28,8 @@ export default function Navbar() {
                 ? { label: "Kup Kartę Mowy", href: AUTOMATER_PRODUCTS.kartaMowy, external: true }
                 : { label: "Rozpocznij Etap 1", href: AUTOMATER_PRODUCTS.itsEtap1, external: true };
     const ctaInner = cta.external
-        ? <a href={cta.href} target="_blank" rel="noopener noreferrer">{cta.label}</a>
-        : <Link to={cta.href} onClick={() => setIsOpen(false)}>{cta.label}</Link>;
+        ? <a href={cta.href} target="_blank" rel="noopener noreferrer">{gb(cta.label)}</a>
+        : <Link to={cta.href} onClick={() => setIsOpen(false)}>{gb(cta.label)}</Link>;
     const links = [
         { label: "Jak działa", href: "/its" },
         { label: "Dla placówek", href: "/its-preschool" },
@@ -46,45 +47,45 @@ export default function Navbar() {
             <img src={logoImg} alt="GoBrain logo" className="w-9 h-9 rounded-xl object-contain"/>
           </div>
           <div className="flex flex-col leading-none">
-            <span className="font-black text-2xl tracking-tight text-foreground" style={{ letterSpacing: "-0.02em" }}>{cmsText("components/Navbar.tsx", "c8dac7b3ed48c6", "GoBrain")}</span>
+            <span className="font-black text-2xl tracking-tight text-foreground" style={{ letterSpacing: "-0.02em" }}>{gb(cmsText("components/Navbar.tsx", "c8dac7b3ed48c6", "GoBrain"))}</span>
             <span className="flex flex-col text-[9px] font-semibold text-orange-500 uppercase tracking-widest leading-tight">
-              <span>{cmsText("components/Navbar.tsx", "1aa29e13692d6b", "Interaktywny Trening")}</span>
+              <span>{gb(cmsText("components/Navbar.tsx", "1aa29e13692d6b", "Interaktywny Trening"))}</span>
               <span>{"Słuchowy"}</span>
             </span>
           </div>
         </Link>
 
         <nav aria-label="Główna nawigacja" className="hidden lg:flex items-center gap-1">
-          {links.map((link) => {
+          {gb(links.map((link) => {
             const active = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href + "/"));
             return (<Link key={link.href} to={link.href} aria-current={pathname === link.href ? "page" : undefined} className={`relative px-3 py-2 rounded-full text-sm font-medium transition-colors ${active ? "text-primary" : "text-slate-600 hover:text-slate-900"}`} data-testid={`link-${link.label.toLowerCase().replace(/ /g, "-")}`}>
-              {active && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-primary/[0.08]" transition={{ type: "spring", stiffness: 380, damping: 32 }}/>}
-              <span className="relative">{link.label}</span>
+              {gb(active && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-primary/[0.08]" transition={{ type: "spring", stiffness: 380, damping: 32 }}/>)}
+              <span className="relative">{gb(link.label)}</span>
             </Link>);
-          })}
+          }))}
           <Button asChild size="sm" className="ml-3 h-10 rounded-full px-5 font-semibold bg-orange-500 hover:bg-orange-600 text-white border-0 shadow-[0_8px_20px_-8px_rgba(249,115,22,0.7)] transition-transform hover:-translate-y-0.5" data-testid="button-buy-nav">
-            {ctaInner}
+            {gb(ctaInner)}
           </Button>
         </nav>
 
         <button className="lg:hidden p-2 text-foreground" onClick={() => setIsOpen(!isOpen)} aria-label={isOpen ? "Zamknij menu" : "Otwórz menu"} aria-expanded={isOpen} aria-controls="menu-mobilne" data-testid="button-mobile-menu-toggle">
-          {isOpen ? <X className="w-6 h-6"/> : <Menu className="w-6 h-6"/>}
+          {gb(isOpen ? <X className="w-6 h-6"/> : <Menu className="w-6 h-6"/>)}
         </button>
       </div>
 
       <AnimatePresence>
-      {isOpen && (<motion.div id="menu-mobilne" key="menu" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4, ease: EASE }} className="lg:hidden overflow-hidden border-t border-slate-200/70">
+      {gb(isOpen && (<motion.div id="menu-mobilne" key="menu" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4, ease: EASE }} className="lg:hidden overflow-hidden border-t border-slate-200/70">
           <nav className="flex flex-col px-4 py-4">
-            {links.map((link, i) => (<motion.div key={link.href} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * i + 0.05, duration: 0.35, ease: EASE }}>
+            {gb(links.map((link, i) => (<motion.div key={link.href} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * i + 0.05, duration: 0.35, ease: EASE }}>
                 <Link to={link.href} onClick={() => setIsOpen(false)} className={`flex items-center justify-between border-b border-slate-100 py-3.5 text-base font-semibold transition-colors ${pathname === link.href ? "text-primary" : "text-slate-800"}`} data-testid={`link-mobile-${link.label.toLowerCase().replace(/ /g, "-")}`}>
-                  {link.label}<span aria-hidden="true" className="text-slate-300">→</span>
+                  {gb(link.label)}<span aria-hidden="true" className="text-slate-300">→</span>
                 </Link>
-              </motion.div>))}
+              </motion.div>)))}
             <Button asChild className="mt-4 h-12 w-full rounded-full font-semibold bg-orange-500 hover:bg-orange-600 text-white border-0" data-testid="button-buy-nav-mobile">
-              {ctaInner}
+              {gb(ctaInner)}
             </Button>
           </nav>
-        </motion.div>)}
+        </motion.div>))}
       </AnimatePresence>
     </header>);
 }

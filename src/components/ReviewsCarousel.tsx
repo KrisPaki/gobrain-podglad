@@ -2,6 +2,7 @@ import { cmsText, cmsPrice, cmsOffer, cmsFaqs, cmsBlogSlug, cmsProgramSlug, cmsH
 import { useState } from "react";
 import { Star, MessageSquare } from "lucide-react";
 import { motion, type Variants } from "framer-motion";
+import { gb } from "@/components/site/brand";
 const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 30 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
@@ -43,7 +44,7 @@ function StarRating({ rating }: {
     rating: number;
 }) {
     return (<div className="flex gap-0.5">
-      {Array.from({ length: rating }).map((_, i) => (<Star key={i} className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"/>))}
+      {gb(Array.from({ length: rating }).map((_, i) => (<Star key={i} className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"/>)))}
     </div>);
 }
 function ReviewCard({ review }: {
@@ -57,15 +58,15 @@ function ReviewCard({ review }: {
         
       </div>
       <p className="text-sm text-gray-700 leading-relaxed flex-1">
-        {'\u201E'}{review.text}{'\u201D'}
+        {'\u201E'}{gb(review.text)}{'\u201D'}
       </p>
       <div className="flex items-center gap-3 pt-1 border-t border-gray-50">
         <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0" style={{ backgroundColor: `hsl(${hue}, 55%, 52%)` }}>
-          {initials}
+          {gb(initials)}
         </div>
         <div>
-          <p className="text-sm font-semibold text-gray-900 leading-none">{review.name}</p>
-          <p className="text-xs text-gray-500 mt-0.5">{review.role}</p>
+          <p className="text-sm font-semibold text-gray-900 leading-none">{gb(review.name)}</p>
+          <p className="text-xs text-gray-500 mt-0.5">{gb(review.role)}</p>
         </div>
       </div>
     </div>);
@@ -84,7 +85,7 @@ function MarqueeRow({ reviews, reverse = false, speed = 40 }: {
             animation: `${animName} ${speed}s linear infinite`,
             animationPlayState: paused ? "paused" : "running",
         }}>
-        {doubled.map((review, i) => (<div key={i} aria-hidden={i >= reviews.length ? true : undefined}><ReviewCard review={review}/></div>))}
+        {gb(doubled.map((review, i) => (<div key={i} aria-hidden={i >= reviews.length ? true : undefined}><ReviewCard review={review}/></div>)))}
       </div>
     </div>);
 }
@@ -97,14 +98,14 @@ export default function ReviewsCarousel({ title = "Co mówią rodzice i terapeuc
     return (<section className="py-24 md:py-32 bg-white overflow-hidden">
       <div className="container mx-auto px-4 mb-10">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center">
-          {showBadge && (<div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 ring-1 ring-amber-200 text-amber-800 text-sm font-bold mb-5">
+          {gb(showBadge && (<div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 ring-1 ring-amber-200 text-amber-800 text-sm font-bold mb-5">
               <Star className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"/>
               4.9 / 5.0
-            </div>)}
+            </div>))}
           <h2 className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-gray-900 mb-4">
-            {title}
+            {gb(title)}
           </h2>
-          <p className="text-lg text-gray-500 max-w-xl mx-auto">{subtitle}</p>
+          <p className="text-lg text-gray-500 max-w-xl mx-auto">{gb(subtitle)}</p>
         </motion.div>
       </div>
 

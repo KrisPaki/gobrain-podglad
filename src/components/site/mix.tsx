@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+import { gb } from "@/components/site/brand";
 
 /** Kolory wariantu „mix” (Mightier × Little Otter × GoBrain). */
 export const CREAM = "#FBF7EF";
@@ -30,7 +31,7 @@ export function Squiggle({ className = "", color = "#f97316", d = "M4 30 C 40 4,
 export function Underline({ children, color = "#f97316" }: { children: ReactNode; color?: string }) {
   return (
     <span className="relative inline-block">
-      <span className="relative z-10">{children}</span>
+      <span className="relative z-10">{gb(children)}</span>
       <Squiggle color={color} className="pointer-events-none absolute -bottom-2 left-0 h-3 w-full" width={300} height={16} d="M3 11 C 70 3, 150 3, 297 9" strokeWidth={3} delay={0.6} />
     </span>
   );

@@ -1,5 +1,6 @@
 import { cmsText, cmsPrice, cmsOffer, cmsFaqs, cmsBlogSlug, cmsProgramSlug, cmsHref, cmsBlogBody, cmsProgramBody } from "@/wordpress-cms";
 import { useState, useRef, useEffect } from "react";
+import { gb } from "@/components/site/brand";
 const PROBLEMS = [
     { emoji: "👂", title: "Słyszy, ale nie słucha", sub: "Słuch selektywny" },
     { emoji: "🗣️", title: "Nie rozumie poleceń", sub: "Wymaga powtarzania" },
@@ -86,17 +87,17 @@ export default function ProblemMindMap() {
           <ellipse cx={CX} cy={CY} rx={100} ry={90} fill="url(#mmOrangeGlow)"/>
 
           {/* Linie od centrum */}
-          {PROBLEMS.map((_, i) => {
+          {gb(PROBLEMS.map((_, i) => {
             const { x, y } = getPos(i);
             const isHov = hovered === i;
             return (<line key={i} x1={CX} y1={CY} x2={x} y2={y} stroke={isHov ? "#f97316" : "#0066cc"} strokeWidth={isHov ? 1.8 : 1.2} strokeOpacity={isHov ? 0.85 : 0.45} filter="url(#mmGlow)" style={{ transition: "all 0.25s" }}/>);
-        })}
+        }))}
 
           {/* Małe punkty na liniach */}
-          {PROBLEMS.map((_, i) => {
+          {gb(PROBLEMS.map((_, i) => {
             const { x, y } = getPos(i);
             return (<circle key={i} cx={CX + (x - CX) * 0.52} cy={CY + (y - CY) * 0.52} r={2.5} fill="#0066cc" fillOpacity="0.4"/>);
-        })}
+        }))}
 
           {/* Centrum — pierścienie */}
           <circle cx={CX} cy={CY} r={66} fill="white" stroke="#0066cc" strokeWidth="1.5" strokeOpacity="0.5"/>
@@ -131,12 +132,12 @@ export default function ProblemMindMap() {
             letterSpacing: "-0.03em",
             lineHeight: 1,
         }}>
-            GoBrain
+            <span className="gb-word">GoBrain</span>
           </p>
         </div>
 
         {/* Karty */}
-        {PROBLEMS.map((p, i) => {
+        {gb(PROBLEMS.map((p, i) => {
             const { x, y } = getPos(i);
             const isHov = hovered === i;
             const num = String(i + 1).padStart(2, "0");
@@ -179,7 +180,7 @@ export default function ProblemMindMap() {
                     transition: "background 0.22s",
                     letterSpacing: "0.03em",
                 }}>
-                  {num}
+                  {gb(num)}
                 </span>
                 {/* Tekst */}
                 <div>
@@ -190,7 +191,7 @@ export default function ProblemMindMap() {
                     lineHeight: 1.25,
                     margin: 0,
                 }}>
-                    {p.title}
+                    {gb(p.title)}
                   </p>
                   <p style={{
                     color: "#6b7280",
@@ -200,12 +201,12 @@ export default function ProblemMindMap() {
                     margin: 0,
                     marginTop: 1,
                 }}>
-                    {p.sub}
+                    {gb(p.sub)}
                   </p>
                 </div>
               </div>
             </div>);
-        })}
+        }))}
       </div>
     </div>);
 }

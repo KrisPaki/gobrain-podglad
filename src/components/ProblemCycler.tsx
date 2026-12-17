@@ -1,5 +1,6 @@
 import { cmsText, cmsPrice, cmsOffer, cmsFaqs, cmsBlogSlug, cmsProgramSlug, cmsHref, cmsBlogBody, cmsProgramBody } from "@/wordpress-cms";
 import { useEffect, useRef, useState } from "react";
+import { gb } from "@/components/site/brand";
 const PROBLEMS = [
     { emoji: "👂", text: "Słyszy, ale nie słucha" },
     { emoji: "🗣️", text: "Nie rozumie poleceń i wymaga powtarzania" },
@@ -60,7 +61,7 @@ export default function ProblemCycler() {
       <div className="absolute left-0 right-0 z-10 pointer-events-none bg-primary/5 border-y border-primary/10" style={{ top: CENTER_Y, height: ITEM_H }}/>
 
       {/* Kafelki */}
-      {LOOPED.map((p, i) => {
+      {gb(LOOPED.map((p, i) => {
             const y = i * ITEM_STEP - offset;
             if (y < -ITEM_STEP || y > CONTAINER_H + ITEM_STEP)
                 return null;
@@ -78,13 +79,13 @@ export default function ProblemCycler() {
                 }}>
             <div className="flex items-center gap-3.5 rounded-2xl ring-1 ring-slate-200/80 bg-white px-3" style={{ height: ITEM_H }}>
               <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary/10 border border-primary/20 text-primary shrink-0 shadow-sm">
-                <span className="text-lg leading-none">{p.emoji}</span>
+                <span className="text-lg leading-none">{gb(p.emoji)}</span>
               </div>
               <span className="text-sm font-semibold text-foreground leading-snug">
-                {p.text}
+                {gb(p.text)}
               </span>
             </div>
           </div>);
-        })}
+        }))}
     </div>);
 }

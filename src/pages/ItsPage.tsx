@@ -15,6 +15,7 @@ import therapistChildImg from "@/assets/therapist-child.webp";
 import childrenClassroomImg from "@/assets/children-classroom.webp";
 import heroChildImg from "@/assets/hero-child-new.webp";
 import heroHeadphonesImg from "@/assets/hero-child-headphones.webp";
+import { gb } from "@/components/site/brand";
 const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 30 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
@@ -78,16 +79,16 @@ export default function ItsPage() {
             <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="max-w-2xl">
               <motion.div variants={fadeInUp} className="eyebrow eyebrow-light">
                 <Zap className="w-4 h-4"/>
-                <span>{cmsText("pages/ItsPage.tsx", "da06ab418992c9", "Zalety programu")}</span>
+                <span>{gb(cmsText("pages/ItsPage.tsx", "da06ab418992c9", "Zalety programu"))}</span>
               </motion.div>
 
-              <motion.h1 variants={fadeInUp} className="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6 text-white">{cmsText("pages/ItsPage.tsx", "9804499316438d", "Dlaczego")}<br />
-                <span className="text-orange-300">{cmsText("pages/ItsPage.tsx", "c1accd8e98877f", "ITS GoBrain?")}</span>
+              <motion.h1 variants={fadeInUp} className="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6 text-white">{gb(cmsText("pages/ItsPage.tsx", "9804499316438d", "Dlaczego"))}<br />
+                <span className="text-orange-300">{gb(cmsText("pages/ItsPage.tsx", "c1accd8e98877f", "ITS GoBrain?"))}</span>
               </motion.h1>
 
-              <motion.p variants={fadeInUp} className="text-lg md:text-xl text-white/85 mb-6 leading-relaxed">{cmsText("pages/ItsPage.tsx", "afaa1791a8fbcf", "Program zaprojektowany tak, aby dziecko chcia\u0142o pracowa\u0107 \u2014 i robi\u0142o realne post\u0119py.")}</motion.p>
+              <motion.p variants={fadeInUp} className="text-lg md:text-xl text-white/85 mb-6 leading-relaxed">{gb(cmsText("pages/ItsPage.tsx", "afaa1791a8fbcf", "Program zaprojektowany tak, aby dziecko chcia\u0142o pracowa\u0107 \u2014 i robi\u0142o realne post\u0119py."))}</motion.p>
 
-              <motion.p variants={fadeInUp} className="text-base text-white/70 leading-relaxed">{cmsText("pages/ItsPage.tsx", "949a7d2e691907", "Poni\u017Cej znajdziesz szczeg\u00F3\u0142owe informacje o tym, co wyr\u00F3\u017Cnia ITS GoBrain spo\u015Br\u00F3d innych metod pracy z dzieckiem.")}</motion.p>
+              <motion.p variants={fadeInUp} className="text-base text-white/70 leading-relaxed">{gb(cmsText("pages/ItsPage.tsx", "949a7d2e691907", "Poni\u017Cej znajdziesz szczeg\u00F3\u0142owe informacje o tym, co wyr\u00F3\u017Cnia ITS GoBrain spo\u015Br\u00F3d innych metod pracy z dzieckiem."))}</motion.p>
             </motion.div>
           </div>
         </section>
@@ -96,7 +97,7 @@ export default function ItsPage() {
         <section className="py-16 md:py-28 bg-navy text-white grain">
           <div className="container mx-auto px-4 max-w-6xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
-              {[
+              {gb([
             { icon: Ear, text: "Przetwarzanie słuchowe" },
             { icon: GraduationCap, text: "Wyniki w nauce" },
             { icon: Activity, text: "Wymowa i komunikacja" },
@@ -106,8 +107,8 @@ export default function ItsPage() {
                   <div className="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center">
                     <effect.icon className="w-6 h-6 text-white"/>
                   </div>
-                  <p className="text-sm font-medium text-white/90">{effect.text}</p>
-                </motion.div>))}
+                  <p className="text-sm font-medium text-white/90">{gb(effect.text)}</p>
+                </motion.div>)))}
             </motion.div>
           </div>
         </section>
@@ -117,7 +118,7 @@ export default function ItsPage() {
           <div className="container mx-auto px-4 max-w-6xl">
 
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="mb-10">
-              <motion.h2 variants={fadeInUp} className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-1">{cmsText("pages/ItsPage.tsx", "98a451fb499801", "Co nas wyr\u00F3\u017Cnia:")}</motion.h2>
+              <motion.h2 variants={fadeInUp} className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-1">{gb(cmsText("pages/ItsPage.tsx", "98a451fb499801", "Co nas wyr\u00F3\u017Cnia:"))}</motion.h2>
             </motion.div>
 
             <FeatureStory items={[
@@ -195,35 +196,35 @@ export default function ItsPage() {
               <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer}>
                 <motion.div variants={fadeInUp} className="eyebrow eyebrow-light">
                   <Ear className="w-4 h-4"/>
-                  <span>{cmsText("pages/ItsPage.tsx", "06a4189e40627c", "Interaktywny Trening S\u0142uchowy")}</span>
+                  <span>{gb(cmsText("pages/ItsPage.tsx", "06a4189e40627c", "Interaktywny Trening S\u0142uchowy"))}</span>
                 </motion.div>
 
-                <motion.h2 variants={fadeInUp} className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-white leading-tight mb-6">{cmsText("pages/ItsPage.tsx", "a77e6f2eb4666f", "ITS GoBrain")}<br />
-                  <span className="text-blue-200">{cmsText("pages/ItsPage.tsx", "1b19fc4bbee752", "\u201EZabawy z d\u017Awi\u0119kami\"")}</span>
+                <motion.h2 variants={fadeInUp} className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-white leading-tight mb-6">{gb(cmsText("pages/ItsPage.tsx", "a77e6f2eb4666f", "ITS GoBrain"))}<br />
+                  <span className="text-blue-200">{gb(cmsText("pages/ItsPage.tsx", "1b19fc4bbee752", "\u201EZabawy z d\u017Awi\u0119kami\""))}</span>
                 </motion.h2>
 
-                <motion.p variants={fadeInUp} className="text-lg text-blue-100 mb-4 leading-relaxed">{cmsText("pages/ItsPage.tsx", "3902985bd1c2cc", "Interaktywny trening s\u0142uchowy GoBrain to klucz do sukcesu Twojego dziecka!")}</motion.p>
-                <motion.p variants={fadeInUp} className="text-lg text-blue-100 mb-10 leading-relaxed">{cmsText("pages/ItsPage.tsx", "32979b66da3739", "Zindywidualizowany program skupia si\u0119 na poprawie koncentracji, pami\u0119ci i uwagi s\u0142uchowej.")}</motion.p>
+                <motion.p variants={fadeInUp} className="text-lg text-blue-100 mb-4 leading-relaxed">{gb(cmsText("pages/ItsPage.tsx", "3902985bd1c2cc", "Interaktywny trening s\u0142uchowy GoBrain to klucz do sukcesu Twojego dziecka!"))}</motion.p>
+                <motion.p variants={fadeInUp} className="text-lg text-blue-100 mb-10 leading-relaxed">{gb(cmsText("pages/ItsPage.tsx", "32979b66da3739", "Zindywidualizowany program skupia si\u0119 na poprawie koncentracji, pami\u0119ci i uwagi s\u0142uchowej."))}</motion.p>
 
                 <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 mb-10">
                   <Button size="lg" className="h-14 px-8 text-base font-semibold bg-white text-blue-700 hover:bg-blue-50" asChild>
-                    <a href={AUTOMATER_PRODUCTS.itsEtap1} target="_blank" rel="noopener noreferrer">{cmsText("pages/ItsPage.tsx", "f85a974798d30c", "Kup ITS GoBrain Etap 1")}<ChevronRight className="ml-2 w-4 h-4"/>
+                    <a href={AUTOMATER_PRODUCTS.itsEtap1} target="_blank" rel="noopener noreferrer">{gb(cmsText("pages/ItsPage.tsx", "f85a974798d30c", "Kup ITS GoBrain Etap 1"))}<ChevronRight className="ml-2 w-4 h-4"/>
                     </a>
                   </Button>
                   <Button size="lg" variant="outline" className="h-14 px-8 text-base border-white/40 text-white hover:bg-white/10" asChild>
-                    <a href={AUTOMATER_PRODUCTS.itsEtap2} target="_blank" rel="noopener noreferrer">{cmsText("pages/ItsPage.tsx", "0989a9dab530e1", "Kup ITS GoBrain Etap 2")}</a>
+                    <a href={AUTOMATER_PRODUCTS.itsEtap2} target="_blank" rel="noopener noreferrer">{gb(cmsText("pages/ItsPage.tsx", "0989a9dab530e1", "Kup ITS GoBrain Etap 2"))}</a>
                   </Button>
                 </motion.div>
 
                 <motion.div variants={fadeInUp} className="flex gap-8">
-                  {[
+                  {gb([
             { value: "5+", label: "lat — wiek dziecka" },
             { value: "2–3×", label: "w tygodniu" },
             { value: "do 25", label: "sesji treningowych" },
         ].map((stat, i) => (<div key={i} className="text-center">
-                      <p className="text-3xl font-black text-white">{stat.value}</p>
-                      <p className="text-xs text-blue-200 mt-1">{stat.label}</p>
-                    </div>))}
+                      <p className="text-3xl font-black text-white">{gb(stat.value)}</p>
+                      <p className="text-xs text-blue-200 mt-1">{gb(stat.label)}</p>
+                    </div>)))}
                 </motion.div>
               </motion.div>
 
@@ -246,10 +247,10 @@ export default function ItsPage() {
               <motion.div initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
                 <div className="eyebrow">
                   <Users className="w-4 h-4"/>
-                  <span>{cmsText("pages/ItsPage.tsx", "a46b76f8edbb7c", "Dla kogo?")}</span>
+                  <span>{gb(cmsText("pages/ItsPage.tsx", "a46b76f8edbb7c", "Dla kogo?"))}</span>
                 </div>
-                <h2 className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-4">{cmsText("pages/ItsPage.tsx", "7846896ac31f0e", "Dla kogo jest program ITS GoBrain?")}</h2>
-                <p className="text-lg text-muted-foreground mb-8">{cmsText("pages/ItsPage.tsx", "570cba50dc984d", "Program dla dzieci od pi\u0105tego roku \u017Cycia, u kt\u00F3rych zaobserwowano:")}</p>
+                <h2 className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-4">{gb(cmsText("pages/ItsPage.tsx", "7846896ac31f0e", "Dla kogo jest program ITS GoBrain?"))}</h2>
+                <p className="text-lg text-muted-foreground mb-8">{gb(cmsText("pages/ItsPage.tsx", "570cba50dc984d", "Program dla dzieci od pi\u0105tego roku \u017Cycia, u kt\u00F3rych zaobserwowano:"))}</p>
 
                 <ProblemCycler />
               </motion.div>
@@ -263,8 +264,8 @@ export default function ItsPage() {
                     <Brain className="w-5 h-5 text-primary"/>
                   </div>
                   <div>
-                    <p className="text-xs text-muted-foreground">{cmsText("pages/ItsPage.tsx", "dabae699db61af", "Skuteczna pomoc dla dzieci")}</p>
-                    <p className="font-bold text-foreground text-sm">{cmsText("pages/ItsPage.tsx", "59a0e2236d3d9a", "od 5. roku \u017Cycia")}</p>
+                    <p className="text-xs text-muted-foreground">{gb(cmsText("pages/ItsPage.tsx", "dabae699db61af", "Skuteczna pomoc dla dzieci"))}</p>
+                    <p className="font-bold text-foreground text-sm">{gb(cmsText("pages/ItsPage.tsx", "59a0e2236d3d9a", "od 5. roku \u017Cycia"))}</p>
                   </div>
                 </motion.div>
               </motion.div>
@@ -285,8 +286,8 @@ export default function ItsPage() {
                     <Zap className="w-5 h-5 text-orange-500"/>
                   </div>
                   <div>
-                    <p className="text-xs text-muted-foreground">{cmsText("pages/ItsPage.tsx", "1983f7b48d34b2", "Automatyczne")}</p>
-                    <p className="font-bold text-foreground text-sm">{cmsText("pages/ItsPage.tsx", "77c56c00aec052", "dostosowanie poziomu")}</p>
+                    <p className="text-xs text-muted-foreground">{gb(cmsText("pages/ItsPage.tsx", "1983f7b48d34b2", "Automatyczne"))}</p>
+                    <p className="font-bold text-foreground text-sm">{gb(cmsText("pages/ItsPage.tsx", "77c56c00aec052", "dostosowanie poziomu"))}</p>
                   </div>
                 </motion.div>
               </motion.div>
@@ -294,13 +295,13 @@ export default function ItsPage() {
               <motion.div initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="lg:order-1">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-600 text-sm font-medium mb-6">
                   <Activity className="w-4 h-4"/>
-                  <span>{cmsText("pages/ItsPage.tsx", "395314433865ad", "Zasady treningu")}</span>
+                  <span>{gb(cmsText("pages/ItsPage.tsx", "395314433865ad", "Zasady treningu"))}</span>
                 </div>
-                <h2 className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-4">{cmsText("pages/ItsPage.tsx", "21c38743fb528c", "Trzy filary skuteczno\u015Bci")}</h2>
-                <p className="text-lg text-muted-foreground mb-10">{cmsText("pages/ItsPage.tsx", "e6de084f46d16f", "Na czym opiera si\u0119 skuteczno\u015B\u0107 programu ITS GoBrain?")}</p>
+                <h2 className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-4">{gb(cmsText("pages/ItsPage.tsx", "21c38743fb528c", "Trzy filary skuteczno\u015Bci"))}</h2>
+                <p className="text-lg text-muted-foreground mb-10">{gb(cmsText("pages/ItsPage.tsx", "e6de084f46d16f", "Na czym opiera si\u0119 skuteczno\u015B\u0107 programu ITS GoBrain?"))}</p>
 
                 <div className="space-y-6">
-                  {[
+                  {gb([
             {
                 num: "01",
                 title: "Systematyczność",
@@ -321,13 +322,13 @@ export default function ItsPage() {
             },
         ].map((p, i) => (<motion.div key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.15 }} className="flex gap-5">
                       <div className={`w-12 h-12 rounded-2xl ${p.color} flex items-center justify-center shrink-0 font-black text-sm`}>
-                        {p.num}
+                        {gb(p.num)}
                       </div>
                       <div>
-                        <h3 className="font-bold text-foreground mb-1">{p.title}</h3>
-                        <p className="text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
+                        <h3 className="font-bold text-foreground mb-1">{gb(p.title)}</h3>
+                        <p className="text-sm text-muted-foreground leading-relaxed">{gb(p.desc)}</p>
                       </div>
-                    </motion.div>))}
+                    </motion.div>)))}
                 </div>
               </motion.div>
             </div>
@@ -340,15 +341,15 @@ export default function ItsPage() {
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="text-center mb-12">
               <motion.div variants={fadeInUp} className="eyebrow">
                 <Star className="w-4 h-4"/>
-                <span>{cmsText("pages/ItsPage.tsx", "bb09ffea89f626", "Wygl\u0105d sesji treningowej")}</span>
+                <span>{gb(cmsText("pages/ItsPage.tsx", "bb09ffea89f626", "Wygl\u0105d sesji treningowej"))}</span>
               </motion.div>
-              <motion.h2 variants={fadeInUp} className="text-3xl font-bold text-foreground mb-4">{cmsText("pages/ItsPage.tsx", "8084f403a97130", "Jak wygl\u0105da interaktywny trening s\u0142uchowy?")}</motion.h2>
-              <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">{cmsText("pages/ItsPage.tsx", "3518e3a76b3a92", "Atrakcyjna grafika i anga\u017Cuj\u0105ce \u0107wiczenia \u2014 dziecko \u0107wiczy, nie zdaj\u0105c sobie sprawy, \u017Ce pracuje.")}</motion.p>
+              <motion.h2 variants={fadeInUp} className="text-3xl font-bold text-foreground mb-4">{gb(cmsText("pages/ItsPage.tsx", "8084f403a97130", "Jak wygl\u0105da interaktywny trening s\u0142uchowy?"))}</motion.h2>
+              <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">{gb(cmsText("pages/ItsPage.tsx", "3518e3a76b3a92", "Atrakcyjna grafika i anga\u017Cuj\u0105ce \u0107wiczenia \u2014 dziecko \u0107wiczy, nie zdaj\u0105c sobie sprawy, \u017Ce pracuje."))}</motion.p>
             </motion.div>
 
             <div className="overflow-hidden -mx-4">
               <motion.div animate={{ x: ["0%", "-50%"] }} transition={{ duration: 28, repeat: Infinity, ease: "linear" }} className="flex gap-4 w-max">
-                {[
+                {gb([
             { src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-1.webp"), alt: "GoBrain interaktywny trening słuchowy — ćwiczenie z ptakami na półkach" },
             { src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-2.webp"), alt: "GoBrain interaktywny trening słuchowy — zadanie z domkami i chłopcem" },
             { src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-3.png"), alt: "GoBrain interaktywny trening słuchowy — ćwiczenie z krową i owcą" },
@@ -363,7 +364,7 @@ export default function ItsPage() {
             { src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-6.png"), alt: "GoBrain interaktywny trening słuchowy — wyniki Hall of Fame po treningu" },
         ].map((img, i) => (<div key={i} className="flex-shrink-0 w-72 rounded-2xl overflow-hidden border border-border shadow-md">
                     <img src={img.src} alt={img.alt} className="w-full h-44 object-cover" loading="lazy"/>
-                  </div>))}
+                  </div>)))}
               </motion.div>
             </div>
           </div>
@@ -375,10 +376,10 @@ export default function ItsPage() {
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-20">
               <div className="eyebrow">
                 <Brain className="w-4 h-4"/>
-                <span>{cmsText("pages/ItsPage.tsx", "8060ab7cd78625", "Program treningowy")}</span>
+                <span>{gb(cmsText("pages/ItsPage.tsx", "8060ab7cd78625", "Program treningowy"))}</span>
               </div>
-              <h2 className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-4">{cmsText("pages/ItsPage.tsx", "f5cb7751617feb", "Trening m\u00F3zgu czyni mistrza")}</h2>
-              <p className="text-xl text-muted-foreground">{cmsText("pages/ItsPage.tsx", "64de3200b17552", "Program sk\u0142ada si\u0119 z dw\u00F3ch etap\u00F3w dostosowanych do post\u0119p\u00F3w dziecka.")}</p>
+              <h2 className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-4">{gb(cmsText("pages/ItsPage.tsx", "f5cb7751617feb", "Trening m\u00F3zgu czyni mistrza"))}</h2>
+              <p className="text-xl text-muted-foreground">{gb(cmsText("pages/ItsPage.tsx", "64de3200b17552", "Program sk\u0142ada si\u0119 z dw\u00F3ch etap\u00F3w dostosowanych do post\u0119p\u00F3w dziecka."))}</p>
             </motion.div>
 
             {/* Etap 1 */}
@@ -392,8 +393,8 @@ export default function ItsPage() {
                     <Zap className="w-5 h-5 text-primary"/>
                   </div>
                   <div>
-                    <p className="text-xs text-muted-foreground">{cmsText("pages/ItsPage.tsx", "90d21528e2a7c1", "Sesji treningowych")}</p>
-                    <p className="font-bold text-foreground text-sm">{cmsText("pages/ItsPage.tsx", "6992de0d8f2156", "10\u201325 \u0107wicze\u0144")}</p>
+                    <p className="text-xs text-muted-foreground">{gb(cmsText("pages/ItsPage.tsx", "90d21528e2a7c1", "Sesji treningowych"))}</p>
+                    <p className="font-bold text-foreground text-sm">{gb(cmsText("pages/ItsPage.tsx", "6992de0d8f2156", "10\u201325 \u0107wicze\u0144"))}</p>
                   </div>
                 </motion.div>
                 <motion.div animate={{ y: [0, 6, 0] }} transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }} className="absolute -top-5 -left-5 bg-background rounded-2xl border border-border shadow-xl p-4 flex items-center gap-3">
@@ -401,21 +402,21 @@ export default function ItsPage() {
                     <Star className="w-5 h-5 text-blue-600"/>
                   </div>
                   <div>
-                    <p className="text-xs text-muted-foreground">{cmsText("pages/ItsPage.tsx", "7233c94e80ba6c", "Rekomendowana cz\u0119stotliwo\u015B\u0107")}</p>
-                    <p className="font-bold text-foreground text-sm">{cmsText("pages/ItsPage.tsx", "d5bbc064028ea7", "2\u20133 razy w tygodniu")}</p>
+                    <p className="text-xs text-muted-foreground">{gb(cmsText("pages/ItsPage.tsx", "7233c94e80ba6c", "Rekomendowana cz\u0119stotliwo\u015B\u0107"))}</p>
+                    <p className="font-bold text-foreground text-sm">{gb(cmsText("pages/ItsPage.tsx", "d5bbc064028ea7", "2\u20133 razy w tygodniu"))}</p>
                   </div>
                 </motion.div>
               </motion.div>
 
               <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
                 <div className="eyebrow">
-                  <span>{cmsText("pages/ItsPage.tsx", "769e1bf98d082f", "ETAP 1")}</span>
+                  <span>{gb(cmsText("pages/ItsPage.tsx", "769e1bf98d082f", "ETAP 1"))}</span>
                 </div>
-                <h3 className="text-3xl font-bold text-foreground mb-4">{cmsText("pages/ItsPage.tsx", "23c2c3c643d7b7", "Podstawy treningu s\u0142uchowego")}</h3>
-                <p className="text-lg text-muted-foreground leading-relaxed mb-4">{cmsText("pages/ItsPage.tsx", "9da7e7b6be2add", "Pierwszy etap ITS GoBrain \u201EZabawy z d\u017Awi\u0119kami\" to wprowadzenie do treningu s\u0142uchowego. Program sk\u0142ada si\u0119 z 10\u201325 sesji interaktywnych \u0107wicze\u0144 s\u0142uchowych \u0107wicz\u0105cych m\u00F3zg dziecka. Korzystaj 2\u20133 razy w tygodniu.")}</p>
-                <p className="text-base text-muted-foreground leading-relaxed mb-8">{cmsText("pages/ItsPage.tsx", "da7694c89e5885", "Dziecko \u0107wiczy samodzielnie i otrzymuje natychmiastow\u0105 informacj\u0119 zwrotn\u0105, dzi\u0119ki czemu szybko robi post\u0119py. Rodzic anga\u017Cuje si\u0119 minimalnie, a terapeuta mo\u017Ce na bie\u017C\u0105co monitorowa\u0107 post\u0119py.")}</p>
+                <h3 className="text-3xl font-bold text-foreground mb-4">{gb(cmsText("pages/ItsPage.tsx", "23c2c3c643d7b7", "Podstawy treningu s\u0142uchowego"))}</h3>
+                <p className="text-lg text-muted-foreground leading-relaxed mb-4">{gb(cmsText("pages/ItsPage.tsx", "9da7e7b6be2add", "Pierwszy etap ITS GoBrain \u201EZabawy z d\u017Awi\u0119kami\" to wprowadzenie do treningu s\u0142uchowego. Program sk\u0142ada si\u0119 z 10\u201325 sesji interaktywnych \u0107wicze\u0144 s\u0142uchowych \u0107wicz\u0105cych m\u00F3zg dziecka. Korzystaj 2\u20133 razy w tygodniu."))}</p>
+                <p className="text-base text-muted-foreground leading-relaxed mb-8">{gb(cmsText("pages/ItsPage.tsx", "da7694c89e5885", "Dziecko \u0107wiczy samodzielnie i otrzymuje natychmiastow\u0105 informacj\u0119 zwrotn\u0105, dzi\u0119ki czemu szybko robi post\u0119py. Rodzic anga\u017Cuje si\u0119 minimalnie, a terapeuta mo\u017Ce na bie\u017C\u0105co monitorowa\u0107 post\u0119py."))}</p>
                 <ul className="space-y-3 mb-8">
-                  {[
+                  {gb([
             "Interaktywne ćwiczenia słuchowe",
             "Ze wsparciem wzrokowym",
             "Dostosowany poziom trudności",
@@ -423,11 +424,11 @@ export default function ItsPage() {
             "Dostępny na PC i Android",
         ].map((feat, i) => (<li key={i} className="flex items-center gap-3 text-sm font-medium">
                       <CheckCircle2 className="w-4 h-4 text-primary shrink-0"/>
-                      {feat}
-                    </li>))}
+                      {gb(feat)}
+                    </li>)))}
                 </ul>
                 <Button size="lg" className="h-12 px-8 text-base font-semibold" asChild>
-                  <a href={AUTOMATER_PRODUCTS.itsEtap1} target="_blank" rel="noopener noreferrer">{cmsText("pages/ItsPage.tsx", "cb035fb6c5feb7", "Kup Etap 1")}</a>
+                  <a href={AUTOMATER_PRODUCTS.itsEtap1} target="_blank" rel="noopener noreferrer">{gb(cmsText("pages/ItsPage.tsx", "cb035fb6c5feb7", "Kup Etap 1"))}</a>
                 </Button>
               </motion.div>
             </div>
@@ -443,31 +444,31 @@ export default function ItsPage() {
                     <TrendingUp className="w-5 h-5 text-green-600"/>
                   </div>
                   <div>
-                    <p className="text-xs text-muted-foreground">{cmsText("pages/ItsPage.tsx", "4c75565aaf0b7e", "Widoczna poprawa")}</p>
-                    <p className="font-bold text-foreground text-sm">{cmsText("pages/ItsPage.tsx", "58995d612e40f9", "Koncentracja i pami\u0119\u0107")}</p>
+                    <p className="text-xs text-muted-foreground">{gb(cmsText("pages/ItsPage.tsx", "4c75565aaf0b7e", "Widoczna poprawa"))}</p>
+                    <p className="font-bold text-foreground text-sm">{gb(cmsText("pages/ItsPage.tsx", "58995d612e40f9", "Koncentracja i pami\u0119\u0107"))}</p>
                   </div>
                 </motion.div>
               </motion.div>
 
               <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="lg:order-1">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-600 text-sm font-bold mb-6">
-                  <span>{cmsText("pages/ItsPage.tsx", "1e1f72fd84515f", "ETAP 2 \u2014 Zaawansowany")}</span>
+                  <span>{gb(cmsText("pages/ItsPage.tsx", "1e1f72fd84515f", "ETAP 2 \u2014 Zaawansowany"))}</span>
                 </div>
-                <h3 className="text-3xl font-bold text-foreground mb-4">{cmsText("pages/ItsPage.tsx", "14d458dbfde219", "Intensywny trening s\u0142uchowy")}</h3>
-                <p className="text-lg text-muted-foreground leading-relaxed mb-8">{cmsText("pages/ItsPage.tsx", "44358deafa3de7", "Gdy w Etapie 1 dziecko mia\u0142o trudno\u015Bci lub nie uko\u0144czy\u0142o wszystkich zada\u0144 \u2014 czas na Etap 2. Z ka\u017Cdym treningiem pami\u0119\u0107 i koncentracja b\u0119d\u0105 si\u0119 systematycznie poprawia\u0107. Przerwa mi\u0119dzy etapami nie jest wymagana.")}</p>
+                <h3 className="text-3xl font-bold text-foreground mb-4">{gb(cmsText("pages/ItsPage.tsx", "14d458dbfde219", "Intensywny trening s\u0142uchowy"))}</h3>
+                <p className="text-lg text-muted-foreground leading-relaxed mb-8">{gb(cmsText("pages/ItsPage.tsx", "44358deafa3de7", "Gdy w Etapie 1 dziecko mia\u0142o trudno\u015Bci lub nie uko\u0144czy\u0142o wszystkich zada\u0144 \u2014 czas na Etap 2. Z ka\u017Cdym treningiem pami\u0119\u0107 i koncentracja b\u0119d\u0105 si\u0119 systematycznie poprawia\u0107. Przerwa mi\u0119dzy etapami nie jest wymagana."))}</p>
                 <ul className="space-y-3 mb-8">
-                  {[
+                  {gb([
             "Wyższy poziom trudności ćwiczeń",
             "Intensywniejszy trening mózgu",
             "Ciągłość bez przerwy między etapami",
             "Mierzalne efekty po każdej sesji",
         ].map((feat, i) => (<li key={i} className="flex items-center gap-3 text-sm font-medium">
                       <CheckCircle2 className="w-4 h-4 text-orange-500 shrink-0"/>
-                      {feat}
-                    </li>))}
+                      {gb(feat)}
+                    </li>)))}
                 </ul>
                 <Button size="lg" variant="outline" className="h-12 px-8 text-base font-semibold border-2" asChild>
-                  <a href="https://automater.pl/rest/order-viewer/buy/918222" target="_blank" rel="noopener noreferrer">{cmsText("pages/ItsPage.tsx", "2e76f6044a6c5a", "Kup Etap 2")}</a>
+                  <a href="https://automater.pl/rest/order-viewer/buy/918222" target="_blank" rel="noopener noreferrer">{gb(cmsText("pages/ItsPage.tsx", "2e76f6044a6c5a", "Kup Etap 2"))}</a>
                 </Button>
               </motion.div>
             </div>
@@ -478,14 +479,14 @@ export default function ItsPage() {
         <section className="py-20 md:py-28 bg-navy text-white text-center">
           <div className="container mx-auto px-4">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="max-w-2xl mx-auto">
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">{cmsText("pages/ItsPage.tsx", "7f2081a8364b5a", "Gotowy, by wspiera\u0107 swoje dziecko?")}</h2>
-              <p className="text-white/80 mb-10 text-lg">{cmsText("pages/ItsPage.tsx", "70c8469f5b9c44", "Zacznij trening s\u0142uchowy ju\u017C dzi\u015B. Program dla dzieci od pi\u0105tego roku \u017Cycia.")}</p>
+              <h2 className="text-3xl md:text-4xl font-bold mb-6">{gb(cmsText("pages/ItsPage.tsx", "7f2081a8364b5a", "Gotowy, by wspiera\u0107 swoje dziecko?"))}</h2>
+              <p className="text-white/80 mb-10 text-lg">{gb(cmsText("pages/ItsPage.tsx", "70c8469f5b9c44", "Zacznij trening s\u0142uchowy ju\u017C dzi\u015B. Program dla dzieci od pi\u0105tego roku \u017Cycia."))}</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" className="h-14 px-8 text-base bg-white text-primary hover:bg-white/90 font-semibold" asChild>
-                  <a href={AUTOMATER_PRODUCTS.itsEtap1} target="_blank" rel="noopener noreferrer">{cmsText("pages/ItsPage.tsx", "d3d6c72916acc7", "Kup kod aktywacyjny")}</a>
+                  <a href={AUTOMATER_PRODUCTS.itsEtap1} target="_blank" rel="noopener noreferrer">{gb(cmsText("pages/ItsPage.tsx", "d3d6c72916acc7", "Kup kod aktywacyjny"))}</a>
                 </Button>
                 <Button size="lg" variant="outline" className="h-14 px-8 text-base text-white border-white/30 hover:bg-white/10" asChild>
-                  <Link to="/pytania_faq">{cmsText("pages/ItsPage.tsx", "f2ddf6b64c70a3", "Pytania i odpowiedzi")}</Link>
+                  <Link to="/pytania_faq">{gb(cmsText("pages/ItsPage.tsx", "f2ddf6b64c70a3", "Pytania i odpowiedzi"))}</Link>
                 </Button>
               </div>
             </motion.div>

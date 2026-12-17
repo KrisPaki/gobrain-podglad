@@ -3,6 +3,7 @@ import { motion, type Variants } from "framer-motion";
 import { SEO } from "@/components/SEO";
 import { Video, Users, CheckCircle2, Headphones, BookOpen, Star, Phone, } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { gb } from "@/components/site/brand";
 const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 30 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
@@ -20,19 +21,19 @@ export default function DarmoveWebinaryPage() {
         <div className="container mx-auto px-4 max-w-4xl text-center">
           <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
             <motion.div variants={fadeInUp} className="eyebrow">
-              <Video className="w-4 h-4"/>{cmsText("pages/DarmoveWebinaryPage.tsx", "3dc149bc82477c", "Bezp\u0142atne webinary GoBrain")}</motion.div>
-            <motion.h1 variants={fadeInUp} className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">{cmsText("pages/DarmoveWebinaryPage.tsx", "e60f4cfb95b0db", "Darmowe webinary")}<br />
-              <span className="text-primary">{cmsText("pages/DarmoveWebinaryPage.tsx", "5e6806f6172880", "o treningu s\u0142uchowym")}</span>
+              <Video className="w-4 h-4"/>{gb(cmsText("pages/DarmoveWebinaryPage.tsx", "3dc149bc82477c", "Bezp\u0142atne webinary GoBrain"))}</motion.div>
+            <motion.h1 variants={fadeInUp} className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">{gb(cmsText("pages/DarmoveWebinaryPage.tsx", "e60f4cfb95b0db", "Darmowe webinary"))}<br />
+              <span className="text-primary">{gb(cmsText("pages/DarmoveWebinaryPage.tsx", "5e6806f6172880", "o treningu s\u0142uchowym"))}</span>
             </motion.h1>
-            <motion.p variants={fadeInUp} className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-8">{cmsText("pages/DarmoveWebinaryPage.tsx", "dd889ce456e66d", "Bezp\u0142atne spotkania online dla logoped\u00F3w, terapeut\u00F3w, pedagog\u00F3w i rodzic\u00F3w. Dowiedz si\u0119, jak metoda ITS GoBrain wspiera rozw\u00F3j mowy i przetwarzanie s\u0142uchowe u dzieci.")}</motion.p>
+            <motion.p variants={fadeInUp} className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-8">{gb(cmsText("pages/DarmoveWebinaryPage.tsx", "dd889ce456e66d", "Bezp\u0142atne spotkania online dla logoped\u00F3w, terapeut\u00F3w, pedagog\u00F3w i rodzic\u00F3w. Dowiedz si\u0119, jak metoda ITS GoBrain wspiera rozw\u00F3j mowy i przetwarzanie s\u0142uchowe u dzieci."))}</motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" variant="outline" className="h-13 px-8 text-base font-semibold" asChild>
                 <a href="tel:+48608650435">
-                  <Phone className="w-4 h-4 mr-2"/>{cmsText("pages/DarmoveWebinaryPage.tsx", "2163e3e6d6b4ba", "608 650 435")}</a>
+                  <Phone className="w-4 h-4 mr-2"/>{gb(cmsText("pages/DarmoveWebinaryPage.tsx", "2163e3e6d6b4ba", "608 650 435"))}</a>
               </Button>
               <Button size="lg" variant="outline" className="h-13 px-8 text-base font-semibold" asChild>
                 <a href="tel:+48572557326">
-                  <Phone className="w-4 h-4 mr-2"/>{cmsText("pages/DarmoveWebinaryPage.tsx", "105d9a13803dcd", "572 557 326")}</a>
+                  <Phone className="w-4 h-4 mr-2"/>{gb(cmsText("pages/DarmoveWebinaryPage.tsx", "105d9a13803dcd", "572 557 326"))}</a>
               </Button>
             </motion.div>
           </motion.div>
@@ -43,15 +44,15 @@ export default function DarmoveWebinaryPage() {
       <section className="py-8 bg-slate-50/80 bg-glow">
         <div className="container mx-auto px-4 max-w-4xl">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            {[
+            {gb([
             { value: "100%", label: "Bezpłatne" },
             { value: "90 min", label: "Czas trwania" },
             { value: "Online", label: "Forma spotkania" },
             { value: "Q&A", label: "Sesja pytań" },
         ].map(({ value, label }) => (<div key={label}>
-                <div className="text-2xl font-bold text-primary">{value}</div>
-                <div className="text-sm text-muted-foreground mt-0.5">{label}</div>
-              </div>))}
+                <div className="text-2xl font-bold text-primary">{gb(value)}</div>
+                <div className="text-sm text-muted-foreground mt-0.5">{gb(label)}</div>
+              </div>)))}
           </div>
         </div>
       </section>
@@ -60,12 +61,12 @@ export default function DarmoveWebinaryPage() {
       <section className="py-16 md:py-20 bg-white">
         <div className="container mx-auto px-4 max-w-5xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="text-center mb-10">
-            <motion.h2 variants={fadeInUp} className="text-3xl font-bold text-foreground mb-3">{cmsText("pages/DarmoveWebinaryPage.tsx", "ee9e62f50880ee", "Nagrane webinary")}</motion.h2>
-            <motion.p variants={fadeInUp} className="text-muted-foreground text-lg">{cmsText("pages/DarmoveWebinaryPage.tsx", "042e989b202952", "Obejrzyj nasze poprzednie spotkania w dowolnym czasie.")}</motion.p>
+            <motion.h2 variants={fadeInUp} className="text-3xl font-bold text-foreground mb-3">{gb(cmsText("pages/DarmoveWebinaryPage.tsx", "ee9e62f50880ee", "Nagrane webinary"))}</motion.h2>
+            <motion.p variants={fadeInUp} className="text-muted-foreground text-lg">{gb(cmsText("pages/DarmoveWebinaryPage.tsx", "042e989b202952", "Obejrzyj nasze poprzednie spotkania w dowolnym czasie."))}</motion.p>
           </motion.div>
 
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="flex flex-col gap-10">
-            {[
+            {gb([
             {
                 id: "yJFP_x9ue4s",
                 title: "Efektywno\u015b\u0107 terapii logopedycznej przy wykorzystaniu wibrator\u00f3w logopedycznych",
@@ -100,10 +101,10 @@ export default function DarmoveWebinaryPage() {
                 </div>
                 {/* Opis — prawa strona */}
                 <div className="sm:text-right flex flex-col justify-center sm:pt-4">
-                  <p className="font-bold text-lg text-foreground mb-2 leading-snug">{video.title}</p>
-                  <p className="text-sm text-muted-foreground">{video.speaker}</p>
+                  <p className="font-bold text-lg text-foreground mb-2 leading-snug">{gb(video.title)}</p>
+                  <p className="text-sm text-muted-foreground">{gb(video.speaker)}</p>
                 </div>
-              </motion.div>))}
+              </motion.div>)))}
           </motion.div>
         </div>
       </section>
@@ -113,11 +114,11 @@ export default function DarmoveWebinaryPage() {
         <div className="container mx-auto px-4 max-w-5xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer}>
             <motion.div variants={fadeInUp} className="text-center mb-10">
-              <h2 className="text-3xl font-bold text-foreground mb-3">{cmsText("pages/DarmoveWebinaryPage.tsx", "82534cb712d8ea", "Co zyskujesz, uczestnicz\u0105c w webinarze?")}</h2>
-              <p className="text-muted-foreground">{cmsText("pages/DarmoveWebinaryPage.tsx", "79615e382eed3b", "Ka\u017Cde spotkanie to praktyczna wiedza z pierwszej r\u0119ki \u2014 od tw\u00F3rc\u00F3w metody.")}</p>
+              <h2 className="text-3xl font-bold text-foreground mb-3">{gb(cmsText("pages/DarmoveWebinaryPage.tsx", "82534cb712d8ea", "Co zyskujesz, uczestnicz\u0105c w webinarze?"))}</h2>
+              <p className="text-muted-foreground">{gb(cmsText("pages/DarmoveWebinaryPage.tsx", "79615e382eed3b", "Ka\u017Cde spotkanie to praktyczna wiedza z pierwszej r\u0119ki \u2014 od tw\u00F3rc\u00F3w metody."))}</p>
             </motion.div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[
+              {gb([
             { icon: <Headphones className="w-6 h-6"/>, title: "Wiedza o treningu słuchowym", desc: "Zrozumiesz mechanizm działania ITS GoBrain i naukowo potwierdzone podstawy metody." },
             { icon: <BookOpen className="w-6 h-6"/>, title: "Praktyczne case studies", desc: "Poznasz realne przykłady pracy z dziećmi z opóźnieniem mowy, dysleksją, ASD." },
             { icon: <Users className="w-6 h-6"/>, title: "Sesja Q&A z ekspertem", desc: "Zadaj pytania bezpośrednio twórcy metody — Anecie Pakieła, certyfikowanemu Providerowi." },
@@ -126,11 +127,11 @@ export default function DarmoveWebinaryPage() {
             { icon: <CheckCircle2 className="w-6 h-6"/>, title: "Zniżka na szkolenie Providera", desc: "Uczestnicy webinarów otrzymują specjalną ofertę na pełne szkolenie i certyfikat Providera GoBrain." },
         ].map(({ icon, title, desc }) => (<motion.div key={title} variants={fadeInUp} className="bg-background rounded-2xl border border-border p-6">
                   <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
-                    {icon}
+                    {gb(icon)}
                   </div>
-                  <h3 className="font-semibold text-foreground mb-2">{title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
-                </motion.div>))}
+                  <h3 className="font-semibold text-foreground mb-2">{gb(title)}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{gb(desc)}</p>
+                </motion.div>)))}
             </div>
           </motion.div>
         </div>
@@ -141,17 +142,17 @@ export default function DarmoveWebinaryPage() {
         <div className="container mx-auto px-4 max-w-3xl text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer}>
             <motion.div variants={fadeInUp} className="eyebrow eyebrow-light">
-              <Video className="w-4 h-4"/>{cmsText("pages/DarmoveWebinaryPage.tsx", "918d4aa89e8f86", "Bezp\u0142atny udzia\u0142")}</motion.div>
-            <motion.h2 variants={fadeInUp} className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-white mb-4">{cmsText("pages/DarmoveWebinaryPage.tsx", "38b89ddc45bcfd", "Chcesz wiedzie\u0107 wi\u0119cej o GoBrain?")}</motion.h2>
-            <motion.p variants={fadeInUp} className="text-white/80 text-lg mb-8">{cmsText("pages/DarmoveWebinaryPage.tsx", "6d7856e48ac410", "Zapisz si\u0119 na webinar lub skontaktuj si\u0119 bezpo\u015Brednio \u2014 opowiemy o metodzie i dobierzemy najlepsze rozwi\u0105zanie.")}</motion.p>
+              <Video className="w-4 h-4"/>{gb(cmsText("pages/DarmoveWebinaryPage.tsx", "918d4aa89e8f86", "Bezp\u0142atny udzia\u0142"))}</motion.div>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-white mb-4">{gb(cmsText("pages/DarmoveWebinaryPage.tsx", "38b89ddc45bcfd", "Chcesz wiedzie\u0107 wi\u0119cej o GoBrain?"))}</motion.h2>
+            <motion.p variants={fadeInUp} className="text-white/80 text-lg mb-8">{gb(cmsText("pages/DarmoveWebinaryPage.tsx", "6d7856e48ac410", "Zapisz si\u0119 na webinar lub skontaktuj si\u0119 bezpo\u015Brednio \u2014 opowiemy o metodzie i dobierzemy najlepsze rozwi\u0105zanie."))}</motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" className="h-13 px-8 text-base font-semibold bg-white text-primary hover:bg-white/90" asChild>
                 <a href="tel:+48608650435">
-                  <Phone className="w-4 h-4 mr-2"/>{cmsText("pages/DarmoveWebinaryPage.tsx", "19edaa4de217a3", "608 650 435")}</a>
+                  <Phone className="w-4 h-4 mr-2"/>{gb(cmsText("pages/DarmoveWebinaryPage.tsx", "19edaa4de217a3", "608 650 435"))}</a>
               </Button>
               <Button size="lg" className="h-13 px-8 text-base font-semibold bg-white text-primary hover:bg-white/90" asChild>
                 <a href="tel:+48572557326">
-                  <Phone className="w-4 h-4 mr-2"/>{cmsText("pages/DarmoveWebinaryPage.tsx", "f4b93fc916fa97", "572 557 326")}</a>
+                  <Phone className="w-4 h-4 mr-2"/>{gb(cmsText("pages/DarmoveWebinaryPage.tsx", "f4b93fc916fa97", "572 557 326"))}</a>
               </Button>
             </motion.div>
           </motion.div>

@@ -395,3 +395,14 @@ details > summary { transition: color .2s; }
   -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 46px) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V12C1180 52 960 4 720 22S250 52 0 14Z'/%3E%3C/svg%3E") bottom / 100% 46px no-repeat;
           mask: linear-gradient(#000 0 0) top / 100% calc(100% - 46px) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V12C1180 52 960 4 720 22S250 52 0 14Z'/%3E%3C/svg%3E") bottom / 100% 46px no-repeat;
 }
+
+/* Nazwa GoBrain w tekstach – czcionka znaku (Inter, najgrubsza), jak w nagłówku i stopce */
+.gb-word {
+  font-family: var(--app-font-sans);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  font-style: normal;
+  white-space: nowrap;
+}
+/* obok szeryfowych nagłówków Inter wygląda na większy – lekko zmniejszamy */
+.mix h1 .gb-word, .mix h2 .gb-word, .mix-display .gb-word { font-size: 0.86em; letter-spacing: -0.03em; }
