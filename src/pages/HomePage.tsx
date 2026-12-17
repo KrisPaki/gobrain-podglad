@@ -1033,7 +1033,7 @@ export default function HomePage() {
               <p className="text-muted-foreground max-w-xl mx-auto">{cmsText("pages/HomePage.tsx", "de7d43eb85fa2e", "Poznaj mo\u017Cliwo\u015Bci interaktywnego treningu s\u0142uchowego w praktyce.")}</p>
             </motion.div>
             <motion.div initial={{ opacity: 0, y: 32, scale: 0.97 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.1 }} className="mx-auto max-w-4xl rounded-3xl overflow-hidden shadow-2xl shadow-primary/10 border border-border bg-black aspect-video flex items-center justify-center">
-              <video src={heroGobrainVideo} controls autoPlay loop muted playsInline preload="metadata" className="w-full h-full object-contain bg-black"/>
+              <video src={heroGobrainVideo} controls playsInline preload="none" poster={undefined} className="w-full h-full object-contain bg-black"/>
             </motion.div>
           </div>
         </section>

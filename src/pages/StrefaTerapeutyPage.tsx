@@ -1,3 +1,4 @@
+import { priceOf, fillPrices } from "@/config/prices";
 import { cmsText, cmsPrice, cmsOffer, cmsFaqs, cmsBlogSlug, cmsProgramSlug, cmsHref, cmsBlogBody, cmsProgramBody } from "@/wordpress-cms";
 import { motion, type Variants, useInView } from "framer-motion";
 import { Helmet } from "react-helmet-async";
@@ -99,7 +100,7 @@ export default function StrefaTerapeutyPage() {
                 "@type": "Offer",
                 "name": "Licencja terapeutyczna Platforma TERAPEUTA",
                 "url": "https://gobrain.pl/strefa-terapeuty",
-                "price": "799",
+                "price": String(priceOf("terapeuta")),
                 "priceCurrency": "PLN",
                 "availability": "https://schema.org/InStock",
                 "seller": { "@id": "https://gobrain.pl/#organization" }
@@ -148,7 +149,7 @@ export default function StrefaTerapeutyPage() {
 
               <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4">
                 <Button size="lg" className="h-14 px-8 text-base font-semibold bg-white text-primary hover:bg-white/90" asChild>
-                  <a href="https://automater.pl/rest/order-viewer/buy/979413" target="_blank" rel="noopener noreferrer">{cmsText("pages/StrefaTerapeutyPage.tsx", "eec38f56419981", "Kup dost\u0119p do Platformy \u2014 799 z\u0142")}<ChevronRight className="ml-2 w-4 h-4"/>
+                  <a href="https://automater.pl/rest/order-viewer/buy/979413" target="_blank" rel="noopener noreferrer">{cmsText("pages/StrefaTerapeutyPage.tsx", "eec38f56419981", "Kup dost\u0119p do Platformy \u2014 {cena:terapeuta}")}<ChevronRight className="ml-2 w-4 h-4"/>
                   </a>
                 </Button>
                 <Button size="lg" className="h-14 px-8 text-base font-semibold bg-orange-500 hover:bg-orange-600 text-white border-0" asChild>
@@ -190,7 +191,7 @@ export default function StrefaTerapeutyPage() {
               <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">{cmsText("pages/StrefaTerapeutyPage.tsx", "a23801228ab391", "Obejrzyj jak wygl\u0105da praca z platform\u0105 \u2014 od diagnozy, przez sesje treningowe, a\u017C po raporty wynik\u00F3w.")}</motion.p>
             </motion.div>
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="rounded-3xl overflow-hidden shadow-2xl bg-black">
-              <video ref={videoRef} loop playsInline autoPlay className="w-full" style={{ maxHeight: "560px", transform: "scale(1.08)", transformOrigin: "center center" }}>
+              <video ref={videoRef} loop playsInline autoPlay muted className="w-full" style={{ maxHeight: "560px", transform: "scale(1.08)", transformOrigin: "center center" }}>
                 <source src={"/wp-content/themes/gobrain-faithful/dist/platforma-terapeuta.mp4".split("/wp-content/themes/gobrain-faithful/dist/").join(import.meta.env.BASE_URL)} type="video/mp4"/>{cmsText("pages/StrefaTerapeutyPage.tsx", "0750a6feb60ca8", "Twoja przegl\u0105darka nie obs\u0142uguje odtwarzacza wideo.")}</video>
             </motion.div>
           </div>

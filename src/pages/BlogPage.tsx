@@ -1,3 +1,4 @@
+import { legacyHref } from "@/config/urls";
 import { cmsText, cmsPrice, cmsOffer, cmsFaqs, cmsBlogSlug, cmsProgramSlug, cmsHref, cmsBlogBody, cmsProgramBody } from "@/wordpress-cms";
 import { motion, type Variants } from "framer-motion";
 import { Helmet } from "react-helmet-async";
@@ -26,7 +27,7 @@ export default function BlogPage() {
             itemListElement: blogArticles.map((article, i) => ({
                 "@type": "ListItem",
                 position: i + 1,
-                url: `https://gobrain.pl/blog/${article.slug}`,
+                url: `https://gobrain.pl${legacyHref(`/blog/${article.slug}`)}/`,
                 name: article.title,
             })),
         },

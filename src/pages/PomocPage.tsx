@@ -1,3 +1,6 @@
+import { sendForm, formDataToObject, type SendResult } from "@/lib/forms";
+import FormStatus, { Honeypot } from "@/components/FormStatus";
+import { useState } from "react";
 import { cmsText, cmsPrice, cmsOffer, cmsFaqs, cmsBlogSlug, cmsProgramSlug, cmsHref, cmsBlogBody, cmsProgramBody } from "@/wordpress-cms";
 import { motion, type Variants } from "framer-motion";
 import { SEO } from "@/components/SEO";
@@ -15,6 +18,8 @@ const staggerContainer: Variants = {
     visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
 };
 export default function PomocPage() {
+    const [sending, setSending] = useState(false);
+    const [result, setResult] = useState<SendResult | null>(null);
     return (<div className="min-h-screen bg-background flex flex-col font-sans">
       <SEO title="Pomoc i wsparcie techniczne – ITS GoBrain" description="Centrum pomocy ITS GoBrain. Instrukcje instalacji, FAQ i wsparcie techniczne dla użytkowników oprogramowania GoBrain." canonical="/pomoc"/>
       <div className="pt-16">
@@ -107,37 +112,39 @@ export default function PomocPage() {
                 <div className="bg-card rounded-3xl border border-border p-8">
                   <h2 className="text-2xl font-bold text-foreground mb-6">{cmsText("pages/PomocPage.tsx", "459953e7c7c2cf", "Formularz kontaktowy")}</h2>
 
-                  <form onSubmit={(e) => e.preventDefault()} className="space-y-5">
+                  <form onSubmit={async (e) => { e.preventDefault(); setSending(true); const r = await sendForm("kontakt", formDataToObject(e.currentTarget)); setSending(false); setResult(r); if (r.ok) e.currentTarget.reset(); }} className="space-y-5 relative">
+                    <Honeypot />
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <Label htmlFor="name">{cmsText("pages/PomocPage.tsx", "82604828d0b7f4", "Imi\u0119 i nazwisko")}</Label>
-                        <Input id="name" placeholder="Jan Kowalski"/>
+                        <Input id="name" name="name" required placeholder="Jan Kowalski"/>
                       </div>
                       <div className="space-y-2">
                         <Label htmlFor="email">{cmsText("pages/PomocPage.tsx", "585f2a6cfef10d", "Adres e-mail")}</Label>
-                        <Input id="email" type="email" placeholder="jan@example.com"/>
+                        <Input id="email" name="email" type="email" required placeholder="jan@example.com"/>
                       </div>
                     </div>
 
                     <div className="space-y-2">
                       <Label htmlFor="phone">{cmsText("pages/PomocPage.tsx", "db3373a5efb8c1", "Telefon (opcjonalnie)")}</Label>
-                      <Input id="phone" type="tel" placeholder="+48 123 456 789"/>
+                      <Input id="phone" name="phone" type="tel" placeholder="+48 123 456 789"/>
                     </div>
 
                     <div className="space-y-2">
                       <Label htmlFor="subject">{cmsText("pages/PomocPage.tsx", "6d9cca68cf3e33", "Temat")}</Label>
-                      <Input id="subject" placeholder="Np. Pytanie o zakup kodu aktywacyjnego"/>
+                      <Input id="subject" name="subject" placeholder="Np. Pytanie o zakup kodu aktywacyjnego"/>
                     </div>
 
                     <div className="space-y-2">
                       <Label htmlFor="message">{cmsText("pages/PomocPage.tsx", "dd53b65301ebdb", "Wiadomo\u015B\u0107")}</Label>
-                      <textarea id="message" rows={5} placeholder="Opisz swoje pytanie lub problem..." className="w-full rounded-xl border border-input bg-background px-4 py-3 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-1 resize-none"/>
+                      <textarea id="message" name="message" required rows={5} placeholder="Opisz swoje pytanie lub problem..." className="w-full rounded-xl border border-input bg-background px-4 py-3 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-1 resize-none"/>
                     </div>
 
                     <p className="text-xs text-muted-foreground">{cmsText("pages/PomocPage.tsx", "4f20a0474c9e17", "Twoje dane osobowe b\u0119d\u0105 przetwarzane wy\u0142\u0105cznie w celu odpowiedzi na Twoje zapytanie, zgodnie z")}{" "}
                       <Link to="/polityka-prywatnosci" className="text-primary hover:underline">{cmsText("pages/PomocPage.tsx", "115719ecd49fd2", "polityk\u0105 prywatno\u015Bci")}</Link>{cmsText("pages/PomocPage.tsx", "ee6c614a454952", ".")}</p>
 
-                    <Button type="submit" className="w-full h-12">
+                    {result?.ok ? <div role="status" className="rounded-xl border border-green-300 bg-green-50 p-4 text-sm text-green-900">Dziękujemy! Wiadomość została wysłana. Potwierdzenie przyszło na Twój adres e-mail.</div> : <FormStatus result={result} />}
+                    <Button type="submit" disabled={sending} className="w-full h-12">
                       <Send className="w-4 h-4 mr-2"/>{cmsText("pages/PomocPage.tsx", "0112aa30a33656", "Wy\u015Blij wiadomo\u015B\u0107")}</Button>
                   </form>
                 </div>

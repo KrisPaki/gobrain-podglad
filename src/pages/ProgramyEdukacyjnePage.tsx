@@ -1,3 +1,4 @@
+import { legacyHref } from "@/config/urls";
 import { cmsText, cmsPrice, cmsOffer, cmsFaqs, cmsBlogSlug, cmsProgramSlug, cmsHref, cmsBlogBody, cmsProgramBody } from "@/wordpress-cms";
 import { motion, type Variants } from "framer-motion";
 import { Helmet } from "react-helmet-async";
@@ -67,14 +68,14 @@ export default function ProgramyEdukacyjnePage() {
         "@type": "CollectionPage",
         name: "Programy edukacyjne GoBrain",
         description: "Interaktywne gry edukacyjne i logopedyczne dla dzieci od 5 lat.",
-        url: "https://gobrain.pl/programy-edukacyjne",
+        url: "https://gobrain.pl/pegobrain/",
         publisher: { "@id": "https://gobrain.pl/#organization" },
         mainEntity: {
             "@type": "ItemList",
             itemListElement: programs.map((p, i) => ({
                 "@type": "ListItem",
                 position: i + 1,
-                url: `https://gobrain.pl/programy-edukacyjne/${p.slug}`,
+                url: `https://gobrain.pl${legacyHref(`/programy-edukacyjne/${p.slug}`)}/`,
                 name: p.title,
             })),
         },

@@ -1,3 +1,4 @@
+import { priceOf, fillPrices } from "@/config/prices";
 import { cmsText, cmsPrice, cmsOffer, cmsFaqs, cmsBlogSlug, cmsProgramSlug, cmsHref, cmsBlogBody, cmsProgramBody } from "@/wordpress-cms";
 import { motion, type Variants } from "framer-motion";
 import { Helmet } from "react-helmet-async";
@@ -26,7 +27,7 @@ export default function ItsSchoolPage() {
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
             "name": "ITS GoBrain Pre & School",
-            "url": "https://gobrain.pl/its-school",
+            "url": "https://gobrain.pl/its-preschool/",
             "description": "Program treningu sluchowego dla szkol i przedszkoli — bez limitu uzytkownikow. Wspiera uczniow z trudnosciami w koncentracji, czytaniu i pisaniu.",
             "applicationCategory": "EducationalApplication",
             "operatingSystem": "Windows, macOS, ChromeOS, Android, iOS",
@@ -35,12 +36,12 @@ export default function ItsSchoolPage() {
             "offers": {
                 "@type": "Offer",
                 "name": "Licencja szkolna ITS GoBrain Pre & School",
-                "url": "https://gobrain.pl/its-school",
-                "price": "1499",
+                "url": "https://gobrain.pl/its-preschool/",
+                "price": String(priceOf("its-school")),
                 "priceCurrency": "PLN",
                 "priceSpecification": {
                     "@type": "UnitPriceSpecification",
-                    "price": "1499",
+                    "price": String(priceOf("its-school")),
                     "priceCurrency": "PLN",
                     "unitText": "rok"
                 },
@@ -85,7 +86,7 @@ export default function ItsSchoolPage() {
               {/* Cena i CTA */}
               <motion.div variants={fadeInUp} className="flex flex-wrap items-center gap-4 mb-8">
                 <Button size="lg" className="h-14 px-8 text-base font-bold bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-600 hover:to-emerald-700 text-white shadow-xl shadow-teal-900/40 border-0" asChild>
-                  <a href="https://automater.pl/rest/order-viewer/buy/979412" target="_blank" rel="noopener noreferrer">{cmsText("pages/ItsSchoolPage.tsx", "c9dcbff51636f0", "Zam\u00F3w licencj\u0119 \u2014 1499 z\u0142")}<ChevronRight className="ml-2 w-4 h-4"/>
+                  <a href="https://automater.pl/rest/order-viewer/buy/979412" target="_blank" rel="noopener noreferrer">{cmsText("pages/ItsSchoolPage.tsx", "c9dcbff51636f0", "Zam\u00F3w licencj\u0119 \u2014 {cena:its-school}")}<ChevronRight className="ml-2 w-4 h-4"/>
                   </a>
                 </Button>
                 <Button size="lg" variant="outline" className="h-14 px-8 text-base font-medium border-white/25 text-white hover:bg-white/10 bg-black/20 backdrop-blur-sm" asChild>
@@ -387,7 +388,7 @@ export default function ItsSchoolPage() {
               </div>
             </div>
             <Button size="lg" className="shrink-0 bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold h-14 px-8 text-base shadow-lg shadow-teal-500/30" asChild>
-              <a href="https://automater.pl/rest/order-viewer/buy/979412" target="_blank" rel="noopener noreferrer">{cmsText("pages/ItsSchoolPage.tsx", "674aea6fa4b445", "Zainwestuj w licencj\u0119 (1499 z\u0142)")}<ChevronRight className="ml-2 w-4 h-4"/>
+              <a href="https://automater.pl/rest/order-viewer/buy/979412" target="_blank" rel="noopener noreferrer">{cmsText("pages/ItsSchoolPage.tsx", "674aea6fa4b445", "Zainwestuj w licencj\u0119 ({cena:its-school})")}<ChevronRight className="ml-2 w-4 h-4"/>
               </a>
             </Button>
           </motion.div>
@@ -479,7 +480,7 @@ export default function ItsSchoolPage() {
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="text-center mb-14">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold uppercase tracking-wider mb-3">
               <Gift className="w-4 h-4 text-teal-600"/>
-              <span>{cmsText("pages/ItsSchoolPage.tsx", "dfe8892f4762d8", "Warto\u015B\u0107 bonusu (799 z\u0142) r\u00F3wna cenie ca\u0142ej licencji!")}</span>
+              <span>{cmsText("pages/ItsSchoolPage.tsx", "dfe8892f4762d8", "Warto\u015B\u0107 bonusu ({cena:terapeuta}) r\u00F3wna cenie ca\u0142ej licencji!")}</span>
             </div>
             <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-extrabold text-foreground mb-3">{cmsText("pages/ItsSchoolPage.tsx", "ca88b89e6fd887", "Co dok\u0142adnie zawiera licencja ")}<span className="whitespace-nowrap text-teal-600">{cmsText("pages/ItsSchoolPage.tsx", "0abbb3dce3cb5a", "Pre & School")}</span>{cmsText("pages/ItsSchoolPage.tsx", "e6683ad13d11ff", "?")}</motion.h2>
             <motion.p variants={fadeInUp} className="text-base text-muted-foreground max-w-2xl mx-auto">{cmsText("pages/ItsSchoolPage.tsx", "0659df0146990f", "Wszystko, czego potrzebuje nowoczesny gabinet, przedszkole lub szko\u0142a \u2014 w\u0142\u0105cznie z pe\u0142n\u0105 licencj\u0105 terapeutyczn\u0105 w pakiecie.")}</motion.p>
@@ -560,7 +561,7 @@ export default function ItsSchoolPage() {
               </div>
             </div>
 
-            {/* Kontener 3: BONUS — Produkt Terapeuta (Wartość 799 zł) */}
+            {/* Kontener 3: BONUS — Produkt Terapeuta (Wartość {cena:terapeuta}) */}
             <div className="bg-gradient-to-b from-teal-50/80 via-card to-emerald-50/60 rounded-3xl p-7 border-2 border-teal-500 shadow-xl flex flex-col justify-between relative overflow-hidden group hover:border-teal-600 transition-all">
               {/* Odznaka bonusu */}
               <div className="absolute top-0 right-0 bg-gradient-to-l from-teal-600 to-emerald-600 text-white text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-bl-2xl shadow-sm flex items-center gap-1.5">
@@ -575,7 +576,7 @@ export default function ItsSchoolPage() {
                   </div>
                   <div>
                     <h3 className="text-lg font-bold text-foreground">{cmsText("pages/ItsSchoolPage.tsx", "01e5a1392b06b0", "Produkt Terapeuta")}</h3>
-                    <p className="text-xs font-bold text-teal-700">{cmsText("pages/ItsSchoolPage.tsx", "ac84a943010832", "Warto\u015B\u0107 regularna: 799 z\u0142")}</p>
+                    <p className="text-xs font-bold text-teal-700">{cmsText("pages/ItsSchoolPage.tsx", "ac84a943010832", "Warto\u015B\u0107 regularna: {cena:terapeuta}")}</p>
                   </div>
                 </div>
                 <ul className="space-y-3.5 text-xs sm:text-sm text-foreground/90">
@@ -877,7 +878,7 @@ export default function ItsSchoolPage() {
             <div className="p-5 sm:p-6 bg-gradient-to-r from-teal-50 via-white to-emerald-50 border-t border-teal-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
                 <p className="font-bold text-teal-950 text-sm">{cmsText("pages/ItsSchoolPage.tsx", "1e31fc64d19f40", "Warto\u015B\u0107 bonus\u00F3w i program\u00F3w przewy\u017Csza koszt licencji")}</p>
-                <p className="text-xs text-teal-800">{cmsText("pages/ItsSchoolPage.tsx", "eba3bfdacbbda6", "Sta\u0142a op\u0142ata roczna \u2014 1499 z\u0142 brutto bez \u017Cadnych ukrytych koszt\u00F3w.")}</p>
+                <p className="text-xs text-teal-800">{cmsText("pages/ItsSchoolPage.tsx", "eba3bfdacbbda6", "Sta\u0142a op\u0142ata roczna \u2014 {cena:its-school} brutto bez \u017Cadnych ukrytych koszt\u00F3w.")}</p>
               </div>
               <Button className="bg-teal-600 hover:bg-teal-700 text-white font-bold px-6 h-12 shrink-0 shadow-md shadow-teal-600/20" asChild>
                 <a href="https://automater.pl/rest/order-viewer/buy/979412" target="_blank" rel="noopener noreferrer">{cmsText("pages/ItsSchoolPage.tsx", "e46450689ca81b", "Zainwestuj w licencj\u0119")}<ChevronRight className="ml-1.5 w-4 h-4"/>
@@ -909,7 +910,7 @@ export default function ItsSchoolPage() {
 
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-10">
               <Button size="lg" className="h-14 px-8 text-base font-extrabold bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-600 hover:to-emerald-700 text-white shadow-xl shadow-teal-900/50 border-0" asChild>
-                <a href="https://automater.pl/rest/order-viewer/buy/979412" target="_blank" rel="noopener noreferrer">{cmsText("pages/ItsSchoolPage.tsx", "a609840e7aa800", "Zainwestuj w licencj\u0119 (1499 z\u0142 brutto)")}<ChevronRight className="w-4 h-4 ml-2"/>
+                <a href="https://automater.pl/rest/order-viewer/buy/979412" target="_blank" rel="noopener noreferrer">{cmsText("pages/ItsSchoolPage.tsx", "a609840e7aa800", "Zainwestuj w licencj\u0119 ({cena:its-school} brutto)")}<ChevronRight className="w-4 h-4 ml-2"/>
                 </a>
               </Button>
               <Button size="lg" variant="outline" className="h-14 px-7 text-base font-semibold border-white/30 text-white hover:bg-white/10 bg-black/20 backdrop-blur-sm" asChild>

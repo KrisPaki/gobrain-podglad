@@ -54,7 +54,7 @@ function ReviewCard({ review }: {
     return (<div className="flex-shrink-0 w-80 bg-white border border-gray-100 rounded-2xl p-5 shadow-sm flex flex-col gap-3 select-none">
       <div className="flex items-start justify-between gap-2">
         <StarRating rating={review.rating}/>
-        <span className="text-[10px] text-gray-300 font-medium">✓ Zweryfikowana</span>
+        
       </div>
       <p className="text-sm text-gray-700 leading-relaxed flex-1">
         {'\u201E'}{review.text}{'\u201D'}
@@ -79,12 +79,12 @@ function MarqueeRow({ reviews, reverse = false, speed = 40 }: {
     const doubled = [...reviews, ...reviews];
     const animName = reverse ? "marquee-right" : "marquee-left";
     return (<div className="overflow-hidden" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="flex gap-4" style={{
+      <div className="flex gap-4 marquee-track" style={{
             width: "max-content",
             animation: `${animName} ${speed}s linear infinite`,
             animationPlayState: paused ? "paused" : "running",
         }}>
-        {doubled.map((review, i) => (<ReviewCard key={i} review={review}/>))}
+        {doubled.map((review, i) => (<div key={i} aria-hidden={i >= reviews.length ? true : undefined}><ReviewCard review={review}/></div>))}
       </div>
     </div>);
 }

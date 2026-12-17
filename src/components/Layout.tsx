@@ -5,9 +5,10 @@ import Footer from "./Footer";
 import ScrollToTop from "./ScrollToTop";
 export default function Layout() {
     return (<div className="min-h-screen flex flex-col">
+      <a href="#tresc" className="skip-link">Przejdź do treści</a>
       <ScrollToTop />
       <Navbar />
-      <main className="flex-1">
+      <main id="tresc" tabIndex={-1} className="flex-1 outline-none">
         <Outlet />
       </main>
       <Footer />

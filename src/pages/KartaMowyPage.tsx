@@ -1,3 +1,4 @@
+import { priceOf, fillPrices } from "@/config/prices";
 import { cmsText, cmsPrice, cmsOffer, cmsFaqs, cmsBlogSlug, cmsProgramSlug, cmsHref, cmsBlogBody, cmsProgramBody } from "@/wordpress-cms";
 import { motion, type Variants } from "framer-motion";
 import { Helmet } from "react-helmet-async";
@@ -28,7 +29,7 @@ export default function KartaMowyPage() {
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
             "name": "Karta Mowy GoBrain",
-            "url": "https://gobrain.pl/karta-mowy",
+            "url": "https://gobrain.pl/kartamowy/",
             "description": "Interaktywne narzedzie diagnostyczne do oceny rozwoju mowy dziecka. Pozwala logopedzie i rodzicowi sprawdzic poziom rozwoju mowy, identyfikowac opoznienia i monitorowac postep.",
             "applicationCategory": "MedicalApplication",
             "operatingSystem": "Windows, macOS, ChromeOS, Android, iOS",
@@ -38,8 +39,8 @@ export default function KartaMowyPage() {
             "offers": {
                 "@type": "Offer",
                 "name": "Karta Mowy GoBrain — licencja",
-                "url": "https://gobrain.pl/karta-mowy",
-                "price": "389",
+                "url": "https://gobrain.pl/kartamowy/",
+                "price": String(priceOf("karty-mowy")),
                 "priceCurrency": "PLN",
                 "availability": "https://schema.org/InStock",
                 "seller": { "@id": "https://gobrain.pl/#organization" }
@@ -74,7 +75,7 @@ export default function KartaMowyPage() {
 
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 mb-6">
               <Button size="lg" className="h-14 px-8 text-base font-semibold bg-white text-green-900 hover:bg-white/90" asChild>
-                <a href={AUTOMATER_PRODUCTS.kartaMowy} target="_blank" rel="noopener noreferrer">{cmsText("pages/KartaMowyPage.tsx", "1a8ccb6998e0f5", "Kup kod aktywacyjny \u2014 389 PLN")}<ChevronRight className="ml-2 w-4 h-4"/>
+                <a href={AUTOMATER_PRODUCTS.kartaMowy} target="_blank" rel="noopener noreferrer">{cmsText("pages/KartaMowyPage.tsx", "1a8ccb6998e0f5", "Kup kod aktywacyjny \u2014 {cena:karty-mowy}")}<ChevronRight className="ml-2 w-4 h-4"/>
                 </a>
               </Button>
             </motion.div>
@@ -319,7 +320,7 @@ export default function KartaMowyPage() {
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer}>
             <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold text-white mb-4">{cmsText("pages/KartaMowyPage.tsx", "212912709a9ebe", "Zacznij ju\u017C dzi\u015B \u2013 Karta Mowy czeka na Ciebie")}</motion.h2>
             <motion.p variants={fadeInUp} className="text-white/80 text-lg mb-3">{cmsText("pages/KartaMowyPage.tsx", "d4ff6fbf070808", "Licencja na 365 dni od aktywacji.")}</motion.p>
-            <motion.p variants={fadeInUp} className="text-white font-bold text-2xl mb-8">{cmsText("pages/KartaMowyPage.tsx", "654eaac4fb1c15", "389 PLN (brutto)")}</motion.p>
+            <motion.p variants={fadeInUp} className="text-white font-bold text-2xl mb-8">{cmsText("pages/KartaMowyPage.tsx", "654eaac4fb1c15", "{cena:karty-mowy} (brutto)")}</motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" className="h-13 px-8 text-base font-semibold bg-white text-green-700 hover:bg-white/90" asChild>
                 <a href={AUTOMATER_PRODUCTS.kartaMowy} target="_blank" rel="noopener noreferrer">{cmsText("pages/KartaMowyPage.tsx", "d586606cc8749b", "Kup kod aktywacyjny")}<ChevronRight className="ml-2 w-4 h-4"/>

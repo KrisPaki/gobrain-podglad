@@ -1,3 +1,4 @@
+import { legacyHref } from "@/config/urls";
 import { cmsText, cmsPrice, cmsOffer, cmsFaqs, cmsBlogSlug, cmsProgramSlug, cmsHref, cmsBlogBody, cmsProgramBody } from "@/wordpress-cms";
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -53,7 +54,7 @@ export default function ProgramPage() {
         description: program.subtitle,
         applicationCategory: program.category,
         operatingSystem: "Windows, Android, Web",
-        url: `https://gobrain.pl/programy-edukacyjne/${program.slug}`,
+        url: `https://gobrain.pl${legacyHref(`/programy-edukacyjne/${program.slug}`)}/`,
         publisher: { "@id": "https://gobrain.pl/#organization" },
         offers: {
             "@type": "Offer",

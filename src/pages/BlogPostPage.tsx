@@ -1,3 +1,4 @@
+import { legacyHref } from "@/config/urls";
 import { cmsText, cmsPrice, cmsOffer, cmsFaqs, cmsBlogSlug, cmsProgramSlug, cmsHref, cmsBlogBody, cmsProgramBody } from "@/wordpress-cms";
 import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
@@ -73,7 +74,7 @@ export default function BlogPostPage() {
         author: { "@type": "Person", name: article.author },
         datePublished: article.publishedAt,
         dateModified: article.modifiedAt ?? article.publishedAt,
-        url: `https://gobrain.pl/blog/${article.slug}`,
+        url: `https://gobrain.pl${legacyHref(`/blog/${article.slug}`)}/`,
         publisher: { "@id": "https://gobrain.pl/#organization" },
         inLanguage: "pl",
     };

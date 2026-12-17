@@ -1,3 +1,5 @@
+import { sendForm, type SendResult } from "@/lib/forms";
+import FormStatus, { Honeypot } from "@/components/FormStatus";
 import { cmsText, cmsPrice, cmsOffer, cmsFaqs, cmsBlogSlug, cmsProgramSlug, cmsHref, cmsBlogBody, cmsProgramBody } from "@/wordpress-cms";
 import { useState } from "react";
 import { motion, type Variants } from "framer-motion";
@@ -30,12 +32,15 @@ function RegistrationModal({ onClose }: {
     function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
         setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
     }
-    function handleSubmit(e: React.FormEvent) {
+    const [result, setResult] = useState<SendResult | null>(null);
+    const [sending, setSending] = useState(false);
+    async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
-        const subject = encodeURIComponent("Zgłoszenie na szkolenie GoBrain — Provider");
-        const body = encodeURIComponent(`Imię i nazwisko: ${form.name}\nEmail: ${form.email}\nTelefon: ${form.phone}\nZawód / specjalizacja: ${form.zawod}\n\nWiadomość:\n${form.message}`);
-        window.location.href = `mailto:gobrainterapeuta@gmail.com?subject=${subject}&body=${body}`;
-        setSubmitted(true);
+        setSending(true);
+        const r = await sendForm("provider", { ...form, website: (e.currentTarget.elements.namedItem("website") as HTMLInputElement)?.value ?? "" });
+        setSending(false);
+        setResult(r);
+        if (r.ok) setSubmitted(true);
     }
     return (<div className="fixed inset-0 z-[9999] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Formularz zgłoszeniowy na szkolenie">
       <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose}/>
@@ -60,7 +65,8 @@ function RegistrationModal({ onClose }: {
               <h3 className="text-xl font-bold text-foreground mb-2">{cmsText("pages/SzkoleniaPage.tsx", "6d99d075134054", "Zg\u0142oszenie wys\u0142ane!")}</h3>
               <p className="text-muted-foreground mb-6">{cmsText("pages/SzkoleniaPage.tsx", "a2d8b995543a6e", "Dzi\u0119kujemy za zainteresowanie szkoleniem. Skontaktujemy si\u0119 z Tob\u0105 w ci\u0105gu 1\u20132 dni roboczych.")}</p>
               <Button onClick={onClose}>{cmsText("pages/SzkoleniaPage.tsx", "40a2eb8fc17812", "Zamknij")}</Button>
-            </div>) : (<form onSubmit={handleSubmit} className="px-8 py-6 space-y-4">
+            </div>) : (<form onSubmit={handleSubmit} className="px-8 py-6 space-y-4 relative">
+              <Honeypot />
               <div>
                 <label className="block text-sm font-medium text-foreground mb-1" htmlFor="reg-name">{cmsText("pages/SzkoleniaPage.tsx", "6cd56320c7ea09", "Imi\u0119 i nazwisko ")}<span className="text-red-500">{cmsText("pages/SzkoleniaPage.tsx", "3ab5ce4094f638", "*")}</span>
                 </label>
@@ -98,7 +104,8 @@ function RegistrationModal({ onClose }: {
                 <textarea id="reg-message" name="message" rows={3} value={form.message} onChange={handleChange} placeholder="Np. Pytanie dotyczące terminu szkolenia..." className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition resize-none"/>
               </div>
 
-              <Button type="submit" className="w-full h-12 text-base font-semibold">
+              <FormStatus result={result} />
+              <Button type="submit" disabled={sending} className="w-full h-12 text-base font-semibold">
                 <Send className="w-4 h-4 mr-2"/>{cmsText("pages/SzkoleniaPage.tsx", "f41156d6f2a858", "Wy\u015Blij zg\u0142oszenie")}</Button>
               <p className="text-xs text-muted-foreground text-center pb-2">{cmsText("pages/SzkoleniaPage.tsx", "d52c9d0171c7c2", "Skontaktujemy si\u0119 z Tob\u0105 w ci\u0105gu 1\u20132 dni roboczych.")}</p>
             </form>)}
@@ -260,7 +267,7 @@ export default function SzkoleniaPage() {
                         <div className="flex flex-wrap items-center justify-between gap-1">
                           <p className="text-sm font-bold text-slate-900">{cmsText("pages/SzkoleniaPage.tsx", "752db302d66c1f", "Roczny dost\u0119p do Platformy Diagnostycznej TERAPEUTA \u2014 ")}<span className="text-emerald-700 font-extrabold">{cmsText("pages/SzkoleniaPage.tsx", "a56f975df8da2e", "ZA DARMO NA ROK!")}</span>
                           </p>
-                          <span className="text-[11px] font-semibold text-muted-foreground line-through">{cmsText("pages/SzkoleniaPage.tsx", "c21d89565f851a", "warto\u015B\u0107: 799 z\u0142")}</span>
+                          <span className="text-[11px] font-semibold text-muted-foreground line-through">{cmsText("pages/SzkoleniaPage.tsx", "c21d89565f851a", "warto\u015B\u0107: {cena:terapeuta}")}</span>
                         </div>
                         <p className="text-xs text-slate-600 mt-1 leading-relaxed">
                           <strong className="text-emerald-800 font-semibold">{cmsText("pages/SzkoleniaPage.tsx", "1a46272f6a27dc", "Prezent dla Ciebie:")}</strong>{cmsText("pages/SzkoleniaPage.tsx", "a4732115a76854", "Nielimitowany, pe\u0142ny dost\u0119p na 12 miesi\u0119cy do cyfrowej baterii test\u00F3w, kwestionariuszy diagnostycznych oraz automatycznego generowania gotowych raport\u00F3w dla rodzic\u00F3w.")}</p>
@@ -274,7 +281,7 @@ export default function SzkoleniaPage() {
                         <div className="flex flex-wrap items-center justify-between gap-1">
                           <p className="text-sm font-bold text-slate-900">{cmsText("pages/SzkoleniaPage.tsx", "4d624745301613", "Kod aktywacyjny ITS GoBrain \u2014 ")}<span className="text-emerald-700 font-extrabold">{cmsText("pages/SzkoleniaPage.tsx", "ee3b4e4499dcdc", "ZA DARMO!")}</span>
                           </p>
-                          <span className="text-[11px] font-semibold text-muted-foreground line-through">{cmsText("pages/SzkoleniaPage.tsx", "167fd9fc30538a", "warto\u015B\u0107: 399 z\u0142")}</span>
+                          <span className="text-[11px] font-semibold text-muted-foreground line-through">{cmsText("pages/SzkoleniaPage.tsx", "167fd9fc30538a", "warto\u015B\u0107: {cena:its-etap1}")}</span>
                         </div>
                         <p className="text-xs text-slate-600 mt-1 leading-relaxed">{cmsText("pages/SzkoleniaPage.tsx", "a63242142da126", "Kompletny program treningu s\u0142uchowego dla Twojego pierwszego pacjenta w gabinecie. Wdra\u017Casz metod\u0119 od zaraz bez ponoszenia \u017Cadnych dodatkowych koszt\u00F3w.")}</p>
                       </div>
@@ -376,7 +383,7 @@ export default function SzkoleniaPage() {
                   </div>
 
                   <h3 className="text-xl font-bold text-foreground mb-3 leading-snug">{cmsText("pages/SzkoleniaPage.tsx", "c1cda25e82d6bd", "50% Rabatu na Kody = 100% Twojego Narzutu")}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6">{cmsText("pages/SzkoleniaPage.tsx", "40849aadf2fc56", "Proponujesz rodzicowi trening s\u0142uchowy w domu. Kupujesz kod z ")}<strong className="text-emerald-700 font-bold">{cmsText("pages/SzkoleniaPage.tsx", "250adc89c6b06f", "rabatem 50% (za ~195 z\u0142)")}</strong>{cmsText("pages/SzkoleniaPage.tsx", "9ba89f5a6da43e", ", a rodzic p\u0142aci standardowe ")}<strong className="text-foreground font-bold">{cmsText("pages/SzkoleniaPage.tsx", "3f469a288cb3a8", "100% (390 z\u0142)")}</strong>{cmsText("pages/SzkoleniaPage.tsx", "32c81692061f36", ".")}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-6">{cmsText("pages/SzkoleniaPage.tsx", "40849aadf2fc56", "Proponujesz rodzicowi trening s\u0142uchowy w domu. Kupujesz kod z ")}<strong className="text-emerald-700 font-bold">{cmsText("pages/SzkoleniaPage.tsx", "250adc89c6b06f", "rabatem 50% (za ~195 z\u0142)")}</strong>{cmsText("pages/SzkoleniaPage.tsx", "9ba89f5a6da43e", ", a rodzic p\u0142aci standardowe ")}<strong className="text-foreground font-bold">{cmsText("pages/SzkoleniaPage.tsx", "3f469a288cb3a8", "100% ({cena:its-etap1})")}</strong>{cmsText("pages/SzkoleniaPage.tsx", "32c81692061f36", ".")}</p>
 
                   <div className="space-y-2.5 mt-auto pt-4 border-t border-border/60 text-xs text-foreground">
                     <div className="flex items-start gap-2">

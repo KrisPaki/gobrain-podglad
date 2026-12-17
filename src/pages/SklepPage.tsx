@@ -1,3 +1,4 @@
+import { priceOf, fillPrices } from "@/config/prices";
 import { cmsText, cmsPrice, cmsOffer, cmsFaqs, cmsBlogSlug, cmsProgramSlug, cmsHref, cmsBlogBody, cmsProgramBody } from "@/wordpress-cms";
 import { motion, type Variants } from "framer-motion";
 import { Helmet } from "react-helmet-async";
@@ -28,7 +29,7 @@ const products = [
         badgeColor: "bg-primary text-primary-foreground",
         title: "ITS GoBrain",
         subtitle: "'Zabawy z dźwiękami' — Etap 1",
-        price: "390",
+        price: String(priceOf("its-etap1")),
         priceNote: "PLN (brutto)",
         img: productItsImg,
         imgAlt: "Pudełko produktu ITS GoBrain Etap 1 — interaktywny trening słuchowy",
@@ -51,7 +52,7 @@ const products = [
         badgeColor: "bg-accent/80 text-white",
         title: "ITS GoBrain",
         subtitle: "'Zabawy z dźwiękami' — Etap 2",
-        price: "390",
+        price: String(priceOf("its-etap2")),
         priceNote: "PLN (brutto)",
         img: productItsImg,
         imgAlt: "Pudełko produktu ITS GoBrain Etap 2 — interaktywny trening słuchowy",
@@ -74,7 +75,7 @@ const products = [
         badgeColor: "bg-gradient-to-r from-teal-600 to-emerald-600 text-white",
         title: "ITS GoBrain Pre & School",
         subtitle: "Dedykowana platforma dla instytucji i terapeutów",
-        price: "1499",
+        price: String(priceOf("its-school")),
         priceNote: "PLN / rok (brutto)",
         img: productSchoolImg,
         imgAlt: "Program ITS GoBrain Pre & School — interaktywny trening słuchowy dla terapeutów i instytucji",
@@ -82,7 +83,7 @@ const products = [
         target: "Dla terapeutów, gabinetów, szkół, przedszkoli, poradni i ośrodków",
         features: [
             "Nieograniczona liczba użytkowników (1 licencja dla placówki)",
-            "BONUS w pakiecie: Produkt Terapeuta (wartość 799 zł)",
+            "BONUS w pakiecie: Produkt Terapeuta (wartość {cena:terapeuta})",
             "Dostęp do programów edukacyjnych: słuch fonemowy, litery, czytanie, uwaga",
             "Baza gotowych pomocy terapeutycznych (PDF) i scenariuszy zajęć",
             "Diagnoza PreTest & PostTest i monitoring postępów",
@@ -99,7 +100,7 @@ const products = [
         badgeColor: "bg-foreground text-background",
         title: "Platforma Terapeuta",
         subtitle: "Narzędzie diagnostyczne i terapeutyczne",
-        price: "799",
+        price: String(priceOf("terapeuta")),
         priceNote: "zł",
         img: productTerapeutaImg,
         imgAlt: "Platforma Terapeuta GoBrain",
@@ -125,7 +126,7 @@ const products = [
         badgeColor: "bg-green-500 text-white",
         title: "Karta Mowy",
         subtitle: "Diagnostyka i terapia logopedyczna",
-        price: "389",
+        price: String(priceOf("karty-mowy")),
         priceNote: "PLN (brutto)",
         img: therapistChildImg,
         imgAlt: "Karta Mowy GoBrain — interaktywny trening słuchowy i narzędzie do diagnozy logopedycznej",
@@ -212,7 +213,7 @@ export default function SklepPage() {
           <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
             <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
               <ShoppingCart className="w-4 h-4"/>{cmsText("pages/SklepPage.tsx", "5defc1e55145ab", "Sklep GoBrain")}</motion.div>
-            <motion.h1 variants={fadeInUp} className="text-4xl md:text-5xl font-extrabold text-foreground mb-4 tracking-tight">{cmsText("pages/SklepPage.tsx", "37c51acb68bff4", "Wybierz program")}<br className="hidden md:block"/>{cmsText("pages/SklepPage.tsx", "43a7e6f45d3246", "dopasowany do potrzeb")}</motion.h1>
+            <motion.h1 variants={fadeInUp} className="text-4xl md:text-5xl font-extrabold text-foreground mb-4 tracking-tight">{cmsText("pages/SklepPage.tsx", "37c51acb68bff4", "Wybierz program")}{" "}<br className="hidden md:block"/>{cmsText("pages/SklepPage.tsx", "43a7e6f45d3246", "dopasowany do potrzeb")}</motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
               {'Interaktywny trening słuchowy dla dzieci od piątego roku życia. Bezpieczna płatność, natychmiastowy dostęp, faktura VAT.'}
             </motion.p>
@@ -264,13 +265,13 @@ export default function SklepPage() {
                       </div>) : (<span className="text-lg font-semibold text-muted-foreground">{p.priceNote}</span>)}
                     {p.id === 'its-school' && (<div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-200/80 text-xs font-bold">
                         <Sparkles className="w-3.5 h-3.5 text-teal-600"/>
-                        <span>{cmsText("pages/SklepPage.tsx", "c6737d6ed37ba9", "W pakiecie: Produkt Terapeuta (799 z\u0142) GRATIS")}</span>
+                        <span>{cmsText("pages/SklepPage.tsx", "c6737d6ed37ba9", "W pakiecie: Produkt Terapeuta ({cena:terapeuta}) GRATIS")}</span>
                       </div>)}
                   </div>
 
                   {/* Features */}
                   <ul className="space-y-2 mb-6 flex-1">
-                    {p.features.map((f) => (<li key={f} className="flex items-start gap-2 text-sm text-muted-foreground">
+                    {p.features.map((f) => fillPrices(f)).map((f) => (<li key={f} className="flex items-start gap-2 text-sm text-muted-foreground">
                         <CheckCircle2 className={`w-4 h-4 ${p.id === 'its-school' ? "text-teal-600" : "text-primary"} mt-0.5 shrink-0`}/>
                         {f}
                       </li>))}
