@@ -77,12 +77,12 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  --background: 0 0% 100%;
+  --background: 40 64% 96%;
   --foreground: 220 13% 9%;
-  --border: 216 22% 90%;
-  --card: 216 33% 98%;
+  --border: 38 32% 86%;
+  --card: 40 60% 98.5%;
   --card-foreground: 220 13% 9%;
-  --card-border: 214 13% 90%;
+  --card-border: 38 32% 86%;
   
   --sidebar: 210 20% 98%;
   --sidebar-foreground: 220 13% 9%;
@@ -103,7 +103,7 @@
   --secondary: 220 9% 46%;
   --secondary-foreground: 0 0% 100%;
   
-  --muted: 216 25% 95%;
+  --muted: 39 42% 92%;
   --muted-foreground: 218 15% 38%;
   
   --accent: 152 100% 33%;
@@ -370,19 +370,28 @@ details > summary { transition: color .2s; }
 }
 .grain { position: relative; isolation: isolate; }
 
-/* ===== Wariant „mix” (/propozycja-mix): Mightier × Little Otter × GoBrain ===== */
-.mix { background: #FBF7EF; color: #0a1a3a; }
+/* ===== Styl „mix”: Mightier × Little Otter × GoBrain (cały serwis) ===== */
+.mix { background: #FBF7EF; }
 .mix-display,
 .mix h1,
 .mix h2 {
   font-family: "Instrument Serif", Georgia, serif;
   font-weight: 400;
   letter-spacing: -0.012em;
-  line-height: 1.04;
+  line-height: 1.06;
 }
-.mix h2 { font-size: clamp(2.3rem, 4.4vw, 3.6rem); color: #0a1a3a; }
-.mix .mix-dark h2 { color: #fff; }
+.mix h2[class*="md:text-[2.75rem]"] { font-size: clamp(2.3rem, 4.4vw, 3.6rem); }
+.mix h1[class*="text-4xl"], .mix h1[class*="text-5xl"] { font-size: clamp(2.6rem, 5.6vw, 4.4rem); }
 .mix-hand { font-family: "Caveat", "Segoe Print", cursive; font-weight: 600; letter-spacing: 0; }
-.mix section.bg-white { background: #FBF7EF; }
-.mix .eyebrow:not(.eyebrow-light) { color: #0a1a3a; opacity: 0.75; }
-.mix .eyebrow::before { background: #f97316; }
+/* Tła sekcji: krem i piasek zamiast bieli i szarości */
+.mix section.bg-white, .mix section.bg-background { background: #FBF7EF; }
+.mix section[class*="bg-slate-50"] { background: #F3ECDF; }
+.mix section[class*="bg-slate-50"].bg-glow::before { display: none; }
+.mix .bg-navy { background: radial-gradient(60rem 30rem at 85% -10%, rgba(29,78,216,.35), transparent 60%), #0a1a3a; }
+.mix .eyebrow::before { background: #f97316; opacity: .9; }
+/* Ciemne sekcje kończą się miękką falą (jak w Mightier) – nie gdy zaraz po nich jest kolejna ciemna */
+.mix section:is(.bg-navy, .bg-green-900, .bg-slate-950):not(:has(+ section:is(.bg-navy, .bg-green-900, .bg-slate-950))),
+.mix section[class*="bg-slate-50"]:not(:has(+ section[class*="bg-slate-50"])):not(:last-child) {
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 46px) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V12C1180 52 960 4 720 22S250 52 0 14Z'/%3E%3C/svg%3E") bottom / 100% 46px no-repeat;
+          mask: linear-gradient(#000 0 0) top / 100% calc(100% - 46px) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V12C1180 52 960 4 720 22S250 52 0 14Z'/%3E%3C/svg%3E") bottom / 100% 46px no-repeat;
+}

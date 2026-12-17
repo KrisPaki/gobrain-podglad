@@ -3,7 +3,6 @@ import Layout from "@/components/Layout";
 import NotFound from "@/pages/not-found";
 import HomePage from "@/pages/HomePage";
 import ParentHomePage from "@/pages/ParentHomePage";
-import HomeMixPage from "@/pages/HomeMixPage";
 import DecisionsPage from "@/pages/DecisionsPage";
 
 /** Strony porównawcze i pytania – tylko w podglądzie dla Anety. */
@@ -30,7 +29,6 @@ export const appRoutes = (
   <Route element={<Layout />}>
     <Route path="/" element={<HomePage />} />
     {PREVIEW && <Route path="/propozycja-z-listy" element={<ParentHomePage />} />}
-    {PREVIEW && <Route path="/propozycja-mix" element={<HomeMixPage />} />}
     {PREVIEW && <Route path="/do-decyzji" element={<DecisionsPage />} />}
     <Route path="/its" element={<ItsPage />} />
     <Route path="/its-preschool" element={<ItsSchoolPage />} />

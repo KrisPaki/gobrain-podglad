@@ -27,6 +27,7 @@ import { CheckCircle2, Brain, School, Stethoscope, GraduationCap, Home, Sparkles
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { AUTOMATER_PRODUCTS } from "@/config/automater";
+import { Wave, Squiggle, Underline, Arch, CREAM, SAND, NAVY } from "@/components/site/mix";
 function ProgressBar({ label, before, after, color, bgColor, delay = 0 }: {
     label: string;
     before: number;
@@ -85,76 +86,81 @@ export default function HomePage() {
     const [pricingTab, setPricingTab] = useState<"all" | "home" | "school" | "therapist">("all");
     const fadeInUp: Variants = fadeUp;
     const staggerContainer: Variants = stagger;
-    return (<div className="min-h-screen bg-background flex flex-col font-sans">
+    return (<div className="mix min-h-screen flex flex-col font-sans">
       <SEO title="ITS GoBrain – Trening słuchowy dla dzieci" description="GoBrain to innowacyjny trening słuchowy dla dzieci od 5 lat. Poprawia koncentrację, pamięć słuchową i mowę. Efekty widoczne po 4–8 tygodniach. Wypróbuj!" canonical="/"/>
       <div className="pt-16">
-        {/* SECTION 1 - Hero */}
-        <section className="relative overflow-hidden bg-navy text-white grain">
-          <div aria-hidden="true" className="absolute inset-0 z-0">
-            <img src={heroChildImg} alt="" className="h-full w-full object-cover opacity-[0.14]" style={{ objectPosition: "80% top" }} fetchPriority="high" decoding="async"/>
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0a1a3a] via-[#0a1a3a]/80 to-[#0a1a3a]/40"/>
-          </div>
-          <motion.div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-48 h-[40rem] w-[40rem] rounded-full bg-sky-500/25 blur-3xl" animate={{ scale: [1, 1.12, 1], opacity: [0.55, 0.85, 0.55] }} transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}/>
-          <motion.div aria-hidden="true" className="pointer-events-none absolute -bottom-56 -left-40 h-[34rem] w-[34rem] rounded-full bg-orange-500/20 blur-3xl" animate={{ scale: [1.1, 1, 1.1], opacity: [0.5, 0.8, 0.5] }} transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}/>
+        {/* HERO – mix: kremowe tło, szeryfowy tytuł, odręczny akcent, zdjęcie w łuku + film */}
+        <section className="relative overflow-hidden" style={{ background: CREAM }}>
+          <div className="relative z-10 container mx-auto px-4 max-w-7xl pt-10 md:pt-16 pb-14 md:pb-20">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="lg:col-span-6 order-1">
+                <motion.p variants={fadeInUp} className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-[#0a1a3a]/60">{cmsText("pages/HomePage.tsx", "3e8904e0e5b40b", "ITS GoBrain")}</motion.p>
 
-          <div className="relative z-10 container mx-auto px-4 max-w-7xl pt-12 md:pt-20 pb-10 md:pb-14">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-              <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="lg:col-span-5 order-1">
-                <motion.div variants={fadeInUp} className="inline-flex items-center gap-2.5 rounded-full bg-white/10 py-1.5 pl-1.5 pr-4 text-sm font-semibold ring-1 ring-white/15 backdrop-blur mb-6">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 via-violet-500 to-orange-500"><Brain className="w-4 h-4"/></span>
-                  <span className="uppercase tracking-[0.12em] text-xs">{cmsText("pages/HomePage.tsx", "3e8904e0e5b40b", "ITS GoBrain")}</span>
+                <motion.h1 variants={fadeInUp} className="mix-display text-[2.9rem] sm:text-6xl lg:text-[4.6rem] text-[#0a1a3a] mb-3">{cmsText("pages/HomePage.tsx", "80c6488f51c741", "Poprawa koncentracji i pamięci słuchowej")}</motion.h1>
+
+                <motion.div variants={fadeInUp} className="relative mb-7 max-w-xl">
+                  <p className="mix-hand text-[1.85rem] sm:text-4xl leading-tight text-[#0066cc]">{cmsText("pages/HomePage.tsx", "9ace0036442711", "Interaktywny Trening GoBrain dla dzieci (od 5 roku życia)")}</p>
+                  <Squiggle className="mt-1 h-5 w-56" color="#f97316" width={300} height={20} d="M3 12 C 70 2, 150 20, 297 8" strokeWidth={3} delay={0.8}/>
                 </motion.div>
-
-                <motion.h1 variants={fadeInUp} className="text-[2.35rem] sm:text-5xl lg:text-[3.6rem] font-extrabold tracking-tight leading-[1.04] mb-5">{cmsText("pages/HomePage.tsx", "80c6488f51c741", "Poprawa koncentracji i pamięci słuchowej")}</motion.h1>
-
-                <motion.p variants={fadeInUp} className="text-lg md:text-xl font-semibold text-orange-300 mb-6">{cmsText("pages/HomePage.tsx", "9ace0036442711", "Interaktywny Trening GoBrain dla dzieci (od 5 roku życia)")}</motion.p>
 
                 <motion.div variants={fadeInUp} className="lg:hidden mb-8">
-                  <VideoCard src={heroGobrainVideo} poster={heroPoster} className="ring-1 ring-white/15" label={cmsText("pages/HomePage.tsx", "5d893edf68da31", "Zobacz jak dzia\u0142a GoBrain")} duration="2 min"/>
+                  <VideoCard src={heroGobrainVideo} poster={heroPoster} className="!rounded-[2rem] ring-8 ring-white shadow-xl" label={cmsText("pages/HomePage.tsx", "5d893edf68da31", "Zobacz jak dzia\u0142a GoBrain")} duration="2 min"/>
                 </motion.div>
 
-                <motion.p variants={fadeInUp} className="text-base md:text-lg text-white/90 mb-3 leading-relaxed">{cmsText("pages/HomePage.tsx", "e2fcbf03124a5b", "Zauważasz, że Twoje dziecko \"słyszy, ale nie słucha\"? Ma problemy z czytaniem, pisaniem lub rozumieniem poleceń?")}</motion.p>
+                <motion.p variants={fadeInUp} className="text-lg md:text-xl text-[#0a1a3a] mb-3 leading-relaxed max-w-xl">{cmsText("pages/HomePage.tsx", "e2fcbf03124a5b", "Zauważasz, że Twoje dziecko \"słyszy, ale nie słucha\"? Ma problemy z czytaniem, pisaniem lub rozumieniem poleceń?")}</motion.p>
 
-                <motion.p variants={fadeInUp} className="text-base md:text-lg text-white/65 mb-8 leading-relaxed">{cmsText("pages/HomePage.tsx", "224c0fb177fe67", "GoBrain to innowacyjne narzędzie stworzone, by wspierać terapię uwagi i koncentracji słuchowej najmłodszych poprzez angażującą zabawę.")}</motion.p>
+                <motion.p variants={fadeInUp} className="text-base md:text-lg text-[#0a1a3a]/65 mb-9 leading-relaxed max-w-xl">{cmsText("pages/HomePage.tsx", "224c0fb177fe67", "GoBrain to innowacyjne narzędzie stworzone, by wspierać terapię uwagi i koncentracji słuchowej najmłodszych poprzez angażującą zabawę.")}</motion.p>
 
                 <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-3">
-                  <Button size="lg" className="group text-base h-14 px-8 rounded-full bg-white text-primary hover:bg-white shadow-[0_12px_30px_-10px_rgba(255,255,255,0.45)] transition-transform hover:-translate-y-0.5" asChild data-testid="hero-buy-btn">
+                  <Button size="lg" className="group text-base h-14 px-8 rounded-full bg-orange-500 text-white hover:bg-orange-600 shadow-[0_14px_30px_-12px_rgba(249,115,22,0.7)] transition-transform hover:-translate-y-0.5" asChild data-testid="hero-buy-btn">
                     <Link to="/sklep">{cmsText("pages/HomePage.tsx", "6424168d76efc3", "Przejdź do sklepu")}<ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1"/></Link>
                   </Button>
-                  <Button size="lg" variant="outline" className="text-base h-14 px-8 rounded-full border-white/25 text-white hover:bg-white/10 hover:text-white bg-white/5 backdrop-blur" asChild data-testid="hero-learn-btn">
+                  <Button size="lg" variant="outline" className="text-base h-14 px-8 rounded-full border-2 border-[#0a1a3a] text-[#0a1a3a] bg-transparent hover:bg-[#0a1a3a] hover:text-white" asChild data-testid="hero-learn-btn">
                     <Link to="/its">{cmsText("pages/HomePage.tsx", "b5e7fbea44c9c4", "Dowiedz się więcej")}</Link>
                   </Button>
                 </motion.div>
               </motion.div>
 
-              {/* Film: okładka z kadru filmu, start z dźwiękiem dopiero po kliknięciu */}
-              <motion.div initial={{ opacity: 0, y: 40, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.9, ease: EASE, delay: 0.2 }} className="hidden lg:block lg:col-span-7 order-2 w-full">
-                <div className="relative">
-                  <div aria-hidden="true" className="absolute -inset-3 rounded-[36px] bg-gradient-to-br from-sky-400/30 via-white/5 to-orange-400/30 blur-xl"/>
-                  <VideoCard src={heroGobrainVideo} poster={heroPoster} className="ring-1 ring-white/15" label={cmsText("pages/HomePage.tsx", "5d893edf68da31", "Zobacz jak działa GoBrain")} duration="2 min"/>
+              {/* Kolaż: dziecko w łuku + film nachodzący na zdjęcie */}
+              <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE, delay: 0.2 }} className="hidden lg:block lg:col-span-6 order-2">
+                <div className="relative h-[600px]">
+                  <div aria-hidden="true" className="absolute right-6 top-10 h-[520px] w-[400px] rounded-t-[999px] rounded-b-[2rem] bg-[#F3E3C6]"/>
+                  <Arch src={heroChildImg} alt="" className="absolute right-0 top-0 h-[520px] w-[400px] shadow-[0_30px_60px_-30px_rgba(10,26,58,0.45)]" imgClassName="" style={{ objectPosition: "72% top" }}/>
+                  <Squiggle className="absolute -right-4 top-6 h-24 w-40 rotate-12" color="#0066cc" width={160} height={90} d="M6 70 C 30 10, 70 10, 80 45 S 130 90, 154 20" delay={1}/>
+                  <Squiggle className="absolute left-8 top-16 h-16 w-28 -rotate-6" color="#f97316" width={120} height={60} d="M4 40 C 20 8, 40 8, 52 30 S 90 56, 116 14" delay={1.3}/>
+                  <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.9, ease: EASE, delay: 0.55 }} className="absolute bottom-0 left-0 w-[78%]">
+                    <VideoCard src={heroGobrainVideo} poster={heroPoster} className="!rounded-[2rem] ring-8 ring-[#FBF7EF] shadow-[0_30px_60px_-25px_rgba(10,26,58,0.55)]" label={cmsText("pages/HomePage.tsx", "5d893edf68da31", "Zobacz jak działa GoBrain")} duration="2 min"/>
+                  </motion.div>
+                  
                 </div>
               </motion.div>
             </div>
+          </div>
+        </section>
 
-            {/* Liczby */}
-            <motion.dl initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="mt-12 md:mt-16 grid grid-cols-2 md:grid-cols-4 overflow-hidden rounded-3xl bg-white/[0.06] ring-1 ring-white/10 backdrop-blur">
+        {/* Pas liczb – granatowa wstęga z falami (jak w Mightier) */}
+        <Wave from={CREAM} to={NAVY}/>
+        <section className="relative bg-[#0a1a3a] mix-dark text-white">
+          <div className="container mx-auto px-4 max-w-6xl py-10 md:py-14">
+            <motion.dl initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-2 md:grid-cols-4 gap-y-8 text-center">
               {[
             { target: 5000, suffix: "+", label: "Dzieci skorzystało" },
             { target: 98, suffix: "%", label: "Zadowolonych rodziców" },
             { target: 750, suffix: "+", label: "Zdań treningowych" },
             { target: 4, suffix: "", label: "Poziomy trudności" },
-        ].map((stat, i) => (<motion.div key={i} variants={fadeInUp} className={`flex flex-col gap-1 px-5 py-6 md:px-8 md:py-7 ${i % 2 ? "border-l border-white/10" : ""} ${i > 1 ? "border-t border-white/10 md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""}`}>
-                  <dd className="order-1 text-3xl md:text-5xl font-black tracking-tight">
+        ].map((stat, i) => (<motion.div key={i} variants={fadeInUp} className="flex flex-col items-center gap-1 px-3">
+                  <dd className="order-1 mix-display text-5xl md:text-6xl text-orange-300">
                     <CountUp to={stat.target} suffix={stat.suffix}/>
                   </dd>
-                  <dt className="order-2 text-white/60 text-sm font-medium">{stat.label}</dt>
+                  <dt className="order-2 text-white/70 text-sm font-medium">{stat.label}</dt>
                 </motion.div>))}
             </motion.dl>
           </div>
         </section>
+        <Wave from={NAVY} to={CREAM} flip/>
 
         {/* SECTION - For whom? */}
-        <section className="py-24 md:py-32 bg-white">
+        <section className="py-20 md:py-28 bg-[#FBF7EF]">
           <div className="container mx-auto px-4 max-w-6xl">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
@@ -166,7 +172,7 @@ export default function HomePage() {
                     <span>{cmsText("pages/HomePage.tsx", "80f0c6f551977e", "Dla kogo?")}</span>
                   </div>
                   <h2 className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-4">{cmsText("pages/HomePage.tsx", "af8b21e36de64d", "Dla kogo jest program ITS GoBrain?")}</h2>
-                  <p className="text-xl text-muted-foreground">{cmsText("pages/HomePage.tsx", "4e995d802e3cea", "Program dla dzieci od pi\u0105tego roku \u017Cycia")}</p>
+                  <p className="mix-hand text-3xl text-[#0066cc]">{cmsText("pages/HomePage.tsx", "4e995d802e3cea", "Program dla dzieci od pi\u0105tego roku \u017Cycia")}</p>
                 </motion.div>
 
                 <ProblemCyclerComponent />
@@ -174,10 +180,10 @@ export default function HomePage() {
 
               {/* Prawa strona — zdjęcie */}
               <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="relative h-full min-h-[350px]">
-                <div className="rounded-[28px] overflow-hidden shadow-2xl h-full ring-1 ring-black/5">
+                <div className="rounded-t-[999px] rounded-b-[2rem] overflow-hidden h-full min-h-[460px] max-w-md mx-auto shadow-[0_30px_60px_-30px_rgba(10,26,58,0.45)]">
                   <img src={therapistChildImg} srcSet={withBase(withBase("/wp-content/themes/gobrain-faithful/dist/img/therapist-child-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/therapist-child-1280w.webp 1280w"))} sizes="(max-width: 1024px) 100vw, 50vw" alt="Terapeutka logopedka pracuje z dzieckiem z interaktywnym treningiem słuchowym GoBrain" className="w-full h-full object-cover" loading="lazy" decoding="async"/>
                 </div>
-                <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} className="absolute -bottom-6 left-4 md:-left-6 bg-white/90 backdrop-blur-xl rounded-2xl ring-1 ring-slate-200 shadow-xl p-4 flex items-center gap-3">
+                <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} className="absolute -bottom-6 left-4 md:-left-6 bg-white/90 backdrop-blur-xl rounded-2xl ring-1 ring-[#e9dfcc] shadow-xl p-4 flex items-center gap-3">
                   <div className="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center">
                     <Target className="w-6 h-6 text-green-600"/>
                   </div>
@@ -195,11 +201,12 @@ export default function HomePage() {
 
 
 
+        <Wave from={CREAM} to={SAND}/>
         {/* SECTION 8 - Pricing (Merged with Products) */}
-        <section className="py-24 md:py-32 bg-slate-50/80 bg-glow">
+        <section className="py-20 md:py-28 bg-[#F3ECDF]">
           <div className="container mx-auto px-4 max-w-6xl">
             {/* Header banner with girl image */}
-            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} className="relative overflow-hidden rounded-[32px] bg-white ring-1 ring-slate-200/80 shadow-lg mb-14 grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[320px]">
+            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} className="relative overflow-hidden rounded-[32px] bg-white ring-1 ring-[#e9dfcc] shadow-lg mb-14 grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[320px]">
               {/* Left side: Image of the girl */}
               <div className="lg:col-span-5 relative min-h-[240px] lg:min-h-auto">
                 <img src={childTabletImg} srcSet={withBase(withBase("/wp-content/themes/gobrain-faithful/dist/img/child-tablet-fun-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/child-tablet-fun-1280w.webp 1280w"))} sizes="(max-width: 1024px) 100vw, 35vw" alt="Dziecko ćwiczy interaktywny trening słuchowy ITS GoBrain na tablecie" className="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async"/>
@@ -228,7 +235,7 @@ export default function HomePage() {
             const isActive = pricingTab === tab.id;
             return (<button key={tab.id} type="button" aria-pressed={isActive} onClick={() => setPricingTab(tab.id as any)} className={`relative inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs md:text-sm font-semibold transition-colors duration-200 ${isActive
                     ? "text-primary-foreground"
-                    : "text-slate-600 hover:text-slate-900 bg-white ring-1 ring-slate-200/80 hover:ring-primary/40"}`}>
+                    : "text-slate-600 hover:text-slate-900 bg-white ring-1 ring-[#e9dfcc] hover:ring-primary/40"}`}>
                     {isActive && <motion.span layoutId="pricing-pill" className="absolute inset-0 rounded-full bg-primary shadow-md shadow-primary/25" transition={{ type: "spring", stiffness: 400, damping: 34 }}/>}
                     <Icon className={`relative w-4 h-4 ${isActive ? "text-primary-foreground" : "text-primary"}`}/>
                     <span className="relative">{tab.label}</span>
@@ -296,7 +303,7 @@ export default function HomePage() {
                       </div>
                     </div>
 
-                    <motion.div variants={fadeInUp} className="group lift bg-white rounded-[28px] ring-1 ring-slate-200 shadow-md relative flex flex-col overflow-hidden h-full">
+                    <motion.div variants={fadeInUp} className="group lift bg-white rounded-[28px] ring-1 ring-[#e9dfcc] shadow-md relative flex flex-col overflow-hidden h-full">
                       <div className="absolute top-3 left-3 z-10 bg-gradient-to-r from-teal-600 to-emerald-600 text-white text-[10px] font-bold uppercase tracking-wider py-1 px-3 rounded-full whitespace-nowrap shadow-md">{cmsText("pages/HomePage.tsx", "16a326927ec2a9", "Grupowe")}</div>
                       <div className="aspect-[16/10] w-full overflow-hidden relative">
                         <img src={productSchoolImg} alt="ITS GoBrain Pre & School" className="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105" loading="lazy"/>
@@ -340,7 +347,7 @@ export default function HomePage() {
 
                 <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
                   {/* Card 1: Platforma Terapeuty */}
-                  <motion.div variants={fadeInUp} className="group lift bg-white rounded-[28px] ring-1 ring-slate-200 shadow-md relative flex flex-col overflow-hidden">
+                  <motion.div variants={fadeInUp} className="group lift bg-white rounded-[28px] ring-1 ring-[#e9dfcc] shadow-md relative flex flex-col overflow-hidden">
                     <div className="absolute top-3 left-3 z-10 bg-purple-600 text-white text-[10px] font-bold uppercase tracking-wider py-1 px-3 rounded-full whitespace-nowrap shadow-md">{cmsText("pages/HomePage.tsx", "26f12dc1bc7730", "Narz\u0119dzia")}</div>
                     <div className="aspect-[16/10] w-full overflow-hidden relative">
                       <img src={productTerapeutaImg} alt="Platforma Terapeuty" className="w-full h-full object-cover object-[center_10%] transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105" loading="lazy"/>
@@ -368,7 +375,7 @@ export default function HomePage() {
                   </motion.div>
 
                   {/* Card 2: Szkolenia */}
-                  <motion.div variants={fadeInUp} className="group lift bg-white rounded-[28px] ring-1 ring-slate-200 shadow-md relative flex flex-col overflow-hidden">
+                  <motion.div variants={fadeInUp} className="group lift bg-white rounded-[28px] ring-1 ring-[#e9dfcc] shadow-md relative flex flex-col overflow-hidden">
                     <div className="absolute top-3 left-3 z-10 bg-teal-600 text-white text-[10px] font-bold uppercase tracking-wider py-1 px-3 rounded-full whitespace-nowrap shadow-md">{cmsText("pages/HomePage.tsx", "03e273cc86a2d0", "Kursy")}</div>
                     <div className="aspect-[16/10] w-full overflow-hidden relative">
                       <img src={szkoleniaHeaderImg} alt="Szkolenia" className="w-full h-full object-cover object-[center_10%] transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105" loading="lazy"/>
@@ -396,7 +403,7 @@ export default function HomePage() {
                   </motion.div>
 
                   {/* Card 3: Karta Mowy */}
-                  <motion.div variants={fadeInUp} className="group lift bg-white rounded-[28px] ring-1 ring-slate-200 shadow-md relative flex flex-col overflow-hidden">
+                  <motion.div variants={fadeInUp} className="group lift bg-white rounded-[28px] ring-1 ring-[#e9dfcc] shadow-md relative flex flex-col overflow-hidden">
                     <div className="absolute top-3 left-3 z-10 bg-green-500 text-white text-[10px] font-bold uppercase tracking-wider py-1 px-3 rounded-full whitespace-nowrap shadow-md">{cmsText("pages/HomePage.tsx", "b286a650f6e8d7", "Nowo\u015B\u0107")}</div>
                     <div className="aspect-[16/10] w-full overflow-hidden relative">
                       <img src={therapistChildImg} alt="Karta Mowy" className="w-full h-full object-cover object-[center_15%] transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105" loading="lazy"/>
@@ -435,8 +442,9 @@ export default function HomePage() {
           </div>
         </section>
 
+        <Wave from={SAND} to={CREAM} flip/>
         {/* CO NAS WYRÓZNIA */}
-        <section className="py-24 md:py-32 bg-white">
+        <section className="py-20 md:py-28 bg-[#FBF7EF]">
           <div className="container mx-auto px-4 max-w-6xl">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center mb-16 md:mb-20">
               <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="lg:col-span-5">
@@ -452,7 +460,7 @@ export default function HomePage() {
 
             <motion.ol initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-60px" }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
               {/* 1: Bez frustracji */}
-              <motion.li variants={fadeInUp} className="relative border-t border-slate-200 pt-6">
+              <motion.li variants={fadeInUp} className="relative border-t border-[#0a1a3a]/15 pt-6">
                 <div className="flex items-baseline justify-between mb-4">
                   <span className="text-xs font-bold tracking-[0.14em] text-slate-400">01</span>
                   <span className="text-4xl font-black text-primary tracking-tight">{cmsText("pages/HomePage.tsx", "7fb1301379d11a", "100%")}</span>
@@ -462,7 +470,7 @@ export default function HomePage() {
               </motion.li>
 
               {/* 2: Skuteczny tam, gdzie inne zawodzą */}
-              <motion.li variants={fadeInUp} className="relative border-t border-slate-200 pt-6">
+              <motion.li variants={fadeInUp} className="relative border-t border-[#0a1a3a]/15 pt-6">
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-xs font-bold tracking-[0.14em] text-slate-400">02</span>
                   <span className="inline-flex items-center gap-2 rounded-full bg-primary/[0.07] px-3 py-1 text-xs font-semibold text-primary"><span className="h-1.5 w-1.5 rounded-full bg-primary"/>{cmsText("pages/HomePage.tsx", "6f3a6654172339", "Motywacja")} · {cmsText("pages/HomePage.tsx", "27a7a54d7d72d4", "92% skupienia")}</span>
@@ -472,7 +480,7 @@ export default function HomePage() {
               </motion.li>
 
               {/* 3: Unikalne podejście */}
-              <motion.li variants={fadeInUp} className="relative border-t border-slate-200 pt-6">
+              <motion.li variants={fadeInUp} className="relative border-t border-[#0a1a3a]/15 pt-6">
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-xs font-bold tracking-[0.14em] text-slate-400">03</span>
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/[0.07] text-primary"><Shield className="h-5 w-5" strokeWidth={1.75}/></span>
@@ -482,7 +490,7 @@ export default function HomePage() {
               </motion.li>
 
               {/* 4: Trening jak gra */}
-              <motion.li variants={fadeInUp} className="relative border-t border-slate-200 pt-6 md:col-span-2 lg:col-span-3">
+              <motion.li variants={fadeInUp} className="relative border-t border-[#0a1a3a]/15 pt-6 md:col-span-2 lg:col-span-3">
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
                   <div className="lg:col-span-5">
                     <div className="flex items-center justify-between mb-4">
@@ -492,7 +500,7 @@ export default function HomePage() {
                     <h3 className="text-xl font-bold text-foreground mb-2">{cmsText("pages/HomePage.tsx", "5d33d364df820a", "Trening jak gra")}</h3>
                     <p className="text-[15px] text-muted-foreground leading-relaxed">{cmsText("pages/HomePage.tsx", "28569a2f6cf091", "Grafika i angażująca forma zabawy same przyciągają uwagę. Dziecko chętnie ćwiczy samodzielnie bez namawiania.")}</p>
                   </div>
-                  <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-3xl bg-slate-50 p-3 ring-1 ring-slate-200/70">
+                  <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-3xl bg-[#F3ECDF] p-3 ring-1 ring-[#e9dfcc]">
                     <div className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm">
                       <div className="size-9 shrink-0 rounded-xl bg-green-100 flex items-center justify-center text-green-600 font-bold text-sm">{cmsText("pages/HomePage.tsx", "31780ce8d4dc50", "✓")}</div>
                       <div>
@@ -521,8 +529,9 @@ export default function HomePage() {
           </div>
         </section>
 
+        <Wave from={CREAM} to={SAND}/>
         {/* SECTION - Screenshots Gallery */}
-        <section className="py-24 md:py-32 bg-slate-50/80 overflow-hidden">
+        <section className="py-20 md:py-28 bg-[#F3ECDF] overflow-hidden">
           <div className="container mx-auto px-4">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-12">
               <div className="eyebrow">
@@ -594,8 +603,9 @@ export default function HomePage() {
           </div>
         </section>
 
+        <Wave from={SAND} to={CREAM} flip/>
         {/* SECTION 5 - Effects */}
-        <section className="py-24 md:py-32 bg-white overflow-hidden">
+        <section className="py-20 md:py-28 bg-[#FBF7EF] overflow-hidden">
           <div className="container mx-auto px-4">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-16">
               <div className="eyebrow !text-emerald-600">
@@ -603,7 +613,7 @@ export default function HomePage() {
                 <span>{cmsText("pages/HomePage.tsx", "90d759881779f1", "Efekty terapii")}</span>
               </div>
               <h2 className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-4">{cmsText("pages/HomePage.tsx", "e4018f75cce686", "Co zyskuje Twoje dziecko?")}</h2>
-              <p className="text-xl text-muted-foreground">{cmsText("pages/HomePage.tsx", "cfc26a8eaa4fd6", "Potwierdzone naukowo rezultaty regularnych trening\u00F3w")}</p>
+              <p className="mix-hand text-3xl text-[#0066cc]">{cmsText("pages/HomePage.tsx", "cfc26a8eaa4fd6", "Potwierdzone naukowo rezultaty regularnych trening\u00F3w")}</p>
             </motion.div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -626,10 +636,10 @@ export default function HomePage() {
 
               {/* Classroom photo */}
               <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="relative">
-                <div className="rounded-[28px] overflow-hidden shadow-2xl ring-1 ring-black/5">
-                  <img src={childrenClassroomImg} srcSet={withBase(withBase("/wp-content/themes/gobrain-faithful/dist/img/children-classroom-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/children-classroom-1280w.webp 1280w"))} sizes="(max-width: 1024px) 100vw, 50vw" alt="Dzieci uczą się z interaktywnym treningiem słuchowym GoBrain w klasie" className="w-full object-cover" loading="lazy" decoding="async"/>
+                <div className="rounded-t-[999px] rounded-b-[2rem] overflow-hidden max-w-md mx-auto aspect-[4/5] shadow-[0_30px_60px_-30px_rgba(10,26,58,0.45)]">
+                  <img src={childrenClassroomImg} srcSet={withBase(withBase("/wp-content/themes/gobrain-faithful/dist/img/children-classroom-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/children-classroom-1280w.webp 1280w"))} sizes="(max-width: 1024px) 100vw, 50vw" alt="Dzieci uczą się z interaktywnym treningiem słuchowym GoBrain w klasie" className="w-full h-full object-cover" loading="lazy" decoding="async"/>
                 </div>
-                <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }} className="absolute -top-5 left-4 md:-left-5 bg-white/90 backdrop-blur-xl rounded-2xl ring-1 ring-slate-200 shadow-xl p-4 flex items-center gap-3">
+                <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }} className="absolute -top-5 left-4 md:-left-5 bg-white/90 backdrop-blur-xl rounded-2xl ring-1 ring-[#e9dfcc] shadow-xl p-4 flex items-center gap-3">
                   <span className="text-3xl">{cmsText("pages/HomePage.tsx", "6f80d72ab33a5c", "\uD83C\uDFC6")}</span>
                   <div>
                     <p className="text-xs text-muted-foreground">{cmsText("pages/HomePage.tsx", "f97379edaeaf70", "Ocena szk\u00F3\u0142")}</p>
@@ -641,8 +651,9 @@ export default function HomePage() {
           </div>
         </section>
 
+        <Wave from={CREAM} to={SAND}/>
         {/* SECTION 5b - Charts & Data */}
-        <section className="py-24 md:py-32 bg-slate-50/80 bg-glow">
+        <section className="py-20 md:py-28 bg-[#F3ECDF]">
           <div className="container mx-auto px-4 max-w-6xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-16">
               <div className="eyebrow">
@@ -727,7 +738,7 @@ export default function HomePage() {
             },
         ].map((item, i) => (<motion.div key={i} variants={fadeInUp} whileHover={{ x: 4 }} className="relative mb-5 last:mb-0">
                         <div className={`absolute -left-5 top-3 w-4 h-4 rounded-full ${item.dot} border-2 border-background shadow-md`}/>
-                        <div className="bg-white ring-1 ring-slate-200/80 rounded-2xl p-4 shadow-sm hover:shadow-md transition-all">
+                        <div className="bg-white ring-1 ring-[#e9dfcc] rounded-2xl p-4 shadow-sm hover:shadow-md transition-all">
                           <div className="flex items-center gap-2 mb-1">
                             <span className={`text-xs font-black px-2 py-0.5 rounded-full text-white ${item.badge}`}>{item.week}</span>
                             <span className="font-bold text-foreground text-sm">{item.title}</span>
@@ -743,11 +754,13 @@ export default function HomePage() {
           </div>
         </section>
 
+        <Wave from={SAND} to={CREAM} flip/>
         {/* SECTION 6 - Reviews Carousel */}
         <ReviewsCarousel />
 
+        <Wave from={CREAM} to={SAND}/>
         {/* SECTION 7 - Founder — skrócona wersja: podstawowe informacje i cytat */}
-        <section className="py-24 md:py-32 bg-slate-50/80 overflow-hidden">
+        <section className="py-20 md:py-28 bg-[#F3ECDF] overflow-hidden">
           <div className="container mx-auto px-4 max-w-5xl">
 
             {/* Header */}
@@ -765,7 +778,7 @@ export default function HomePage() {
               {/* Lewa kolumna: Zdjęcie + podstawowe informacje */}
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="lg:col-span-5 flex flex-col items-center text-center gap-5">
                 <div className="relative">
-                  <div className="w-56 h-56 md:w-64 md:h-64 rounded-[40%] overflow-hidden shadow-2xl ring-8 ring-white">
+                  <div className="w-56 h-72 md:w-64 md:h-80 rounded-t-[999px] rounded-b-[2rem] overflow-hidden shadow-2xl ring-8 ring-white">
                     <img src={anetaPakielaImg} alt="Aneta Pakieła – twórczyni metody GoBrain" className="w-full h-full object-cover" style={{ objectPosition: "50% 15%", transform: "scale(1.25)", transformOrigin: "50% 15%" }} loading="lazy" decoding="async"/>
                   </div>
                   <motion.div animate={{ y: [0, -6, 0] }} transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }} className="absolute -bottom-3 -right-2 bg-primary text-primary-foreground rounded-2xl px-3.5 py-1.5 shadow-lg">
@@ -803,7 +816,7 @@ export default function HomePage() {
 
               {/* Prawa kolumna: Cytat */}
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="lg:col-span-7">
-                <div className="bg-white ring-1 ring-slate-200/80 shadow-xl rounded-[32px] p-8 md:p-10 relative">
+                <div className="bg-white ring-1 ring-[#e9dfcc] shadow-xl rounded-[32px] p-8 md:p-10 relative">
                   <Quote className="w-10 h-10 text-primary/25 mb-4"/>
                   <blockquote className="text-lg md:text-xl text-foreground leading-relaxed font-medium mb-6 space-y-4 tracking-tight">
                     <p>{cmsText("pages/HomePage.tsx", "99e50b42878076", "\u201EGoBrain to efekt ponad 20 lat praktyki klinicznej \u2014 metoda \u0142\u0105cz\u0105ca wiedz\u0119 neurologopedyczn\u0105 z nowoczesnymi technologiami. To nie tylko trening s\u0142uchowy, lecz kompleksowe narz\u0119dzie wspieraj\u0105ce prac\u0119 terapeuty i rozw\u00F3j dziecka w domu, szkole i gabinecie.\u201D")}</p>
@@ -822,8 +835,9 @@ export default function HomePage() {
           </div>
         </section>
 
+        <Wave from={SAND} to={CREAM} flip/>
         {/* SECTION 7b - Prof. Gałkowski video */}
-        <section className="py-24 md:py-32 bg-white">
+        <section className="py-20 md:py-28 bg-[#FBF7EF]">
           <div className="container mx-auto px-4 max-w-6xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="mb-10 text-center">
               <div className="eyebrow">
@@ -858,8 +872,9 @@ export default function HomePage() {
           </div>
         </section>
 
+        <Wave from={CREAM} to={NAVY}/>
         {/* VIDEO SECTION - FILM Z HERO (DRUGIE WYSTĄPIENIE NA STRONIE) */}
-        <section className="py-24 md:py-32 bg-navy text-white relative overflow-hidden">
+        <section className="py-20 md:py-28 bg-[#0a1a3a] mix-dark text-white relative overflow-hidden">
           <div className="container mx-auto px-4 max-w-5xl relative">
             <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }} className="text-center mb-10">
               <p className="eyebrow eyebrow-light">{cmsText("pages/HomePage.tsx", "a3ad7189e297e5", "Film")}</p>
@@ -873,14 +888,15 @@ export default function HomePage() {
         </section>
 
 
+        <Wave from={NAVY} to={SAND} flip/>
         {/* SECTION 10 - Therapist Map */}
-        <section className="py-24 md:py-32 bg-slate-50/80 bg-glow">
+        <section className="py-20 md:py-28 bg-[#F3ECDF]">
           <div className="container mx-auto px-4 max-w-5xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-12">
               <h2 className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-4">{cmsText("pages/HomePage.tsx", "7c97141ab4c0d9", "Rozwijamy potencja\u0142 dzieci w ca\u0142ej Polsce")}</h2>
               <p className="text-lg text-muted-foreground">{cmsText("pages/HomePage.tsx", "ce88198ae8a871", "Nasza sie\u0107 Provider\u00F3w GoBrain obejmuje specjalist\u00F3w w ca\u0142ej Polsce.")}</p>
             </motion.div>
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="rounded-[28px] overflow-hidden ring-1 ring-slate-200 shadow-xl mb-8 bg-white p-1.5" style={{ height: 412 }}>
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="rounded-[28px] overflow-hidden ring-1 ring-[#e9dfcc] shadow-xl mb-8 bg-white p-1.5" style={{ height: 412 }}>
               <iframe title="Mapa terapeutów GoBrain" src="https://www.google.com/maps/d/embed?mid=1vzg81TvhC_-i_qYRo5o-VZ05K6dSfcy-" width="100%" height="400" style={{ border: 0, display: "block" }} loading="lazy" referrerPolicy="no-referrer-when-downgrade"/>
             </motion.div>
             <div className="text-center">

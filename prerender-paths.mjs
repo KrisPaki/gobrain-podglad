@@ -6,5 +6,5 @@ export const appPaths = [
   "/sklep", "/pegobrain", "/kartamowy", "/darmowe-webinary", "/polityka-prywatnosci", "/regulamin", "/regulamin-aplikacji",
   ...BLOG_IDS.map((id) => `/archiwa/${id}`),
   ...PROGRAMS.map((p) => `/${p}`),
-  ...(process.env.VITE_SHOW_DECISIONS === "1" ? ["/propozycja-z-listy", "/propozycja-mix", "/do-decyzji"] : []),
+  ...(process.env.VITE_SHOW_DECISIONS === "1" ? ["/propozycja-z-listy", "/do-decyzji"] : []),
 ];
