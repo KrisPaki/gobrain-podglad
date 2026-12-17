@@ -369,3 +369,20 @@ details > summary { transition: color .2s; }
   .lift:hover { transform: none; }
 }
 .grain { position: relative; isolation: isolate; }
+
+/* ===== Wariant „mix” (/propozycja-mix): Mightier × Little Otter × GoBrain ===== */
+.mix { background: #FBF7EF; color: #0a1a3a; }
+.mix-display,
+.mix h1,
+.mix h2 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  line-height: 1.04;
+}
+.mix h2 { font-size: clamp(2.3rem, 4.4vw, 3.6rem); color: #0a1a3a; }
+.mix .mix-dark h2 { color: #fff; }
+.mix-hand { font-family: "Caveat", "Segoe Print", cursive; font-weight: 600; letter-spacing: 0; }
+.mix section.bg-white { background: #FBF7EF; }
+.mix .eyebrow:not(.eyebrow-light) { color: #0a1a3a; opacity: 0.75; }
+.mix .eyebrow::before { background: #f97316; }
