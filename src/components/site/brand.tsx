@@ -4,7 +4,7 @@
 // W eksporcie do WordPressa (znaczniki __GB_) tekst zostaje bez zmian.
 import { Fragment, type ReactNode } from "react";
 
-export const BRAND_RE = /(ITS GoBrain(?: Pro & School| Pro| School| Preschool)?|GoBrain|Interaktywny Trening(?: Słuchowy)?|\bITS\b)/g;
+export const BRAND_RE = /(ITS GoBrain(?: Pro & School| Pro| School| Preschool)?|GoBrain|[Ii]nteraktywn[a-ząćęłńóśźż]* [Tt]rening[a-ząćęłńóśźż]*(?: [Ss]łuchow[a-ząćęłńóśźż]*)?|\bITS\b)/g;
 
 export function gb(text: ReactNode): ReactNode {
   if (typeof text !== "string" || text.includes("__GB_")) return text;

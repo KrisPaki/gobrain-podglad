@@ -161,9 +161,9 @@ export default function ParentHomePage() {
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/0" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black/50 to-transparent" />
         <Wrap className="relative w-full pb-16 md:pb-24">
-          <Label n="" light>Interaktywny trening słuchowy dla dzieci</Label>
+          <Label n="" light><span className="gb-word">Interaktywny trening słuchowy</span> dla dzieci</Label>
           <Display as="h1" light className="mt-6 max-w-[16ch] text-[3.1rem] md:text-[5.6rem]">Pomóż dziecku lepiej słuchać, koncentrować się i zapamiętywać polecenia.</Display>
-          <P light className="mt-7"><span className="gb-word">GoBrain</span> to interaktywny trening słuchowy dla dzieci od 5. roku życia. Ćwiczy funkcje słuchowe ważne dla koncentracji, pamięci, rozumienia poleceń i uczenia się, a system dopasowuje poziom zadań do odpowiedzi dziecka.</P>
+          <P light className="mt-7"><span className="gb-word">GoBrain</span> to <span className="gb-word">interaktywny trening słuchowy</span> dla dzieci od 5. roku życia. Ćwiczy funkcje słuchowe ważne dla koncentracji, pamięci, rozumienia poleceń i uczenia się, a system dopasowuje poziom zadań do odpowiedzi dziecka.</P>
           <div className="mt-10 flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-10">
             <Cta href="#czy-rozpoznajesz">Sprawdź, czy <span className="gb-word">GoBrain</span> jest dla mojego dziecka</Cta>
             <Quiet href="#trening" light>Zobacz, jak wygląda trening</Quiet>

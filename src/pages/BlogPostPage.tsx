@@ -61,7 +61,7 @@ function formatInline(text: string): string {
         .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-foreground">$1</strong>')
         .replace(/\*(.+?)\*/g, '<em>$1</em>')
         .replace(/_(.+?)_/g, '<em>$1</em>')
-        .replace(/(ITS GoBrain(?: Pro & School| Pro| School| Preschool)?|GoBrain|Interaktywny Trening(?: Słuchowy)?|\bITS\b)/g, '<span class="gb-word">$1</span>');
+        .replace(/(ITS GoBrain(?: Pro & School| Pro| School| Preschool)?|GoBrain|[Ii]nteraktywn[a-ząćęłńóśźż]* [Tt]rening[a-ząćęłńóśźż]*(?: [Ss]łuchow[a-ząćęłńóśźż]*)?|\bITS\b)/g, '<span class="gb-word">$1</span>');
 }
 export default function BlogPostPage() {
     const { slug: routeSlug } = useParams<{ slug: string }>(); const slug = cmsBlogSlug(routeSlug);

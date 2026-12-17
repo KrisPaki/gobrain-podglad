@@ -217,7 +217,7 @@ export default function SklepPage() {
               <ShoppingCart className="w-4 h-4"/>{gb(cmsText("pages/SklepPage.tsx", "5defc1e55145ab", "Sklep GoBrain"))}</motion.div>
             <motion.h1 variants={fadeInUp} className="text-4xl md:text-5xl font-extrabold text-foreground mb-4 tracking-tight">{gb(cmsText("pages/SklepPage.tsx", "37c51acb68bff4", "Wybierz program"))}{" "}<br className="hidden md:block"/>{gb(cmsText("pages/SklepPage.tsx", "43a7e6f45d3246", "dopasowany do potrzeb"))}</motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
-              {'Interaktywny trening słuchowy dla dzieci od piątego roku życia. Bezpieczna płatność, natychmiastowy dostęp, faktura VAT.'}
+              {gb('Interaktywny trening słuchowy dla dzieci od piątego roku życia. Bezpieczna płatność, natychmiastowy dostęp, faktura VAT.')}
             </motion.p>
 
             <motion.div variants={fadeInUp} className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">
