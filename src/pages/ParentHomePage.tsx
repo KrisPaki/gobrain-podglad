@@ -1,22 +1,18 @@
 // Nowa strona główna – ścieżka rodzica. Teksty i kolejność sekcji: lista poprawek Anety Pakieły (punkty 1–23).
 import { Helmet } from "react-helmet-async";
 import { SEO } from "@/components/SEO";
-import { Section, Eyebrow, H2, Lead, BuyButton, GhostButton, TextLink, Card, DecisionNote, ProposalNote, FaqList } from "@/components/site/kit";
+import { BuyButton, TextLink, DecisionNote, ProposalNote } from "@/components/site/kit";
+import type { ReactNode } from "react";
 import { AUTOMATER_PRODUCTS } from "@/config/automater";
 import { formatPrice, priceOf } from "@/config/prices";
 import { asset } from "@/lib/asset";
 import { allReviews } from "@/components/ReviewsCarousel";
 import heroImg from "@/assets/hero-child-headphones.webp";
+import parentImg from "@/assets/parent-child-home.webp";
+import tabletImg from "@/assets/child-tablet-fun.webp";
 import anetaImg from "@/assets/aneta-pakiela-new.webp";
 import trainingVideo from "@/assets/hero-gobrain.mp4";
-import { Ear, Brain, AudioLines, ListChecks, BookOpen, ArrowRight, ArrowDown, Check, Headphones, CalendarDays, Repeat, Timer, Baby } from "lucide-react";
-
-const PARAMS = [
-  { icon: Baby, label: "Wiek", value: "od 5. roku życia" },
-  { icon: CalendarDays, label: "Częstotliwość", value: "dobierana indywidualnie; rekomendowane minimum 3 treningi tygodniowo" },
-  { icon: Repeat, label: "Liczba sesji", value: "12–32" },
-  { icon: Timer, label: "Czas sesji", value: "dopasowywany indywidualnie" },
-];
+import { Ear, Brain, AudioLines, ListChecks, BookOpen, ArrowRight, ArrowDown, Check, Play, Plus, Quote } from "lucide-react";
 
 const PROBLEMS = [
   "często trzeba kilka razy powtarzać polecenia",
@@ -82,6 +78,42 @@ const FAQ: { q: string; a: string; schema?: boolean }[] = [
 // Punkt 12 – trzy rodzaje opinii. Które to opinie i czy są prawdziwe: pytanie 7.
 const REVIEW_PICKS = ["Anna B.", "Monika G.", "Natalia P."];
 
+
+/* ── Wygląd: jeden spokojny system ──────────────────────────────
+   Tło: kremowe / białe / granatowe pasy na zmianę. Akcent: niebieski marki.
+   Pomarańczowy wyłącznie dla przycisków zakupu. Nagłówki duże, tekst max ~65 znaków w linii. */
+const NAVY = "bg-[#0E2340]";
+const CREAM = "bg-[#FBF7F1]";
+
+function Band({ id, tone = "white", children, className = "" }: { id?: string; tone?: "white" | "cream" | "navy"; children: ReactNode; className?: string }) {
+  const bg = tone === "cream" ? CREAM : tone === "navy" ? `${NAVY} text-white` : "bg-white";
+  return (
+    <section id={id} className={`scroll-mt-20 py-20 md:py-28 ${bg} ${className}`}>
+      <div className="mx-auto max-w-6xl px-5">{children}</div>
+    </section>
+  );
+}
+function Kicker({ children, light = false }: { children: ReactNode; light?: boolean }) {
+  return <p className={`mb-4 text-xs font-bold uppercase tracking-[0.18em] ${light ? "text-sky-300" : "text-primary"}`}>{children}</p>;
+}
+function Title({ children, light = false, center = false }: { children: ReactNode; light?: boolean; center?: boolean }) {
+  return <h2 className={`text-[2rem] leading-[1.1] md:text-5xl font-extrabold tracking-tight ${light ? "text-white" : "text-[#0E2340]"} ${center ? "text-center mx-auto max-w-3xl" : "max-w-3xl"}`}>{children}</h2>;
+}
+function Text({ children, light = false, className = "" }: { children: ReactNode; light?: boolean; className?: string }) {
+  return <p className={`mt-5 max-w-[62ch] text-lg leading-relaxed ${light ? "text-white/75" : "text-slate-600"} ${className}`}>{children}</p>;
+}
+function Img({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+  return <img src={src} alt={alt} loading="lazy" decoding="async" className={`w-full object-cover ${className}`} />;
+}
+
+const AREA_TINTS = ["bg-sky-50 text-sky-700", "bg-violet-50 text-violet-700", "bg-emerald-50 text-emerald-700", "bg-amber-50 text-amber-700", "bg-rose-50 text-rose-700"];
+const STATS = [
+  { big: "5+", small: "lat", label: "Wiek", note: "od 5. roku życia" },
+  { big: "12–32", small: "sesje", label: "Cały trening", note: "liczba zależy od przebiegu" },
+  { big: "3×", small: "w tygodniu", label: "Rekomendowane minimum", note: "częstotliwość dobierana indywidualnie" },
+  { big: "", small: "", label: "Czas sesji", note: "dopasowywany indywidualnie" },
+];
+
 export default function ParentHomePage() {
   const reviews = REVIEW_PICKS.map((n) => allReviews.find((r) => r.name === n)).filter(Boolean) as typeof allReviews;
   const faqSchema = {
@@ -99,7 +131,7 @@ export default function ParentHomePage() {
   };
 
   return (
-    <>
+    <div className="text-[#0E2340]">
       <SEO
         title="Interaktywny trening słuchowy dla dzieci – GoBrain"
         description="Trening słuchowy dla dzieci od 5. roku życia. Ćwiczy uwagę i pamięć słuchową, rozumienie poleceń i funkcje ważne w nauce. Poziom zadań dopasowuje się do odpowiedzi dziecka."
@@ -110,240 +142,291 @@ export default function ParentHomePage() {
         <script type="application/ld+json">{JSON.stringify(productSchema)}</script>
       </Helmet>
 
-      {/* 1. HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-sky-50 to-white pt-28 pb-16 md:pt-36 md:pb-24">
-        <div className="container mx-auto px-4 max-w-6xl grid lg:grid-cols-2 gap-10 items-center">
+      {/* 1. HERO – problem, obietnica, jeden główny przycisk */}
+      <section className={`${CREAM} relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28`}>
+        <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-sky-200/40 blur-3xl" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.1] text-slate-900">Pomóż dziecku lepiej słuchać, koncentrować się i zapamiętywać polecenia.</h1>
-            <p className="mt-6 text-lg leading-relaxed text-slate-600">GoBrain to interaktywny trening słuchowy dla dzieci od 5. roku życia. Ćwiczy funkcje słuchowe ważne dla koncentracji, pamięci, rozumienia poleceń i uczenia się, a system dopasowuje poziom zadań do odpowiedzi dziecka.</p>
-            <ul className="mt-6 space-y-2 text-slate-800 font-medium">
-              {["Musisz kilka razy powtarzać polecenie?", "Dziecko łatwo się rozprasza?", "Zapomina, co przed chwilą usłyszało?"].map((q) => (
-                <li key={q} className="flex gap-3"><span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-orange-500" aria-hidden="true" />{q}</li>
-              ))}
-            </ul>
-            <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              <BuyButton href="#czy-rozpoznajesz">Sprawdź, czy GoBrain jest dla mojego dziecka</BuyButton>
-              <GhostButton href="#trening">Zobacz, jak wygląda trening</GhostButton>
+            <p className="mb-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-primary shadow-sm ring-1 ring-sky-100">Interaktywny trening słuchowy dla dzieci</p>
+            <h1 className="text-[2.4rem] leading-[1.05] md:text-6xl font-extrabold tracking-tight">Pomóż dziecku lepiej słuchać, koncentrować się i zapamiętywać polecenia.</h1>
+            <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-slate-600">GoBrain to interaktywny trening słuchowy dla dzieci od 5. roku życia. Ćwiczy funkcje słuchowe ważne dla koncentracji, pamięci, rozumienia poleceń i uczenia się, a system dopasowuje poziom zadań do odpowiedzi dziecka.</p>
+            <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+              <BuyButton href="#czy-rozpoznajesz" className="min-h-14 px-8 text-lg">Sprawdź, czy GoBrain jest dla mojego dziecka</BuyButton>
+              <a href="#trening" className="inline-flex items-center gap-2 font-semibold text-[#0E2340] hover:text-primary"><span className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow ring-1 ring-slate-200"><Play className="h-4 w-4 ml-0.5" aria-hidden="true" /></span>Zobacz, jak wygląda trening</a>
             </div>
           </div>
           <div className="relative">
-            <img src={heroImg} srcSet={`${asset("img/hero-child-headphones-640w.webp")} 640w, ${asset("img/hero-child-headphones-1280w.webp")} 1280w`} sizes="(max-width: 1024px) 100vw, 50vw" alt="Dziecko w słuchawkach podczas treningu słuchowego GoBrain" width={1280} height={853} className="w-full rounded-3xl shadow-xl object-cover aspect-[4/3]" fetchPriority="high" />
+            <img src={heroImg} srcSet={`${asset("img/hero-child-headphones-640w.webp")} 640w, ${asset("img/hero-child-headphones-1280w.webp")} 1280w`} sizes="(max-width: 1024px) 100vw, 45vw" alt="Dziecko w słuchawkach podczas treningu słuchowego GoBrain" width={1280} height={1600} fetchPriority="high" className="aspect-[4/5] w-full rounded-[2rem] object-cover shadow-2xl" />
+            {/* Trzy sytuacje z domu jako „dymki” na zdjęciu */}
+            <ul className="absolute -left-4 bottom-6 space-y-2 md:-left-10">
+              {["Musisz kilka razy powtarzać polecenie?", "Dziecko łatwo się rozprasza?", "Zapomina, co przed chwilą usłyszało?"].map((q) => (
+                <li key={q} className="w-fit rounded-2xl rounded-bl-sm bg-white px-4 py-2.5 text-sm font-semibold shadow-lg ring-1 ring-slate-100">{q}</li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* 2. Czy rozpoznajesz */}
-      <Section id="czy-rozpoznajesz">
-        <H2>Czy rozpoznajesz te trudności u swojego dziecka?</H2>
-        <Lead>Nie zawsze problem polega na tym, że dziecko „nie słucha”. Czasem trudność dotyczy skupienia uwagi na informacji słuchowej, zapamiętania jej albo prawidłowego wykorzystania.</Lead>
-        <ul className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {PROBLEMS.map((p) => (
-            <li key={p} className="flex gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-              <Check className="h-5 w-5 shrink-0 text-primary mt-0.5" aria-hidden="true" />
-              <span className="text-slate-800">{p.charAt(0).toUpperCase() + p.slice(1)}</span>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      {/* 2. Czy rozpoznajesz – zdjęcie + spokojna lista zamiast siatki kafelków */}
+      <Band id="czy-rozpoznajesz">
+        <div className="grid items-center gap-14 lg:grid-cols-2">
+          <Img src={parentImg} alt="Rodzic rozmawia z dzieckiem w domu" className="aspect-[5/4] rounded-[2rem] order-2 lg:order-1" />
+          <div className="order-1 lg:order-2">
+            <Kicker>Krok 1 · Rozpoznanie</Kicker>
+            <Title>Czy rozpoznajesz te trudności u swojego dziecka?</Title>
+            <Text>Nie zawsze problem polega na tym, że dziecko „nie słucha”. Czasem trudność dotyczy skupienia uwagi na informacji słuchowej, zapamiętania jej albo prawidłowego wykorzystania.</Text>
+            <ul className="mt-8 divide-y divide-slate-100">
+              {PROBLEMS.map((p) => (
+                <li key={p} className="flex items-start gap-4 py-3.5">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sky-100"><Check className="h-4 w-4 text-primary" aria-hidden="true" /></span>
+                  <span className="text-[1.05rem] text-slate-800">{p.charAt(0).toUpperCase() + p.slice(1)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Band>
 
-      {/* 3. Co trenuje */}
-      <Section tone="soft" id="co-trenuje">
-        <H2>Co trenuje GoBrain?</H2>
-        <Lead>GoBrain poprzez interaktywne zadania angażuje funkcje słuchowe i poznawcze wykorzystywane każdego dnia podczas rozmowy, wykonywania poleceń i nauki.</Lead>
-        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {AREAS.map(({ icon: Icon, t, d }) => (
-            <Card key={t}>
-              <Icon className="h-8 w-8 text-primary" aria-hidden="true" />
-              <h3 className="mt-4 text-lg font-bold text-slate-900">{t}</h3>
-              <p className="mt-2 text-slate-600">{d}</p>
-            </Card>
+      {/* 3. Co trenuje – 5 obszarów, każdy w swoim kolorze */}
+      <Band tone="cream" id="co-trenuje">
+        <Kicker>Krok 2 · Co ćwiczymy</Kicker>
+        <Title>Co trenuje GoBrain?</Title>
+        <Text>GoBrain poprzez interaktywne zadania angażuje funkcje słuchowe i poznawcze wykorzystywane każdego dnia podczas rozmowy, wykonywania poleceń i nauki.</Text>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          {AREAS.map(({ icon: Icon, t, d }, i) => (
+            <div key={t} className="flex flex-col rounded-3xl bg-white p-6 shadow-sm ring-1 ring-black/5">
+              <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${AREA_TINTS[i]}`}><Icon className="h-6 w-6" aria-hidden="true" /></span>
+              <h3 className="mt-5 text-lg font-bold leading-snug">{t}</h3>
+              <p className="mt-2 text-[0.95rem] leading-relaxed text-slate-600">{d}</p>
+            </div>
           ))}
         </div>
-      </Section>
+      </Band>
 
-      {/* 4. Prawdziwy trening */}
-      <Section id="trening">
-        <H2>Zobacz, jak wygląda trening GoBrain</H2>
-        <div className="mt-8 rounded-3xl overflow-hidden bg-black shadow-xl aspect-video">
-          <video src={trainingVideo} controls preload="none" poster={asset("screenshots/game-screenshot-1.webp")} playsInline className="w-full h-full object-contain">
-            Twoja przeglądarka nie odtwarza wideo.
-          </video>
-        </div>
-        <div className="mt-10 grid md:grid-cols-3 gap-6">
-          {SCREENS.map((s) => (
-            <Card key={s.src} className="p-0 overflow-hidden">
-              <img src={asset(s.src)} alt={s.alt} width={640} height={360} loading="lazy" className="w-full aspect-video object-cover" />
-              <dl className="p-5 space-y-3 text-sm">
-                <div><dt className="font-bold text-slate-900">Co dziecko słyszy?</dt><dd className="text-slate-600">np. dźwięk, sekwencję dźwięków albo polecenie.</dd></div>
-                <div><dt className="font-bold text-slate-900">Co ma zrobić?</dt><dd className="text-slate-600">np. rozpoznać, zapamiętać, uporządkować albo wskazać prawidłową odpowiedź.</dd></div>
-                <div><dt className="font-bold text-slate-900">Co dzieje się po odpowiedzi?</dt><dd className="text-slate-600">Program analizuje reakcję i wykorzystuje ją przy dalszym doborze zadań.</dd></div>
-              </dl>
-            </Card>
-          ))}
+      {/* 4. Prawdziwy trening – film + ekrany, trzy pytania raz, nie przy każdym ekranie */}
+      <Band id="trening">
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+          <div>
+            <Kicker>Krok 3 · Trening</Kicker>
+            <Title>Zobacz, jak wygląda trening GoBrain</Title>
+            <ol className="mt-10 space-y-7">
+              {[
+                ["Co dziecko słyszy?", "np. dźwięk, sekwencję dźwięków albo polecenie."],
+                ["Co ma zrobić?", "np. rozpoznać, zapamiętać, uporządkować albo wskazać prawidłową odpowiedź."],
+                ["Co dzieje się po odpowiedzi?", "Program analizuje reakcję i wykorzystuje ją przy dalszym doborze zadań."],
+              ].map(([q, a], i) => (
+                <li key={q} className="flex gap-5">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0E2340] text-lg font-bold text-white">{i + 1}</span>
+                  <div><p className="text-lg font-bold">{q}</p><p className="mt-1 text-slate-600">{a}</p></div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <div className="aspect-video overflow-hidden rounded-[1.5rem] bg-black shadow-2xl">
+              <video src={trainingVideo} controls preload="none" poster={asset("screenshots/game-screenshot-1.webp")} playsInline className="h-full w-full object-contain">Twoja przeglądarka nie odtwarza wideo.</video>
+            </div>
+            <div className="mt-4 grid grid-cols-3 gap-4">
+              {SCREENS.map((s) => <Img key={s.src} src={asset(s.src)} alt={s.alt} className="aspect-video rounded-xl ring-1 ring-black/5" />)}
+            </div>
+          </div>
         </div>
         <DecisionNote id={10} />
-      </Section>
+      </Band>
 
-      {/* 5. Adaptacyjność + 6. Pierwsza sesja */}
-      <Section tone="soft" id="dopasowanie">
-        <H2>GoBrain dopasowuje trening do odpowiedzi dziecka</H2>
-        <div className="space-y-4 max-w-3xl text-lg leading-relaxed text-slate-600">
-          <p>Dzieci różnią się tempem pracy i poziomem poszczególnych umiejętności. Dlatego w GoBrain dziecko nie musi rozpoczynać każdego ćwiczenia od tego samego poziomu.</p>
-          <p>System analizuje udzielane odpowiedzi i na ich podstawie dopasowuje dalszy przebieg treningu. Rodzic nie musi sam decydować, które zadanie lub poziom trudności wybrać.</p>
-        </div>
-        <ol className="mt-10 grid md:grid-cols-4 gap-3 items-stretch" aria-label="Jak GoBrain dopasowuje trening">
+      {/* 5–6. Adaptacyjność – centralny komunikat, granatowy pas */}
+      <Band tone="navy" id="dopasowanie">
+        <Kicker light>Najważniejsze</Kicker>
+        <Title light>GoBrain dopasowuje trening do odpowiedzi dziecka</Title>
+        <Text light>Dzieci różnią się tempem pracy i poziomem poszczególnych umiejętności. Dlatego w GoBrain dziecko nie musi rozpoczynać każdego ćwiczenia od tego samego poziomu.</Text>
+        <Text light className="mt-3">System analizuje udzielane odpowiedzi i na ich podstawie dopasowuje dalszy przebieg treningu. Rodzic nie musi sam decydować, które zadanie lub poziom trudności wybrać.</Text>
+        <ol className="relative mt-14 grid gap-8 md:grid-cols-4" aria-label="Jak GoBrain dopasowuje trening">
+          <span aria-hidden="true" className="absolute left-6 right-6 top-6 hidden h-0.5 bg-gradient-to-r from-sky-400/0 via-sky-400/60 to-sky-400/0 md:block" />
           {FLOW.map((step, i) => (
-            <li key={step} className="relative flex md:flex-col items-center gap-3 rounded-2xl bg-white border border-slate-200 p-5 shadow-sm text-center">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-white font-bold">{i + 1}</span>
-              <span className="font-semibold text-slate-900 text-left md:text-center">{step}</span>
-              {i < FLOW.length - 1 && <ArrowRight className="hidden md:block absolute -right-3 top-1/2 -translate-y-1/2 h-6 w-6 text-primary bg-slate-50 rounded-full z-10" aria-hidden="true" />}
-              {i < FLOW.length - 1 && <ArrowDown className="md:hidden absolute -bottom-3 left-1/2 -translate-x-1/2 h-6 w-6 text-primary bg-slate-50 rounded-full z-10" aria-hidden="true" />}
+            <li key={step} className="relative flex gap-4 md:flex-col">
+              <span className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sky-400 text-lg font-extrabold text-[#0E2340] ring-8 ring-[#0E2340]">{i + 1}</span>
+              <p className="text-lg font-semibold leading-snug text-white md:mt-2">{step}</p>
             </li>
           ))}
         </ol>
-        <div className="mt-12 rounded-2xl border-l-4 border-primary bg-white p-6 shadow-sm max-w-3xl">
-          <h3 className="text-xl font-bold text-slate-900">Pierwsza sesja pomaga dopasować dalszy trening</h3>
-          <p className="mt-2 text-slate-600 leading-relaxed">Już podczas pierwszej sesji system analizuje odpowiedzi dziecka. Informacje te są wykorzystywane do dopasowania dalszego przebiegu treningu, w tym czasu i liczby kolejnych sesji.</p>
+        <div className="mt-16 rounded-3xl bg-white/[0.06] p-7 ring-1 ring-white/10 md:p-9">
+          <h3 className="text-xl font-bold text-white">Pierwsza sesja pomaga dopasować dalszy trening</h3>
+          <p className="mt-3 max-w-[70ch] leading-relaxed text-white/75">Już podczas pierwszej sesji system analizuje odpowiedzi dziecka. Informacje te są wykorzystywane do dopasowania dalszego przebiegu treningu, w tym czasu i liczby kolejnych sesji.</p>
         </div>
-      </Section>
+      </Band>
 
-      {/* 7. Parametry */}
-      <Section id="parametry">
-        <H2>Jak długo trwa trening GoBrain?</H2>
-        <Lead>Przebieg treningu jest dopasowywany indywidualnie na podstawie odpowiedzi dziecka. Cały trening obejmuje od 12 do 32 sesji. Czas pojedynczej sesji i liczba sesji są ze sobą powiązane — przy krótszych sesjach ich liczba może być większa, a przy dłuższych mniejsza.</Lead>
-        <p className="mt-3 text-lg text-slate-600">Rekomendujemy regularny trening minimum 3 razy w tygodniu.</p>
-        <dl className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {PARAMS.map(({ icon: Icon, label, value }) => (
-            <div key={label} className="rounded-2xl bg-sky-50 p-5">
-              <Icon className="h-6 w-6 text-primary" aria-hidden="true" />
-              <dt className="mt-3 text-sm font-semibold uppercase tracking-wide text-slate-500">{label}</dt>
-              <dd className="mt-1 text-lg font-bold text-slate-900">{value}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-4 text-sm text-slate-500">Krótsze sesje mogą oznaczać większą liczbę sesji; dłuższe — mniejszą.</p>
-        <DecisionNote id={2} />
-      </Section>
-
-      {/* 8. Dlaczego dopasowuje się + 9. Technologia */}
-      <Section tone="soft" id="jak-dziala">
-        <H2>Dlaczego trening GoBrain dopasowuje się do dziecka?</H2>
-        <div className="mt-8 grid sm:grid-cols-2 gap-4">
-          {WHY.map((w, i) => (
-            <Card key={w.t}>
-              <p className="text-sm font-bold text-primary">{i + 1}.</p>
-              <h3 className="mt-1 text-lg font-bold text-slate-900">{w.t}</h3>
-              <p className="mt-2 text-slate-600">{w.d}</p>
-            </Card>
-          ))}
-        </div>
-        <div className="mt-16">
-          <H2>Jak działa adaptacyjny trening GoBrain?</H2>
-          <dl className="mt-6 grid md:grid-cols-2 gap-x-10 gap-y-6">
-            {TERMS.map((t) => (
-              <div key={t.t} className="border-t border-slate-200 pt-4">
-                <dt className="font-bold text-slate-900">{t.t}</dt>
-                <dd className="mt-1 text-slate-600">{t.d}</dd>
+      {/* 7. Parametry – duże liczby */}
+      <Band id="parametry">
+        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <Kicker>Krok 4 · Zasady</Kicker>
+            <Title>Jak długo trwa trening GoBrain?</Title>
+            <Text>Przebieg treningu jest dopasowywany indywidualnie na podstawie odpowiedzi dziecka. Cały trening obejmuje od 12 do 32 sesji. Czas pojedynczej sesji i liczba sesji są ze sobą powiązane — przy krótszych sesjach ich liczba może być większa, a przy dłuższych mniejsza.</Text>
+            <Text className="mt-3">Rekomendujemy regularny trening minimum 3 razy w tygodniu.</Text>
+          </div>
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-slate-200 ring-1 ring-slate-200">
+            {STATS.map((st) => (
+              <div key={st.label} className="bg-white p-7">
+                <dt className="text-sm font-semibold text-slate-500">{st.label}</dt>
+                <dd className="mt-2">
+                  {st.big ? <span className="text-5xl font-extrabold tracking-tight text-primary">{st.big}</span> : <span className="text-2xl font-extrabold leading-tight text-primary">Indywidualnie</span>}
+                  {st.small && <span className="ml-2 text-lg font-semibold">{st.small}</span>}
+                  <span className="mt-2 block text-sm text-slate-500">{st.note}</span>
+                </dd>
               </div>
             ))}
           </dl>
-          <ProposalNote>Objaśnienia terminów („po ludzku”) napisaliśmy my – prosimy o sprawdzenie, czy są merytorycznie poprawne.</ProposalNote>
         </div>
-      </Section>
+        <DecisionNote id={2} />
+      </Band>
+
+      {/* 8–9. Dlaczego dopasowuje się + technologia (terminy w rozwijanych blokach) */}
+      <Band tone="cream" id="jak-dziala">
+        <div className="grid gap-14 lg:grid-cols-2">
+          <div>
+            <Title>Dlaczego trening GoBrain dopasowuje się do dziecka?</Title>
+            <ol className="mt-10 space-y-8">
+              {WHY.map((w, i) => (
+                <li key={w.t} className="flex gap-5">
+                  <span className="text-3xl font-extrabold leading-none text-primary/30 tabular-nums">0{i + 1}</span>
+                  <div><h3 className="text-lg font-bold">{w.t}</h3><p className="mt-1 leading-relaxed text-slate-600">{w.d}</p></div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <Title>Jak działa adaptacyjny trening GoBrain?</Title>
+            <p className="mt-5 text-slate-600">Kliknij termin, żeby zobaczyć wyjaśnienie.</p>
+            <div className="mt-6 divide-y divide-slate-200 rounded-3xl bg-white px-6 shadow-sm ring-1 ring-black/5">
+              {TERMS.map((t) => (
+                <details key={t.t} className="group py-4 [&_summary::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
+                    {t.t}<Plus className="h-5 w-5 shrink-0 text-primary transition-transform group-open:rotate-45" aria-hidden="true" />
+                  </summary>
+                  <p className="mt-2 leading-relaxed text-slate-600">{t.d}</p>
+                </details>
+              ))}
+            </div>
+            <ProposalNote>Objaśnienia terminów napisaliśmy my – do sprawdzenia przez Anetę.</ProposalNote>
+          </div>
+        </div>
+      </Band>
 
       {/* 10. Kto stworzył */}
-      <Section id="kto-stworzyl">
-        <div className="grid md:grid-cols-[320px_1fr] gap-10 items-start">
-          <img src={anetaImg} alt="Aneta Pakieła – twórczyni metody GoBrain" width={640} height={800} loading="lazy" className="w-full max-w-xs rounded-3xl object-cover aspect-[4/5] shadow-lg" style={{ objectPosition: "50% 15%" }} />
-          <div>
-            <Eyebrow>Twórczyni metody</Eyebrow>
-            <H2>Kto stworzył GoBrain?</H2>
-            <p className="text-xl font-bold text-slate-900">Aneta Pakieła</p>
-            <p className="text-slate-600">Neurologopeda, surdologopeda, twórczyni metody GoBrain</p>
-            <ul className="mt-5 space-y-2 text-slate-700">
-              <li>• Ponad 20 lat praktyki klinicznej i terapeutycznej</li>
-              <li>• Badania doktoranckie na Warszawskim Uniwersytecie Medycznym</li>
+      <Band id="kto-stworzyl">
+        <div className="grid items-center gap-12 md:grid-cols-[0.8fr_1.2fr]">
+          <div className="relative">
+            <img src={anetaImg} alt="Aneta Pakieła – twórczyni metody GoBrain" width={640} height={800} loading="lazy" className="aspect-[4/5] w-full rounded-[2rem] object-cover shadow-xl" style={{ objectPosition: "50% 15%" }} />
+            <div className="absolute -bottom-5 left-5 right-5 rounded-2xl bg-white p-4 shadow-lg ring-1 ring-black/5">
+              <p className="font-bold">Aneta Pakieła</p>
+              <p className="text-sm text-slate-600">Neurologopeda, surdologopeda, twórczyni metody GoBrain</p>
+            </div>
+          </div>
+          <div className="pt-6 md:pt-0">
+            <Kicker>Krok 5 · Zaufanie</Kicker>
+            <Title>Kto stworzył GoBrain?</Title>
+            <Text>Program GoBrain to efekt działań specjalistów z wielu dziedzin — połączenie doświadczenia i wiedzy merytorycznej poradni LogoMedic Anety Pakieły z pasją informatyczną i wiedzą o nowoczesnych technologiach firmy DGD Rafała Sadowskiego.</Text>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+              <li className="rounded-2xl bg-[#FBF7F1] p-5"><p className="text-3xl font-extrabold text-primary">20+ lat</p><p className="mt-1 text-sm text-slate-600">praktyki klinicznej i terapeutycznej</p></li>
+              <li className="rounded-2xl bg-[#FBF7F1] p-5"><p className="text-lg font-extrabold leading-snug">Badania doktoranckie</p><p className="mt-1 text-sm text-slate-600">Warszawski Uniwersytet Medyczny</p></li>
             </ul>
-            <p className="mt-5 text-slate-600 leading-relaxed">Program GoBrain to efekt działań specjalistów z wielu dziedzin — połączenie doświadczenia i wiedzy merytorycznej poradni LogoMedic Anety Pakieły z pasją informatyczną i wiedzą o nowoczesnych technologiach firmy DGD Rafała Sadowskiego.</p>
-            <p className="mt-4"><TextLink href="/szkolenia-i-webinary">Pełny profil i szkolenia →</TextLink></p>
+            <p className="mt-6"><TextLink href="/szkolenia-i-webinary">Pełny profil i szkolenia →</TextLink></p>
             <DecisionNote id={6}>Czy możemy pokazać nazwy i logotypy instytucji oraz rekomendacje? Na razie ich tu nie ma.</DecisionNote>
           </div>
         </div>
-      </Section>
+      </Band>
 
-      {/* 11–12. Wiarygodność i opinie */}
-      <Section tone="soft" id="opinie">
-        <H2>Co mówią rodzice, terapeuci i placówki</H2>
-        <div className="mt-8 grid md:grid-cols-3 gap-6">
+      {/* 11–12. Opinie: rodzic, terapeuta, placówka */}
+      <Band tone="cream" id="opinie">
+        <Title center>Co mówią rodzice, terapeuci i placówki</Title>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
           {reviews.map((r) => (
-            <figure key={r.name} className="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
-              <blockquote className="text-slate-700 leading-relaxed">„{r.text}”</blockquote>
-              <figcaption className="mt-4 text-sm"><span className="font-semibold text-slate-900">{r.name}</span><span className="text-slate-500"> · {r.role}</span></figcaption>
+            <figure key={r.name} className="flex flex-col rounded-3xl bg-white p-7 shadow-sm ring-1 ring-black/5">
+              <Quote className="h-7 w-7 text-sky-300" aria-hidden="true" />
+              <blockquote className="mt-4 flex-1 text-[1.05rem] leading-relaxed text-slate-700">{r.text}</blockquote>
+              <figcaption className="mt-6 border-t border-slate-100 pt-4 text-sm"><span className="font-bold">{r.name}</span><span className="block text-slate-500">{r.role}</span></figcaption>
             </figure>
           ))}
         </div>
         <DecisionNote id={7} />
-        <DecisionNote id={5}>Na tej stronie celowo nie ma procentów ani „potwierdzone klinicznie”. Które liczby mają źródło i możemy je pokazać?</DecisionNote>
-      </Section>
+        <DecisionNote id={5}>Na tej stronie celowo nie ma procentów ani „potwierdzone klinicznie”. Które liczby mają źródło?</DecisionNote>
+      </Band>
 
-      {/* 15. Dla kogo */}
-      <Section id="dla-kogo">
-        <H2>Dla kogo przeznaczony jest GoBrain?</H2>
-        <Lead>GoBrain jest przeznaczony dla dzieci od 5. roku życia i może być wykorzystywany jako element wspierający rozwój funkcji słuchowych i poznawczych ważnych podczas nauki i codziennej komunikacji.</Lead>
-      </Section>
-
-      {/* 13. Zacznij od Etapu 1 */}
-      <Section tone="soft" id="etap-1">
-        <H2 center>Zacznij od Etapu 1</H2>
-        <div className="mx-auto mt-8 max-w-xl rounded-3xl border-2 border-orange-400 bg-white p-8 shadow-xl">
-          <h3 className="text-2xl font-extrabold text-slate-900">ITS GoBrain – Etap 1</h3>
-          <ul className="mt-5 space-y-3">
-            {["Dla dzieci od 5. roku życia", "12–32 sesje", "Minimum 3 treningi tygodniowo", "Indywidualnie dopasowywany przebieg", "Trening w domu"].map((f) => (
-              <li key={f} className="flex gap-3 text-slate-800"><Check className="h-5 w-5 text-green-600 shrink-0 mt-0.5" aria-hidden="true" />{f}</li>
-            ))}
-          </ul>
-          <p className="mt-6 text-4xl font-extrabold text-slate-900">{formatPrice("its-etap1")}</p>
-          <BuyButton href={AUTOMATER_PRODUCTS.itsEtap1} className="mt-6 w-full text-lg">Rozpocznij Etap 1</BuyButton>
-          <p className="mt-3 text-center text-sm text-slate-500">Kod aktywacyjny przychodzi e-mailem po opłaceniu zamówienia.</p>
-          <DecisionNote id={1} />
-        </div>
-        <div className="mx-auto mt-12 max-w-3xl">
-          {/* 14. Etap 2 – osobno, bez konkurencyjnego przycisku */}
-          <h2 className="text-2xl font-bold text-slate-900">Co dalej po Etapie 1?</h2>
-          <p className="mt-3 text-slate-600 leading-relaxed">Etap 2 jest kontynuacją treningu i zawiera bardziej zaawansowane zadania. Nie musisz kupować obu etapów na początku. Najpierw dziecko rozpoczyna trening od Etapu 1, a decyzję dotyczącą dalszego treningu można podjąć później.</p>
-          <p className="mt-3 text-sm"><TextLink href="/sklep">Etap 2 znajdziesz w sklepie</TextLink></p>
-        </div>
-      </Section>
-
-      {/* 16–17. FAQ */}
-      <Section id="faq">
-        <H2>Najczęściej zadawane pytania</H2>
-        <div className="mt-8"><FaqList items={FAQ} /></div>
-        <DecisionNote id={3}>W FAQ słuchawki są „opcjonalne”, w regulaminie „wymagane”. Które jest prawdziwe?</DecisionNote>
-        <DecisionNote id={4} />
-      </Section>
-
-      {/* 21. Końcowe CTA */}
-      <Section tone="brand" id="start">
-        <div className="text-center">
-          <H2 center light>Zacznij trening GoBrain od Etapu 1</H2>
-          <p className="text-white/90 font-semibold">Dla dzieci od 5. roku życia • 12–32 sesje • minimum 3 razy w tygodniu • indywidualnie dopasowywany przebieg</p>
-          <p className="mt-3 text-white/80 max-w-2xl mx-auto">Rozpocznij od Etapu 1. System analizuje odpowiedzi dziecka i dopasowuje dalszy przebieg treningu.</p>
-          <BuyButton href={AUTOMATER_PRODUCTS.itsEtap1} className="mt-8 text-lg px-10 min-h-14">Rozpocznij trening dziecka</BuyButton>
-          <p className="mt-4"><a href="#trening" className="text-white/90 underline underline-offset-4 hover:text-white">Najpierw zobacz, jak działa GoBrain</a></p>
-        </div>
-      </Section>
-
-      {/* 20. Inne rozwiązania – małe, na dole */}
-      <section className="bg-white py-12 border-t border-slate-200">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <h2 className="text-lg font-bold text-slate-900">Inne rozwiązania GoBrain</h2>
-          <div className="mt-4 grid sm:grid-cols-2 gap-4 text-sm">
-            <p className="text-slate-600">„Jestem terapeutą” → <TextLink href="/strefa-terapeuty">Poznaj Platformę Terapeuta</TextLink></p>
-            <p className="text-slate-600">„Reprezentuję szkołę, przedszkole lub poradnię” → <TextLink href="/its-preschool">Poznaj GoBrain Pre &amp; School</TextLink></p>
+      {/* 15. Dla kogo + 13. Etap 1 + 14. Etap 2 */}
+      <Band id="etap-1">
+        <div className="grid items-center gap-14 lg:grid-cols-2">
+          <div>
+            <Img src={tabletImg} alt="Dziecko ćwiczy z GoBrain na tablecie" className="aspect-[4/3] rounded-[2rem]" />
+            <h2 className="mt-10 text-2xl font-extrabold">Dla kogo przeznaczony jest GoBrain?</h2>
+            <p className="mt-3 max-w-[60ch] leading-relaxed text-slate-600">GoBrain jest przeznaczony dla dzieci od 5. roku życia i może być wykorzystywany jako element wspierający rozwój funkcji słuchowych i poznawczych ważnych podczas nauki i codziennej komunikacji.</p>
+          </div>
+          <div>
+            <Title>Zacznij od Etapu 1</Title>
+            <div className="mt-8 rounded-[2rem] bg-white p-8 shadow-2xl ring-2 ring-orange-400 md:p-10">
+              <h3 className="text-2xl font-extrabold">ITS GoBrain – Etap 1</h3>
+              <ul className="mt-6 space-y-3">
+                {["Dla dzieci od 5. roku życia", "12–32 sesje", "Minimum 3 treningi tygodniowo", "Indywidualnie dopasowywany przebieg", "Trening w domu"].map((f) => (
+                  <li key={f} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />{f}</li>
+                ))}
+              </ul>
+              <p className="mt-8 text-5xl font-extrabold tracking-tight">{formatPrice("its-etap1")}</p>
+              <BuyButton href={AUTOMATER_PRODUCTS.itsEtap1} className="mt-6 w-full min-h-14 text-lg">Rozpocznij Etap 1</BuyButton>
+              <p className="mt-3 text-center text-sm text-slate-500">Kod aktywacyjny przychodzi e-mailem po opłaceniu zamówienia.</p>
+              <DecisionNote id={1} />
+            </div>
+            <div className="mt-8 border-l-4 border-slate-200 pl-5">
+              <h2 className="font-bold">Co dalej po Etapie 1?</h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">Etap 2 jest kontynuacją treningu i zawiera bardziej zaawansowane zadania. Nie musisz kupować obu etapów na początku. Najpierw dziecko rozpoczyna trening od Etapu 1, a decyzję dotyczącą dalszego treningu można podjąć później.</p>
+              <p className="mt-2 text-sm"><TextLink href="/sklep">Etap 2 znajdziesz w sklepie</TextLink></p>
+            </div>
           </div>
         </div>
+      </Band>
+
+      {/* 16–17. FAQ */}
+      <Band tone="cream" id="faq">
+        <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr]">
+          <div>
+            <Title>Najczęściej zadawane pytania</Title>
+            <Text>Nie znalazłeś odpowiedzi? <TextLink href="/pomoc">Napisz do nas</TextLink></Text>
+          </div>
+          <div className="divide-y divide-slate-200 rounded-3xl bg-white px-6 shadow-sm ring-1 ring-black/5 md:px-8">
+            {FAQ.map((it) => (
+              <details key={it.q} className="group py-5 [&_summary::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4">
+                  <h3 className="text-[1.05rem] font-semibold">{it.q}</h3>
+                  <Plus className="mt-0.5 h-5 w-5 shrink-0 text-primary transition-transform group-open:rotate-45" aria-hidden="true" />
+                </summary>
+                <p className="mt-3 leading-relaxed text-slate-600">{it.a}</p>
+              </details>
+            ))}
+            <DecisionNote id={3}>W FAQ słuchawki są „opcjonalne”, w regulaminie „wymagane”. Które jest prawdziwe?</DecisionNote>
+            <DecisionNote id={4} />
+          </div>
+        </div>
+      </Band>
+
+      {/* 21. Końcowe CTA */}
+      <Band tone="navy" id="start">
+        <div className="text-center">
+          <Title light center>Zacznij trening GoBrain od Etapu 1</Title>
+          <p className="mx-auto mt-6 flex max-w-3xl flex-wrap justify-center gap-2 text-sm font-semibold">
+            {["Dla dzieci od 5. roku życia", "12–32 sesje", "minimum 3 razy w tygodniu", "indywidualnie dopasowywany przebieg"].map((c) => <span key={c} className="rounded-full bg-white/10 px-4 py-1.5 text-white/90 ring-1 ring-white/15">{c}</span>)}
+          </p>
+          <p className="mx-auto mt-6 max-w-2xl text-white/75">Rozpocznij od Etapu 1. System analizuje odpowiedzi dziecka i dopasowuje dalszy przebieg treningu.</p>
+          <BuyButton href={AUTOMATER_PRODUCTS.itsEtap1} className="mt-10 min-h-14 px-10 text-lg">Rozpocznij trening dziecka</BuyButton>
+          <p className="mt-5"><a href="#trening" className="text-white/80 underline underline-offset-4 hover:text-white">Najpierw zobacz, jak działa GoBrain</a></p>
+        </div>
+      </Band>
+
+      {/* 20. Inne rozwiązania – małe, na dole */}
+      <section className="bg-white py-10">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 text-sm text-slate-600 md:flex-row md:items-center md:gap-10">
+          <p className="font-bold text-[#0E2340]">Inne rozwiązania GoBrain</p>
+          <p>Jestem terapeutą → <TextLink href="/strefa-terapeuty">Poznaj Platformę Terapeuta</TextLink></p>
+          <p>Reprezentuję szkołę, przedszkole lub poradnię → <TextLink href="/its-preschool">Poznaj GoBrain Pre &amp; School</TextLink></p>
+        </div>
       </section>
-    </>
+    </div>
   );
 }

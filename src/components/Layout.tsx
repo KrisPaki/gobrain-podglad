@@ -3,6 +3,7 @@ import { Outlet } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import ScrollToTop from "./ScrollToTop";
+import { NotesToggle } from "@/components/site/kit";
 export default function Layout() {
     return (<div className="min-h-screen flex flex-col">
       <a href="#tresc" className="skip-link">Przejdź do treści</a>
@@ -12,5 +13,6 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <NotesToggle />
     </div>);
 }

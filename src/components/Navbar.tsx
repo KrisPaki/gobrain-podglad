@@ -20,16 +20,13 @@ export default function Navbar() {
         ? <a href={cta.href} target="_blank" rel="noopener noreferrer">{cta.label}</a>
         : <Link to={cta.href} onClick={() => setIsOpen(false)}>{cta.label}</Link>;
     const links = [
-        { label: "Strona główna", href: "/" },
-        { label: "ITS GoBrain", href: "/its" },
-        { label: "Pre & School", href: "/its-preschool" },
-        { label: "Karta Mowy", href: "/kartamowy" },
+        { label: "Jak działa", href: "/its" },
+        { label: "Dla placówek", href: "/its-preschool" },
         { label: "Sklep", href: "/sklep" },
-        { label: "Strefa terapeuty", href: "/strefa-terapeuty" },
+        { label: "Dla terapeutów", href: "/strefa-terapeuty" },
         { label: "Szkolenia", href: "/szkolenia-i-webinary" },
         { label: "Blog", href: "/blog" },
         { label: "FAQ", href: "/pytania_faq" },
-        { label: "Pomoc", href: "/pomoc" },
     ];
     return (<header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border transition-all shadow-sm">
       <div className="container mx-auto px-4 h-18 flex items-center justify-between" style={{ height: "72px" }}>
@@ -46,7 +43,7 @@ export default function Navbar() {
           </div>
         </Link>
 
-        <nav aria-label="Główna nawigacja" className="hidden lg:flex items-center gap-5">
+        <nav aria-label="Główna nawigacja" className="hidden lg:flex items-center gap-7">
           {links.map((link) => (<Link key={link.href} to={link.href} aria-current={pathname === link.href ? "page" : undefined} className={`text-sm font-medium transition-colors hover:text-primary ${pathname === link.href ? "text-primary" : "text-muted-foreground"}`} data-testid={`link-${link.label.toLowerCase().replace(/ /g, "-")}`}>
               {link.label}
             </Link>))}

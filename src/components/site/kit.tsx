@@ -1,6 +1,6 @@
 // Wspólne klocki wyglądu. Jeden rozmiar nagłówków, przycisków i odstępów na wszystkich stronach.
 import { Link } from "react-router-dom";
-import type { ReactNode } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
 import { decision } from "@/config/decisions";
 
 /** Czy pokazywać żółte ramki „do decyzji” (tylko w podglądzie). */
@@ -45,15 +45,39 @@ export function Card({ children, className = "" }: { children: ReactNode; classN
   return <div className={`rounded-2xl border border-slate-200 bg-white p-6 shadow-sm ${className}`}>{children}</div>;
 }
 
-/** Żółta ramka z pytaniem do Anety. Widoczna tylko w podglądzie. */
-export function DecisionNote({ id, children }: { id: number; children?: ReactNode }) {
+// Uwagi do decyzji są domyślnie ukryte, żeby nie zaśmiecać strony. Włącza je przycisk „Pokaż pytania”.
+const NOTES_KEY = "gb-pokaz-uwagi";
+const listeners = new Set<() => void>();
+function notesOn() { try { return localStorage.getItem(NOTES_KEY) === "1"; } catch { return false; } }
+export function toggleNotes() { try { localStorage.setItem(NOTES_KEY, notesOn() ? "0" : "1"); } catch { /* */ } listeners.forEach((l) => l()); }
+export function useNotes() {
+  return useSyncExternalStore((cb) => { listeners.add(cb); return () => listeners.delete(cb); }, notesOn, () => false);
+}
+
+/** Pływający przycisk w rogu: pokaż/ukryj pytania do decyzji (tylko podgląd). */
+export function NotesToggle() {
+  const on = useNotes();
   if (!SHOW_DECISIONS) return null;
+  return (
+    <div className="fixed bottom-4 left-4 z-40 flex gap-2">
+      <button type="button" onClick={toggleNotes} aria-pressed={on} className="rounded-full bg-amber-400 px-4 py-2.5 text-sm font-bold text-amber-950 shadow-lg hover:bg-amber-300">
+        {on ? "Ukryj pytania" : "Pokaż pytania do decyzji"}
+      </button>
+      <Link to="/do-decyzji" className="rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-lg ring-1 ring-slate-200 hover:ring-amber-400">Lista pytań</Link>
+    </div>
+  );
+}
+
+/** Pytanie do Anety w miejscu, którego dotyczy. Widoczne tylko po włączeniu „Pokaż pytania”. */
+export function DecisionNote({ id, children }: { id: number; children?: ReactNode }) {
+  const on = useNotes();
+  if (!SHOW_DECISIONS || !on) return null;
   const d = decision(id);
   return (
     <aside className="my-6 rounded-2xl border-2 border-dashed border-amber-400 bg-amber-50 p-4 text-sm text-amber-950" aria-label={`Do decyzji: pytanie ${id}`}>
-      <p className="font-bold">🟡 Do decyzji – pytanie {id}: {d.title}</p>
+      <p className="font-bold">🟡 Pytanie {id}: {d.title}</p>
       <p className="mt-1">{children ?? d.question}</p>
-      <Link to={`/do-decyzji#pytanie-${id}`} className="mt-2 inline-block font-semibold underline">Zobacz szczegóły i wybierz odpowiedź →</Link>
+      <Link to={`/do-decyzji#pytanie-${id}`} className="mt-2 inline-block font-semibold underline">Szczegóły i odpowiedź →</Link>
     </aside>
   );
 }
@@ -77,6 +101,7 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
 
 /** Ramka „propozycja tekstu” – tekst napisany przez nas, czeka na akceptację. */
 export function ProposalNote({ children }: { children: ReactNode }) {
-  if (!SHOW_DECISIONS) return null;
+  const on = useNotes();
+  if (!SHOW_DECISIONS || !on) return null;
   return <aside className="my-4 rounded-xl border border-dashed border-amber-400 bg-amber-50/70 px-4 py-3 text-sm text-amber-950">✏️ {children}</aside>;
 }

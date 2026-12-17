@@ -40,6 +40,8 @@ export default function Footer() {
             <ul className="space-y-3">
               <li><Link to="/szkolenia-i-webinary" className="text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="link-footer-szkolenia">{cmsText("components/Footer.tsx", "e9f84083d1b185", "Szkolenia")}</Link></li>
               <li><Link to="/blog" className="text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="link-footer-blog">{cmsText("components/Footer.tsx", "35736b92a4f9ed", "Blog")}</Link></li>
+              <li><Link to="/kartamowy" className="text-sm text-muted-foreground hover:text-primary transition-colors">Karta Mowy</Link></li>
+              <li><Link to="/pytania_faq" className="text-sm text-muted-foreground hover:text-primary transition-colors">Pytania i odpowiedzi (FAQ)</Link></li>
               <li><Link to="/pomoc" className="text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="link-footer-pomoc">{cmsText("components/Footer.tsx", "515db81f4b9b67", "Pomoc i Kontakt")}</Link></li>
             </ul>
           </div>
