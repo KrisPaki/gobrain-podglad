@@ -21,6 +21,7 @@ import heroPoster from "@/assets/hero-video-poster.jpg";
 import heroPoster2 from "@/assets/hero-video-poster-2.jpg";
 import { VideoCard, CountUp, Expandable, Reveal, Tilt, EASE, fadeUp, stagger } from "@/components/site/motion";
 import AdaptationDiagram from "@/components/site/AdaptationDiagram";
+import HeroWaves3D from "@/components/site/HeroWaves3D";
 import szkoleniaHeaderImg from "@/assets/aneta-pakiela.jpg";
 import { AuroraBackground } from "@/components/ui/aurora-background";
 import { CheckCircle2, Brain, School, Stethoscope, GraduationCap, Home, Sparkles, Activity, Ear, Quote, ChevronRight, Music, Star, Zap, Heart, Target, BookOpen, Headphones, Smile, Trophy, Users, Shield, BarChart2, TrendingUp, Mic, Award, Volume2, VolumeX, Gamepad2, Play, } from "lucide-react";
@@ -91,7 +92,8 @@ export default function HomePage() {
       <div className="pt-16">
         {/* HERO – mix: kremowe tło, szeryfowy tytuł, odręczny akcent, zdjęcie w łuku + film */}
         <section className="relative overflow-hidden" style={{ background: CREAM }}>
-          <div className="relative z-10 container mx-auto px-4 max-w-7xl pt-10 md:pt-16 pb-14 md:pb-20">
+          <HeroWaves3D className="absolute inset-x-0 bottom-0 z-0 h-[340px] md:h-[460px] [mask-image:linear-gradient(to_bottom,transparent,black_35%,black_80%,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_35%,black_80%,transparent)]"/>
+          <div className="relative z-10 container mx-auto px-4 max-w-7xl pt-10 md:pt-16 pb-40 md:pb-56">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="lg:col-span-6 order-1">
                 <motion.p variants={fadeInUp} className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-[#0a1a3a]/60">{cmsText("pages/HomePage.tsx", "3e8904e0e5b40b", "ITS GoBrain")}</motion.p>
@@ -115,7 +117,7 @@ export default function HomePage() {
                   <Button size="lg" className="group text-base h-14 px-8 rounded-full bg-orange-500 text-white hover:bg-orange-600 shadow-[0_14px_30px_-12px_rgba(249,115,22,0.7)] transition-transform hover:-translate-y-0.5" asChild data-testid="hero-buy-btn">
                     <Link to="/sklep">{cmsText("pages/HomePage.tsx", "6424168d76efc3", "Przejdź do sklepu")}<ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1"/></Link>
                   </Button>
-                  <Button size="lg" variant="outline" className="text-base h-14 px-8 rounded-full border-2 border-[#0a1a3a] text-[#0a1a3a] bg-transparent hover:bg-[#0a1a3a] hover:text-white" asChild data-testid="hero-learn-btn">
+                  <Button size="lg" variant="outline" className="text-base h-14 px-8 rounded-full border-2 border-[#0a1a3a] text-[#0a1a3a] bg-[#FBF7EF] hover:bg-[#0a1a3a] hover:text-white" asChild data-testid="hero-learn-btn">
                     <Link to="/its">{cmsText("pages/HomePage.tsx", "b5e7fbea44c9c4", "Dowiedz się więcej")}</Link>
                   </Button>
                 </motion.div>
