@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
 import { CheckCircle2, Ear, GraduationCap, Activity, Brain, Volume2, ChevronRight, Star, Zap, TrendingUp, Users, Award, BookOpen, Target, Headphones, Heart, } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AUTOMATER_PRODUCTS } from "@/config/automater";
+import FeatureCard3D, { accentOf } from "@/components/site/FeatureCard3D";
 import childTabletImg from "@/assets/child-tablet-fun.webp";
 import parentChildImg from "@/assets/parent-child-home.webp";
 import therapistChildImg from "@/assets/therapist-child.webp";
@@ -112,11 +113,11 @@ export default function ItsPage() {
         </section>
 
         {/* ─── KARTY ZALET ─── */}
-        <section className="py-12 md:py-16 bg-white">
+        <section className="py-16 md:py-24 bg-white">
           <div className="container mx-auto px-4 max-w-6xl">
 
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="mb-10">
-              <motion.h2 variants={fadeInUp} className="text-2xl md:text-3xl font-bold text-foreground mb-1">{cmsText("pages/ItsPage.tsx", "98a451fb499801", "Co nas wyr\u00F3\u017Cnia:")}</motion.h2>
+              <motion.h2 variants={fadeInUp} className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-foreground mb-1">{cmsText("pages/ItsPage.tsx", "98a451fb499801", "Co nas wyr\u00F3\u017Cnia:")}</motion.h2>
             </motion.div>
 
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
@@ -158,18 +159,7 @@ export default function ItsPage() {
                     "Budowanie wytrwałości i chęci podejmowania wyzwań",
                 ],
             },
-        ].map((card, i) => (<motion.div key={i} variants={fadeInUp} className={`rounded-2xl border ${card.border} bg-background p-7 flex flex-col gap-5 shadow-sm hover:shadow-md transition-shadow`}>
-                  <div className={`w-12 h-12 rounded-2xl ${card.color} flex items-center justify-center`}>
-                    <card.icon className="w-6 h-6"/>
-                  </div>
-                  <h3 className="text-lg font-bold text-foreground leading-snug">{card.title}</h3>
-                  <ul className="flex flex-col gap-2">
-                    {card.bullets.map((b, j) => (<li key={j} className="flex items-start gap-2 text-sm text-muted-foreground leading-snug">
-                        <CheckCircle2 className="w-4 h-4 text-primary mt-0.5 shrink-0"/>
-                        {b}
-                      </li>))}
-                  </ul>
-                </motion.div>))}
+        ].map((card, i) => (<FeatureCard3D key={i} icon={card.icon} title={card.title} bullets={card.bullets} accent={accentOf(card.color)} index={i + 0}/>))}
             </motion.div>
 
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -197,18 +187,7 @@ export default function ItsPage() {
                     "Z każdym etapem podpowiedzi wzrokowe znikają, aż dziecko trenuje słuch samodzielnie.",
                 ],
             },
-        ].map((card, i) => (<motion.div key={i} variants={fadeInUp} className={`rounded-2xl border ${card.border} bg-background p-7 flex flex-col gap-5 shadow-sm hover:shadow-md transition-shadow`}>
-                  <div className={`w-12 h-12 rounded-2xl ${card.color} flex items-center justify-center`}>
-                    <card.icon className="w-6 h-6"/>
-                  </div>
-                  <h3 className="text-lg font-bold text-foreground leading-snug">{card.title}</h3>
-                  <ul className="flex flex-col gap-2">
-                    {card.bullets.map((b, j) => (<li key={j} className="flex items-start gap-2 text-sm text-muted-foreground leading-snug">
-                        <CheckCircle2 className="w-4 h-4 text-primary mt-0.5 shrink-0"/>
-                        {b}
-                      </li>))}
-                  </ul>
-                </motion.div>))}
+        ].map((card, i) => (<FeatureCard3D key={i} icon={card.icon} title={card.title} bullets={card.bullets} accent={accentOf(card.color)} index={i + 3}/>))}
             </motion.div>
           </div>
         </section>
