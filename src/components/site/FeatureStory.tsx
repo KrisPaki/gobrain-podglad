@@ -47,7 +47,7 @@ function SceneAdapt({ active }: { active: boolean }) {
   const t = useLoop(900, 11, active);
   const level = Math.min(4, 1 + Math.floor(t / 3));
   const noise: { I: LucideIcon; cls: string }[] = [
-    { I: Dog, cls: "left-4 bottom-9" }, { I: Car, cls: "left-24 bottom-4" }, { I: Cat, cls: "left-5 top-12" },
+    { I: Dog, cls: "left-4 bottom-9" }, { I: Car, cls: "left-[84px] top-[64px]" }, { I: Cat, cls: "left-5 top-14" },
   ];
   return (
     <Wrap>
@@ -65,7 +65,14 @@ function SceneAdapt({ active }: { active: boolean }) {
         <motion.div className="absolute bottom-8 left-1/2 -ml-8 flex h-16 w-16 items-center justify-center rounded-full bg-amber-400 text-[#0a1a3a] shadow-lg ring-4 ring-white" animate={{ rotate: [0, 6, 0] }} transition={{ duration: 2, repeat: Infinity }}>
           <Headphones className="h-8 w-8" />
         </motion.div>
-        <motion.span className="absolute bottom-[58px] left-[58%] h-1 w-16 origin-left rounded-full bg-blue-600/70" animate={{ scaleX: [0.3, 1, 0.3], opacity: [0.4, 1, 0.4] }} transition={{ duration: 1.6, repeat: Infinity }} style={{ rotate: -28 }} />
+        {/* nutki lecą od ptaszka do słuchawek dziecka */}
+        {[0, 1, 2].map((i) => (
+          <motion.span key={`n${i}`} className="absolute right-[52px] top-[78px] text-blue-700" initial={{ opacity: 0 }}
+            animate={active ? { x: [0, -112], y: [0, 88], opacity: [0, 1, 0], scale: [0.8, 1.15] } : { opacity: 0 }}
+            transition={{ duration: 1.8, repeat: Infinity, delay: i * 0.6, ease: "easeInOut" }}>
+            <Music className="h-5 w-5" />
+          </motion.span>
+        ))}
         {/* rozpraszacze – im wyższy poziom, tym więcej */}
         <AnimatePresence>
           {noise.slice(0, level - 1).map(({ I, cls }, i) => (
