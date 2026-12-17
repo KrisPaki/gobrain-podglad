@@ -22,6 +22,7 @@ import heroPoster2 from "@/assets/hero-video-poster-2.jpg";
 import { VideoCard, CountUp, Expandable, Reveal, Tilt, EASE, fadeUp, stagger } from "@/components/site/motion";
 import AdaptationDiagram from "@/components/site/AdaptationDiagram";
 import HeroWaves3D from "@/components/site/HeroWaves3D";
+import Intro3D from "@/components/site/Intro3D";
 import szkoleniaHeaderImg from "@/assets/aneta-pakiela.jpg";
 import { AuroraBackground } from "@/components/ui/aurora-background";
 import { CheckCircle2, Brain, School, Stethoscope, GraduationCap, Home, Sparkles, Activity, Ear, Quote, ChevronRight, Music, Star, Zap, Heart, Target, BookOpen, Headphones, Smile, Trophy, Users, Shield, BarChart2, TrendingUp, Mic, Award, Volume2, VolumeX, Gamepad2, Play, } from "lucide-react";
@@ -88,6 +89,7 @@ export default function HomePage() {
     const fadeInUp: Variants = fadeUp;
     const staggerContainer: Variants = stagger;
     return (<div className="mix min-h-screen flex flex-col font-sans">
+      <Intro3D />
       <SEO title="ITS GoBrain – Trening słuchowy dla dzieci" description="GoBrain to innowacyjny trening słuchowy dla dzieci od 5 lat. Poprawia koncentrację, pamięć słuchową i mowę. Efekty widoczne po 4–8 tygodniach. Wypróbuj!" canonical="/"/>
       <div className="pt-16">
         {/* HERO – mix: kremowe tło, szeryfowy tytuł, odręczny akcent, zdjęcie w łuku + film */}
