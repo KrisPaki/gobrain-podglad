@@ -49,7 +49,7 @@ export default function AdaptationDiagram({ title }: { title: string }) {
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-sky-500/20 blur-3xl" />
       <div className="relative flex items-center justify-between gap-4">
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-sky-300">{title}</p>
-        <span className="flex items-center gap-2 text-xs text-white/60"><span className="h-2 w-2 rounded-full bg-emerald-400 motion-safe:animate-pulse" />na żywo</span>
+        <span className="flex shrink-0 items-center gap-2 whitespace-nowrap text-xs text-white/60"><span className="h-2 w-2 rounded-full bg-emerald-400 motion-safe:animate-pulse" />na żywo</span>
       </div>
 
       {/* Pętla: zadanie → odpowiedź → ocena → poziom */}

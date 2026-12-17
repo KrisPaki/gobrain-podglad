@@ -109,6 +109,10 @@ export default function HomePage() {
 
                 <motion.p variants={fadeInUp} className="text-lg md:text-xl font-semibold text-orange-300 mb-6">{cmsText("pages/HomePage.tsx", "9ace0036442711", "Interaktywny Trening GoBrain dla dzieci (od 5 roku życia)")}</motion.p>
 
+                <motion.div variants={fadeInUp} className="lg:hidden mb-8">
+                  <VideoCard src={heroGobrainVideo} poster={heroPoster} className="ring-1 ring-white/15" label={cmsText("pages/HomePage.tsx", "5d893edf68da31", "Zobacz jak dzia\u0142a GoBrain")} duration="2 min"/>
+                </motion.div>
+
                 <motion.p variants={fadeInUp} className="text-base md:text-lg text-white/90 mb-3 leading-relaxed">{cmsText("pages/HomePage.tsx", "e2fcbf03124a5b", "Zauważasz, że Twoje dziecko \"słyszy, ale nie słucha\"? Ma problemy z czytaniem, pisaniem lub rozumieniem poleceń?")}</motion.p>
 
                 <motion.p variants={fadeInUp} className="text-base md:text-lg text-white/65 mb-8 leading-relaxed">{cmsText("pages/HomePage.tsx", "224c0fb177fe67", "GoBrain to innowacyjne narzędzie stworzone, by wspierać terapię uwagi i koncentracji słuchowej najmłodszych poprzez angażującą zabawę.")}</motion.p>
@@ -124,7 +128,7 @@ export default function HomePage() {
               </motion.div>
 
               {/* Film: okładka z kadru filmu, start z dźwiękiem dopiero po kliknięciu */}
-              <motion.div initial={{ opacity: 0, y: 40, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.9, ease: EASE, delay: 0.2 }} className="lg:col-span-7 order-2 w-full">
+              <motion.div initial={{ opacity: 0, y: 40, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.9, ease: EASE, delay: 0.2 }} className="hidden lg:block lg:col-span-7 order-2 w-full">
                 <div className="relative">
                   <div aria-hidden="true" className="absolute -inset-3 rounded-[36px] bg-gradient-to-br from-sky-400/30 via-white/5 to-orange-400/30 blur-xl"/>
                   <VideoCard src={heroGobrainVideo} poster={heroPoster} className="ring-1 ring-white/15" label={cmsText("pages/HomePage.tsx", "5d893edf68da31", "Zobacz jak działa GoBrain")} duration="2 min"/>
