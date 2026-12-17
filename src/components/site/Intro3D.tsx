@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { cmsText } from "@/wordpress-cms";
 import logoImg from "@/assets/gobrain-logo-new.png";
+import BrandMark from "@/components/site/BrandMark";
 
 const KEY = "gobrain_intro_seen";
 const DURATION = 5.6; // s
@@ -48,8 +49,10 @@ function makeScreen(logo: HTMLImageElement) {
     g.fillStyle = "rgba(255,255,255,.92)";
     g.beginPath(); g.roundRect(22, 20, 220, 60, 30); g.fill();
     if (logo.complete && logo.naturalWidth) g.drawImage(logo, 32, 26, 48, 48);
-    g.fillStyle = "#0a1a3a"; g.font = "800 30px Inter, system-ui, sans-serif"; g.textBaseline = "middle";
+    g.fillStyle = "#0a1a3a"; g.font = "900 30px Inter, system-ui, sans-serif"; g.textBaseline = "middle";
+    (g as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = "-0.6px";
     g.fillText("GoBrain", 90, 51);
+    (g as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = "0px";
     g.fillStyle = "rgba(255,255,255,.7)"; g.beginPath(); g.roundRect(270, 38, 340, 24, 12); g.fill();
     const xp = Math.min(1, (t % 4) / 3.2);
     const xg = g.createLinearGradient(270, 0, 610, 0); xg.addColorStop(0, "#fbbf24"); xg.addColorStop(1, "#f97316");
@@ -377,8 +380,7 @@ export default function Intro3D() {
           {/* logo + hasło */}
           <div className="pointer-events-none absolute inset-x-0 top-[6%] flex flex-col items-center px-6 text-center">
             <motion.div className="flex items-center gap-3" initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.15 }}>
-              <img src={logoImg} alt="" className="h-14 w-14 rounded-2xl shadow-md md:h-16 md:w-16" />
-              <span className="mix-display text-5xl text-[#0a1a3a] md:text-6xl">GoBrain</span>
+              <BrandMark tagline logoClassName="h-12 w-12 md:h-14 md:w-14" textClassName="text-5xl md:text-6xl text-[#0a1a3a]" />
             </motion.div>
             <motion.p className="mix-display mt-3 max-w-2xl text-[1.7rem] leading-tight text-[#0a1a3a]/85 md:text-4xl" initial={{ opacity: 0, y: 14 }} animate={{ opacity: phase >= 1 ? 1 : 0, y: phase >= 1 ? 0 : 14 }} transition={{ duration: 0.9, delay: 1.1 }}>
               {title}

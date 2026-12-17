@@ -10,7 +10,7 @@ export default function Footer() {
           <div className="md:col-span-6 lg:col-span-5">
             <Link to="/" className="flex items-center gap-2 mb-4" data-testid="link-footer-logo">
               <img src={logoImg} alt="GoBrain logo" className="w-10 h-10 rounded-xl object-contain bg-white p-1"/>
-              <span className="font-extrabold text-2xl tracking-tight text-white">{cmsText("components/Footer.tsx", "33596e314026b0", "GoBrain")}</span>
+              <span className="font-black text-2xl tracking-tight text-white" style={{ letterSpacing: "-0.02em" }}>{cmsText("components/Footer.tsx", "33596e314026b0", "GoBrain")}</span>
             </Link>
             <p className="text-[15px] leading-relaxed text-white/70 mb-6 max-w-sm">{cmsText("components/Footer.tsx", "9faa73217f2c71", "Interaktywny Trening S\u0142uchowy. Zindywidualizowany program online wspieraj\u0105cy rozw\u00F3j Twojego dziecka.")}</p>
             <div className="space-y-2">
