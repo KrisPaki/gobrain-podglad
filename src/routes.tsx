@@ -27,8 +27,8 @@ import RegulaminAplikacjiPage from "@/pages/RegulaminAplikacjiPage";
 /** Jedna lista tras dla przeglądarki i prerenderu. Adresy = docelowe adresy na gobrain.pl. */
 export const appRoutes = (
   <Route element={<Layout />}>
-    <Route path="/" element={<ParentHomePage />} />
-    {PREVIEW && <Route path="/wersja-obecna" element={<HomePage />} />}
+    <Route path="/" element={<HomePage />} />
+    {PREVIEW && <Route path="/propozycja-z-listy" element={<ParentHomePage />} />}
     {PREVIEW && <Route path="/do-decyzji" element={<DecisionsPage />} />}
     <Route path="/its" element={<ItsPage />} />
     <Route path="/its-preschool" element={<ItsSchoolPage />} />
