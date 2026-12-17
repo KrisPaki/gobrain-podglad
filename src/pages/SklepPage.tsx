@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/asset";
 import { priceOf, fillPrices } from "@/config/prices";
 import { cmsText, cmsPrice, cmsOffer, cmsFaqs, cmsBlogSlug, cmsProgramSlug, cmsHref, cmsBlogBody, cmsProgramBody } from "@/wordpress-cms";
 import { motion, type Variants } from "framer-motion";
@@ -79,7 +80,7 @@ const products = [
         priceNote: "PLN / rok (brutto)",
         img: productSchoolImg,
         imgAlt: "Program ITS GoBrain Pre & School — interaktywny trening słuchowy dla terapeutów i instytucji",
-        imgSrcSet: "/wp-content/themes/gobrain-faithful/dist/img/product-its-school-ai-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/product-its-school-ai-1280w.webp 1280w",
+        imgSrcSet: withBase("/wp-content/themes/gobrain-faithful/dist/img/product-its-school-ai-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/product-its-school-ai-1280w.webp 1280w"),
         target: "Dla terapeutów, gabinetów, szkół, przedszkoli, poradni i ośrodków",
         features: [
             "Nieograniczona liczba użytkowników (1 licencja dla placówki)",
@@ -105,7 +106,7 @@ const products = [
         img: productTerapeutaImg,
         imgAlt: "Platforma Terapeuta GoBrain",
         imgPosition: "center 15%",
-        imgSrcSet: "/wp-content/themes/gobrain-faithful/dist/img/product-terapeuta-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/product-terapeuta-1280w.webp 1280w",
+        imgSrcSet: withBase("/wp-content/themes/gobrain-faithful/dist/img/product-terapeuta-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/product-terapeuta-1280w.webp 1280w"),
         target: "Dla terapeutów: logopedów, pedagogów, terapeutów SI, psychologów itp.",
         features: [
             "PreTest i PostTest (diagnoza słuchu)",
@@ -131,7 +132,7 @@ const products = [
         img: therapistChildImg,
         imgAlt: "Karta Mowy GoBrain — interaktywny trening słuchowy i narzędzie do diagnozy logopedycznej",
         imgPosition: "center 15%",
-        imgSrcSet: "/wp-content/themes/gobrain-faithful/dist/img/therapist-child-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/therapist-child-1280w.webp 1280w",
+        imgSrcSet: withBase("/wp-content/themes/gobrain-faithful/dist/img/therapist-child-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/therapist-child-1280w.webp 1280w"),
         target: "Dla logopedów, pedagogów, terapeutów i rodziców",
         features: [
             "Interaktywna karta badania mowy",
@@ -156,7 +157,7 @@ const products = [
         priceNote: "Dostępne online",
         img: childrenClassroomImg,
         imgAlt: "Programy edukacyjne PeGoBrain — gry logopedyczne i literki",
-        imgSrcSet: "/wp-content/themes/gobrain-faithful/dist/img/children-classroom-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/children-classroom-1280w.webp 1280w",
+        imgSrcSet: withBase("/wp-content/themes/gobrain-faithful/dist/img/children-classroom-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/children-classroom-1280w.webp 1280w"),
         target: "Dla dzieci, rodziców, logopedów i nauczycieli",
         features: [
             "Zabawy logopedyczne (10 gier z głoskami)",
@@ -311,18 +312,18 @@ export default function SklepPage() {
           <div className="overflow-hidden -mx-4">
             <motion.div animate={{ x: ["0%", "-50%"] }} transition={{ duration: 28, repeat: Infinity, ease: "linear" }} className="flex gap-4 w-max">
               {[
-            { src: "/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-1.webp", alt: "GoBrain interaktywny trening słuchowy — ćwiczenie z ptakami na półkach" },
-            { src: "/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-2.webp", alt: "GoBrain interaktywny trening słuchowy — zadanie z domkami i chłopcem" },
-            { src: "/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-3.png", alt: "GoBrain interaktywny trening słuchowy — ćwiczenie z krową i owcą" },
-            { src: "/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-4.webp", alt: "GoBrain interaktywny trening słuchowy — zadanie z kulami na półkach w cyrku" },
-            { src: "/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-5.webp", alt: "GoBrain interaktywny trening słuchowy — ćwiczenie z ptaszkiem przy zamkach" },
-            { src: "/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-6.png", alt: "GoBrain interaktywny trening słuchowy — wyniki Hall of Fame po treningu" },
-            { src: "/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-1.webp", alt: "GoBrain interaktywny trening słuchowy — ćwiczenie z ptakami na półkach" },
-            { src: "/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-2.webp", alt: "GoBrain interaktywny trening słuchowy — zadanie z domkami i chłopcem" },
-            { src: "/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-3.png", alt: "GoBrain interaktywny trening słuchowy — ćwiczenie z krową i owcą" },
-            { src: "/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-4.webp", alt: "GoBrain interaktywny trening słuchowy — zadanie z kulami na półkach w cyrku" },
-            { src: "/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-5.webp", alt: "GoBrain interaktywny trening słuchowy — ćwiczenie z ptaszkiem przy zamkach" },
-            { src: "/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-6.png", alt: "GoBrain interaktywny trening słuchowy — wyniki Hall of Fame po treningu" },
+            { src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-1.webp"), alt: "GoBrain interaktywny trening słuchowy — ćwiczenie z ptakami na półkach" },
+            { src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-2.webp"), alt: "GoBrain interaktywny trening słuchowy — zadanie z domkami i chłopcem" },
+            { src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-3.png"), alt: "GoBrain interaktywny trening słuchowy — ćwiczenie z krową i owcą" },
+            { src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-4.webp"), alt: "GoBrain interaktywny trening słuchowy — zadanie z kulami na półkach w cyrku" },
+            { src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-5.webp"), alt: "GoBrain interaktywny trening słuchowy — ćwiczenie z ptaszkiem przy zamkach" },
+            { src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-6.png"), alt: "GoBrain interaktywny trening słuchowy — wyniki Hall of Fame po treningu" },
+            { src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-1.webp"), alt: "GoBrain interaktywny trening słuchowy — ćwiczenie z ptakami na półkach" },
+            { src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-2.webp"), alt: "GoBrain interaktywny trening słuchowy — zadanie z domkami i chłopcem" },
+            { src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-3.png"), alt: "GoBrain interaktywny trening słuchowy — ćwiczenie z krową i owcą" },
+            { src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-4.webp"), alt: "GoBrain interaktywny trening słuchowy — zadanie z kulami na półkach w cyrku" },
+            { src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-5.webp"), alt: "GoBrain interaktywny trening słuchowy — ćwiczenie z ptaszkiem przy zamkach" },
+            { src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-6.png"), alt: "GoBrain interaktywny trening słuchowy — wyniki Hall of Fame po treningu" },
         ].map((img, i) => (<div key={i} className="flex-shrink-0 w-72 rounded-2xl overflow-hidden border border-border shadow-md">
                   <img src={img.src} alt={img.alt} className="w-full h-44 object-cover" loading="lazy"/>
                 </div>))}

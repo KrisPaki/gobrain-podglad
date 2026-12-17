@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/asset";
 import { cmsText, cmsPrice, cmsOffer, cmsFaqs, cmsBlogSlug, cmsProgramSlug, cmsHref, cmsBlogBody, cmsProgramBody } from "@/wordpress-cms";
 import { motion, type Variants, animate, useInView } from "framer-motion";
 import { SEO } from "@/components/SEO";
@@ -255,7 +256,7 @@ export default function HomePage() {
               {/* Prawa strona — zdjęcie */}
               <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="relative h-full min-h-[350px]">
                 <div className="rounded-3xl overflow-hidden shadow-2xl h-full">
-                  <img src={therapistChildImg} srcSet={"/wp-content/themes/gobrain-faithful/dist/img/therapist-child-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/therapist-child-1280w.webp 1280w".split("/wp-content/themes/gobrain-faithful/dist/").join(import.meta.env.BASE_URL)} sizes="(max-width: 1024px) 100vw, 50vw" alt="Terapeutka logopedka pracuje z dzieckiem z interaktywnym treningiem słuchowym GoBrain" className="w-full h-full object-cover" loading="lazy" decoding="async"/>
+                  <img src={therapistChildImg} srcSet={withBase(withBase("/wp-content/themes/gobrain-faithful/dist/img/therapist-child-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/therapist-child-1280w.webp 1280w"))} sizes="(max-width: 1024px) 100vw, 50vw" alt="Terapeutka logopedka pracuje z dzieckiem z interaktywnym treningiem słuchowym GoBrain" className="w-full h-full object-cover" loading="lazy" decoding="async"/>
                 </div>
                 <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} className="absolute -bottom-6 -left-6 bg-background rounded-2xl border border-border shadow-xl p-4 flex items-center gap-3">
                   <div className="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center">
@@ -282,7 +283,7 @@ export default function HomePage() {
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} className="relative overflow-hidden rounded-[32px] bg-background border border-border/80 shadow-xl mb-16 grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[320px]">
               {/* Left side: Image of the girl */}
               <div className="lg:col-span-5 relative min-h-[240px] lg:min-h-auto">
-                <img src={childTabletImg} srcSet={"/wp-content/themes/gobrain-faithful/dist/img/child-tablet-fun-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/child-tablet-fun-1280w.webp 1280w".split("/wp-content/themes/gobrain-faithful/dist/").join(import.meta.env.BASE_URL)} sizes="(max-width: 1024px) 100vw, 35vw" alt="Dziecko ćwiczy interaktywny trening słuchowy ITS GoBrain na tablecie" className="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async"/>
+                <img src={childTabletImg} srcSet={withBase(withBase("/wp-content/themes/gobrain-faithful/dist/img/child-tablet-fun-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/child-tablet-fun-1280w.webp 1280w"))} sizes="(max-width: 1024px) 100vw, 35vw" alt="Dziecko ćwiczy interaktywny trening słuchowy ITS GoBrain na tablecie" className="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async"/>
               </div>
               
               {/* Right side: Text details */}
@@ -702,42 +703,42 @@ export default function HomePage() {
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[
             {
-                src: "/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-1.webp",
+                src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-1.webp"),
                 alt: "GoBrain interaktywny trening słuchowy — ćwiczenie z ptakami na półkach",
                 badge: "Adaptacja w czasie rzeczywistym",
                 badgeColor: "bg-primary text-white",
                 caption: "Program automatycznie dopasowuje poziom trudności do możliwości dziecka",
             },
             {
-                src: "/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-2.webp",
+                src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-2.webp"),
                 alt: "GoBrain interaktywny trening słuchowy — zadanie z domkami i chłopcem",
                 badge: "Trening przez zabawę",
                 badgeColor: "bg-accent text-white",
                 caption: "Atrakcyjna grafika i nagrody motywują dziecko do systematycznego ćwiczenia",
             },
             {
-                src: "/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-3.png",
+                src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-3.png"),
                 alt: "GoBrain interaktywny trening słuchowy — ćwiczenie z krową i owcą",
                 badge: "Pamięć i koncentracja",
                 badgeColor: "bg-green-600 text-white",
                 caption: "Ćwiczenia rozwijają uwagę słuchową, pamięć i przetwarzanie bodźców",
             },
             {
-                src: "/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-4.webp",
+                src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-4.webp"),
                 alt: "GoBrain interaktywny trening słuchowy — zadanie z kulami na półkach w cyrku",
                 badge: "Dyskryminacja dźwięków",
                 badgeColor: "bg-blue-600 text-white",
                 caption: "Zadania z lokalizacją dźwięku uczą precyzyjnego rozróżniania bodźców słuchowych",
             },
             {
-                src: "/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-5.webp",
+                src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-5.webp"),
                 alt: "GoBrain interaktywny trening słuchowy — ćwiczenie z ptaszkiem przy zamkach",
                 badge: "Uwaga kierunkowa",
                 badgeColor: "bg-orange-500 text-white",
                 caption: "Dziecko uczy się skupiać uwagę słuchową w wybranym kierunku — kluczowa umiejętność szkolna",
             },
             {
-                src: "/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-6.png",
+                src: withBase("/wp-content/themes/gobrain-faithful/dist/screenshots/game-screenshot-6.png"),
                 alt: "GoBrain interaktywny trening słuchowy — wyniki Hall of Fame po treningu",
                 badge: "Śledzenie postępów",
                 badgeColor: "bg-purple-600 text-white",
@@ -793,7 +794,7 @@ export default function HomePage() {
               {/* Classroom photo */}
               <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="relative">
                 <div className="rounded-3xl overflow-hidden shadow-2xl">
-                  <img src={childrenClassroomImg} srcSet={"/wp-content/themes/gobrain-faithful/dist/img/children-classroom-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/children-classroom-1280w.webp 1280w".split("/wp-content/themes/gobrain-faithful/dist/").join(import.meta.env.BASE_URL)} sizes="(max-width: 1024px) 100vw, 50vw" alt="Dzieci uczą się z interaktywnym treningiem słuchowym GoBrain w klasie" className="w-full object-cover" loading="lazy" decoding="async"/>
+                  <img src={childrenClassroomImg} srcSet={withBase(withBase("/wp-content/themes/gobrain-faithful/dist/img/children-classroom-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/children-classroom-1280w.webp 1280w"))} sizes="(max-width: 1024px) 100vw, 50vw" alt="Dzieci uczą się z interaktywnym treningiem słuchowym GoBrain w klasie" className="w-full object-cover" loading="lazy" decoding="async"/>
                 </div>
                 <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }} className="absolute -top-5 -left-5 bg-background rounded-2xl border border-border shadow-xl p-4 flex items-center gap-3">
                   <span className="text-3xl">{cmsText("pages/HomePage.tsx", "6f80d72ab33a5c", "\uD83C\uDFC6")}</span>

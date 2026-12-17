@@ -2,6 +2,11 @@ import { Route } from "react-router-dom";
 import Layout from "@/components/Layout";
 import NotFound from "@/pages/not-found";
 import HomePage from "@/pages/HomePage";
+import ParentHomePage from "@/pages/ParentHomePage";
+import DecisionsPage from "@/pages/DecisionsPage";
+
+/** Strony porównawcze i pytania – tylko w podglądzie dla Anety. */
+const PREVIEW = import.meta.env.VITE_SHOW_DECISIONS === "1";
 import ItsPage from "@/pages/ItsPage";
 import StrefaTerapeutyPage from "@/pages/StrefaTerapeutyPage";
 import SzkoleniaPage from "@/pages/SzkoleniaPage";
@@ -22,7 +27,9 @@ import RegulaminAplikacjiPage from "@/pages/RegulaminAplikacjiPage";
 /** Jedna lista tras dla przeglądarki i prerenderu. Adresy = docelowe adresy na gobrain.pl. */
 export const appRoutes = (
   <Route element={<Layout />}>
-    <Route path="/" element={<HomePage />} />
+    <Route path="/" element={<ParentHomePage />} />
+    {PREVIEW && <Route path="/wersja-obecna" element={<HomePage />} />}
+    {PREVIEW && <Route path="/do-decyzji" element={<DecisionsPage />} />}
     <Route path="/its" element={<ItsPage />} />
     <Route path="/its-preschool" element={<ItsSchoolPage />} />
     <Route path="/strefa-terapeuty" element={<StrefaTerapeutyPage />} />

@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/asset";
 import { priceOf, fillPrices } from "@/config/prices";
 import { cmsText, cmsPrice, cmsOffer, cmsFaqs, cmsBlogSlug, cmsProgramSlug, cmsHref, cmsBlogBody, cmsProgramBody } from "@/wordpress-cms";
 import { motion, type Variants } from "framer-motion";
@@ -24,7 +25,7 @@ export default function KartaMowyPage() {
     return (<div className="min-h-screen bg-background font-sans pt-16">
       <SEO title="Karta Mowy – narzędzie diagnostyczne GoBrain" description="Karta Mowy GoBrain – sprawdź poziom rozwoju mowy swojego dziecka za pomocą bezpłatnego narzędzia diagnostycznego." canonical="/kartamowy"/>
       <Helmet>
-        <link rel="preload" as="image" href={"/wp-content/themes/gobrain-faithful/dist/img/therapist-child-1280w.webp".split("/wp-content/themes/gobrain-faithful/dist/").join(import.meta.env.BASE_URL)} imageSrcSet={"/wp-content/themes/gobrain-faithful/dist/img/therapist-child-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/therapist-child-1280w.webp 1280w".split("/wp-content/themes/gobrain-faithful/dist/").join(import.meta.env.BASE_URL)} imageSizes="100vw"/>
+        <link rel="preload" as="image" href={withBase(withBase("/wp-content/themes/gobrain-faithful/dist/img/therapist-child-1280w.webp"))} imageSrcSet={withBase(withBase("/wp-content/themes/gobrain-faithful/dist/img/therapist-child-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/therapist-child-1280w.webp 1280w"))} imageSizes="100vw"/>
         <script type="application/ld+json">{JSON.stringify({
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
@@ -57,7 +58,7 @@ export default function KartaMowyPage() {
       {/* Hero */}
       <section className="relative py-20 md:py-28 overflow-hidden bg-green-900 text-white">
         <div className="absolute inset-0">
-          <img src={therapistChildImg} srcSet={"/wp-content/themes/gobrain-faithful/dist/img/therapist-child-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/therapist-child-1280w.webp 1280w".split("/wp-content/themes/gobrain-faithful/dist/").join(import.meta.env.BASE_URL)} sizes="100vw" alt="Logopedka pracuje z dzieckiem korzystając z Karty Mowy GoBrain" className="w-full h-full object-cover opacity-60" style={{ objectPosition: "center 15%" }} fetchPriority="high" decoding="async"/>
+          <img src={therapistChildImg} srcSet={withBase(withBase("/wp-content/themes/gobrain-faithful/dist/img/therapist-child-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/therapist-child-1280w.webp 1280w"))} sizes="100vw" alt="Logopedka pracuje z dzieckiem korzystając z Karty Mowy GoBrain" className="w-full h-full object-cover opacity-60" style={{ objectPosition: "center 15%" }} fetchPriority="high" decoding="async"/>
           <div className="absolute inset-0 bg-gradient-to-r from-green-900/90 via-green-900/55 to-green-900/10"/>
         </div>
 

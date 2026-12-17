@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/asset";
 import { priceOf, fillPrices } from "@/config/prices";
 import { cmsText, cmsPrice, cmsOffer, cmsFaqs, cmsBlogSlug, cmsProgramSlug, cmsHref, cmsBlogBody, cmsProgramBody } from "@/wordpress-cms";
 import { motion, type Variants } from "framer-motion";
@@ -22,7 +23,7 @@ export default function ItsSchoolPage() {
     return (<div className="min-h-screen bg-background font-sans pt-16">
       <SEO title="ITS GoBrain dla szkół – trening słuchowy w edukacji" description="Wdraż ITS GoBrain w swojej szkole. Program treningu słuchowego wspierający uczniów z trudnościami w koncentracji, czytaniu i pisaniu." canonical="/its-preschool"/>
       <Helmet>
-        <link rel="preload" as="image" href={"/wp-content/themes/gobrain-faithful/dist/img/children-classroom-1280w.webp".split("/wp-content/themes/gobrain-faithful/dist/").join(import.meta.env.BASE_URL)} imageSrcSet={"/wp-content/themes/gobrain-faithful/dist/img/children-classroom-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/children-classroom-1280w.webp 1280w".split("/wp-content/themes/gobrain-faithful/dist/").join(import.meta.env.BASE_URL)} imageSizes="(max-width: 1024px) 100vw, 50vw"/>
+        <link rel="preload" as="image" href={withBase(withBase("/wp-content/themes/gobrain-faithful/dist/img/children-classroom-1280w.webp"))} imageSrcSet={withBase(withBase("/wp-content/themes/gobrain-faithful/dist/img/children-classroom-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/children-classroom-1280w.webp 1280w"))} imageSizes="(max-width: 1024px) 100vw, 50vw"/>
         <script type="application/ld+json">{JSON.stringify({
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
@@ -61,7 +62,7 @@ export default function ItsSchoolPage() {
       <section className="relative min-h-[620px] lg:min-h-[720px] flex items-center overflow-hidden bg-slate-950 text-white">
         {/* DUŻE ZDJĘCIE W TLE */}
         <div className="absolute inset-0 z-0">
-          <img src={childrenClassroomImg} srcSet={"/wp-content/themes/gobrain-faithful/dist/img/children-classroom-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/children-classroom-1280w.webp 1280w".split("/wp-content/themes/gobrain-faithful/dist/").join(import.meta.env.BASE_URL)} sizes="100vw" alt="Dzieci w klasie szkolnej korzystają z programu ITS GoBrain Pre & School — trening słuchowy w placówce" className="w-full h-full object-cover object-center lg:object-[center_35%] scale-105" fetchPriority="high" decoding="async"/>
+          <img src={childrenClassroomImg} srcSet={withBase(withBase("/wp-content/themes/gobrain-faithful/dist/img/children-classroom-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/children-classroom-1280w.webp 1280w"))} sizes="100vw" alt="Dzieci w klasie szkolnej korzystają z programu ITS GoBrain Pre & School — trening słuchowy w placówce" className="w-full h-full object-cover object-center lg:object-[center_35%] scale-105" fetchPriority="high" decoding="async"/>
           {/* Wielowarstwowy gradient overlay */}
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/85 to-teal-950/45 lg:from-slate-950/95 lg:via-slate-950/75 lg:to-transparent"/>
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-black/40"/>

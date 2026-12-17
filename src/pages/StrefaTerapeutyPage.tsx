@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/asset";
 import { priceOf, fillPrices } from "@/config/prices";
 import { cmsText, cmsPrice, cmsOffer, cmsFaqs, cmsBlogSlug, cmsProgramSlug, cmsHref, cmsBlogBody, cmsProgramBody } from "@/wordpress-cms";
 import { motion, type Variants, useInView } from "framer-motion";
@@ -84,7 +85,7 @@ export default function StrefaTerapeutyPage() {
     return (<div className="min-h-screen bg-background flex flex-col font-sans">
       <SEO title="Strefa Terapeuty – ITS GoBrain dla specjalistów" description="ITS GoBrain w gabinecie terapeutycznym. Narzędzie dla logopedów, pedagogów i terapeutów SI. Panel zarządzania, raporty postępów, wsparcie merytoryczne." canonical="/strefa-terapeuty"/>
       <Helmet>
-        <link rel="preload" as="image" href={"/wp-content/themes/gobrain-faithful/dist/img/therapist-portrait-hero-1280w.webp".split("/wp-content/themes/gobrain-faithful/dist/").join(import.meta.env.BASE_URL)} imageSrcSet={"/wp-content/themes/gobrain-faithful/dist/img/therapist-portrait-hero-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/therapist-portrait-hero-1280w.webp 1280w".split("/wp-content/themes/gobrain-faithful/dist/").join(import.meta.env.BASE_URL)} imageSizes="100vw"/>
+        <link rel="preload" as="image" href={withBase(withBase("/wp-content/themes/gobrain-faithful/dist/img/therapist-portrait-hero-1280w.webp"))} imageSrcSet={withBase(withBase("/wp-content/themes/gobrain-faithful/dist/img/therapist-portrait-hero-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/therapist-portrait-hero-1280w.webp 1280w"))} imageSizes="100vw"/>
         <script type="application/ld+json">{JSON.stringify({
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
@@ -118,7 +119,7 @@ export default function StrefaTerapeutyPage() {
         {/* ─── HERO ─── */}
         <section className="relative py-20 md:py-28 overflow-hidden bg-primary text-white">
           <div className="absolute inset-0">
-            <img src={therapistPortraitHeroImg} srcSet={"/wp-content/themes/gobrain-faithful/dist/img/therapist-portrait-hero-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/therapist-portrait-hero-1280w.webp 1280w".split("/wp-content/themes/gobrain-faithful/dist/").join(import.meta.env.BASE_URL)} sizes="100vw" alt="Terapeutka logopedka pracuje z platformą interaktywnego treningu słuchowego GoBrain" className="w-full h-full object-cover opacity-60" style={{ objectPosition: "100% 15%" }} fetchPriority="high" decoding="async"/>
+            <img src={therapistPortraitHeroImg} srcSet={withBase(withBase("/wp-content/themes/gobrain-faithful/dist/img/therapist-portrait-hero-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/therapist-portrait-hero-1280w.webp 1280w"))} sizes="100vw" alt="Terapeutka logopedka pracuje z platformą interaktywnego treningu słuchowego GoBrain" className="w-full h-full object-cover opacity-60" style={{ objectPosition: "100% 15%" }} fetchPriority="high" decoding="async"/>
             <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/40 to-primary/10"/>
           </div>
 
@@ -192,7 +193,7 @@ export default function StrefaTerapeutyPage() {
             </motion.div>
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="rounded-3xl overflow-hidden shadow-2xl bg-black">
               <video ref={videoRef} loop playsInline autoPlay muted className="w-full" style={{ maxHeight: "560px", transform: "scale(1.08)", transformOrigin: "center center" }}>
-                <source src={"/wp-content/themes/gobrain-faithful/dist/platforma-terapeuta.mp4".split("/wp-content/themes/gobrain-faithful/dist/").join(import.meta.env.BASE_URL)} type="video/mp4"/>{cmsText("pages/StrefaTerapeutyPage.tsx", "0750a6feb60ca8", "Twoja przegl\u0105darka nie obs\u0142uguje odtwarzacza wideo.")}</video>
+                <source src={withBase(withBase("/wp-content/themes/gobrain-faithful/dist/platforma-terapeuta.mp4"))} type="video/mp4"/>{cmsText("pages/StrefaTerapeutyPage.tsx", "0750a6feb60ca8", "Twoja przegl\u0105darka nie obs\u0142uguje odtwarzacza wideo.")}</video>
             </motion.div>
           </div>
         </section>
@@ -351,7 +352,7 @@ export default function StrefaTerapeutyPage() {
               <div className="lg:col-span-2 space-y-5">
                 <motion.div initial={{ opacity: 0, scale: 0.92 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="relative">
                   <div className="rounded-3xl overflow-hidden shadow-2xl">
-                    <img src={therapistOfficeImg} srcSet={"/wp-content/themes/gobrain-faithful/dist/img/therapist-office-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/therapist-office-1280w.webp 1280w".split("/wp-content/themes/gobrain-faithful/dist/").join(import.meta.env.BASE_URL)} sizes="(max-width: 768px) 100vw, 50vw" alt="Terapeutka logopedka przy biurku z platformą interaktywnego treningu słuchowego GoBrain" className="w-full object-cover" loading="lazy" decoding="async"/>
+                    <img src={therapistOfficeImg} srcSet={withBase(withBase("/wp-content/themes/gobrain-faithful/dist/img/therapist-office-640w.webp 640w, /wp-content/themes/gobrain-faithful/dist/img/therapist-office-1280w.webp 1280w"))} sizes="(max-width: 768px) 100vw, 50vw" alt="Terapeutka logopedka przy biurku z platformą interaktywnego treningu słuchowego GoBrain" className="w-full object-cover" loading="lazy" decoding="async"/>
                   </div>
                   <motion.div animate={{ y: [0, -6, 0] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }} className="absolute -bottom-4 -left-4 bg-background rounded-2xl border border-border shadow-xl p-3 flex items-center gap-3">
                     <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center">
