@@ -212,6 +212,11 @@ async function main() {
   // GitHub Pages: nieznane adresy → strona 404 z tym samym wyglądem
   const nf = render("/__nie-ma-takiej-strony__");
   fs.writeFileSync(path.join(DIST_PUBLIC, "404.html"), inject(template, nf.html, nf.head), "utf8");
-  console.log(`Prerender: ${n} stron + 404.html`);
+  // Mapa witryny: tylko adresy docelowe gobrain.pl (ze starymi ścieżkami), bez stron podglądu.
+  const today = new Date().toISOString().slice(0, 10);
+  const urls = appPaths.filter((p) => !["/wersja-obecna", "/do-decyzji"].includes(p))
+    .map((p) => `  <url><loc>https://gobrain.pl${p === "/" ? "/" : p + "/"}</loc><lastmod>${today}</lastmod></url>`).join("\n");
+  fs.writeFileSync(path.join(DIST_PUBLIC, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, "utf8");
+  console.log(`Prerender: ${n} stron + 404.html + sitemap.xml`);
 }
 main().catch((err) => { console.error("Prerender failed:", err); process.exit(1); });
