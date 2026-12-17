@@ -1,6 +1,6 @@
-// „Opowieść przy przewijaniu”: po lewej przyklejona scena z animowaną ilustracją,
-// po prawej kolejne zalety. Scena zmienia się na tę, która jest akurat czytana.
-// Na telefonie każda zaleta ma swoją scenę nad tekstem. Przy „ogranicz ruch” sceny stoją.
+// Zalety z animowaną sceną: po lewej scena, po prawej lista (akordeon). Zalety przełączają się
+// same co kilka sekund (pauza po najechaniu myszą) albo po kliknięciu. Bez długiego przewijania.
+// Na telefonie scena jest nad listą. Przy „ogranicz ruch” nic nie przełącza się samo.
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { Bird, Car, Cat, CheckCircle2, Dog, Ear, Eye, Frown, Headphones, Heart, Meh, Music, Smile, Star, Trophy, Volume2, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -214,62 +214,73 @@ function Stage({ index, accent, active, caption, className = "" }: { index: numb
   );
 }
 
-function StoryRow({ item, index, onActive }: { item: StoryItem; index: number; onActive: (i: number) => void }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const centered = useInView(ref, { margin: "-45% 0px -45% 0px" });
-  const visible = useInView(ref, { margin: "-10% 0px -10% 0px" });
-  useEffect(() => { if (centered) onActive(index); }, [centered, index, onActive]);
-  const c = ACC[accentOf(item.color)];
-  const Icon = item.icon;
-  return (
-    <div ref={ref} className="lg:flex lg:min-h-[70vh] lg:items-center">
-      <div className="w-full">
-        {/* telefon / tablet: scena nad tekstem */}
-        <Stage index={index} accent={accentOf(item.color)} active={visible} caption={item.bullets[CAPTION[index]]} className="mb-6 h-96 lg:hidden" />
-        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.7, ease: EASE }}>
-          <div className="mb-4 flex items-center gap-3">
-            <span className="mix-display text-5xl leading-none text-orange-500">{String(index + 1).padStart(2, "0")}</span>
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl text-white" style={{ background: `linear-gradient(140deg, ${c.a}, ${c.b})` }}><Icon className="h-5 w-5" /></span>
-          </div>
-          <h3 className="mix-display mb-5 text-3xl leading-tight text-[#0a1a3a] md:text-[2.4rem]">{item.title}</h3>
-          <ul className="flex flex-col gap-3">
-            {item.bullets.map((b, j) => (
-              <motion.li key={j} initial={{ opacity: 0, x: -14 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.15 + j * 0.1, ease: EASE }} className="flex items-start gap-3 text-base leading-snug text-muted-foreground md:text-lg">
-                <CheckCircle2 className={`mt-1 h-5 w-5 shrink-0 ${c.text}`} />
-                <span>{b}</span>
-              </motion.li>
-            ))}
-          </ul>
-        </motion.div>
-      </div>
-    </div>
-  );
-}
+const STEP_MS = 7000;
 
 export default function FeatureStory({ items }: { items: StoryItem[] }) {
   const [active, setActive] = useState(0);
-  const setA = useRef((i: number) => setActive(i)).current;
+  const [paused, setPaused] = useState(false);
+  const reduce = useReducedMotion();
+  const boxRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(boxRef, { margin: "-15% 0px -15% 0px" });
+  // samo przełącza się tylko na szerokim ekranie (na telefonie tekst skakałby pod palcem)
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const on = () => setWide(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  const running = wide && inView && !paused && !reduce;
+  // automatyczne przejście do kolejnej zalety
+  useEffect(() => {
+    if (!running) return;
+    const id = window.setTimeout(() => setActive((a) => (a + 1) % items.length), STEP_MS);
+    return () => window.clearTimeout(id);
+  }, [active, running, items.length]);
   const accent = accentOf(items[active]?.color ?? "");
   return (
-    <div className="grid gap-16 lg:grid-cols-2 lg:gap-16">
-      {/* przyklejona scena (komputer) */}
-      <div className="relative hidden lg:block">
-        <div className="sticky top-28">
-          <div className="relative h-[520px]">
-            <AnimatePresence mode="wait">
-              <motion.div key={active} className="absolute inset-0" initial={{ opacity: 0, scale: 0.94, rotate: -1.5 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} exit={{ opacity: 0, scale: 0.96, rotate: 1.5 }} transition={{ duration: 0.5, ease: EASE }}>
-                <Stage index={active} accent={accent} active caption={items[active]?.bullets[CAPTION[active]]} className="h-full" />
-              </motion.div>
-            </AnimatePresence>
-          </div>
-          {/* postęp: kropki */}
-          <div className="mt-5 flex justify-center gap-2">
-            {items.map((_, i) => <span key={i} className={`h-2 rounded-full transition-all duration-500 ${i === active ? "w-8 bg-orange-500" : "w-2 bg-[#0a1a3a]/20"}`} />)}
-          </div>
+    <div ref={boxRef} className="grid items-center gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-14" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      {/* scena */}
+      <div className="relative">
+        <div className="relative h-96 sm:h-[440px] lg:h-[520px]">
+          <AnimatePresence mode="wait">
+            <motion.div key={active} className="absolute inset-0" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.98 }} transition={{ duration: 0.45, ease: EASE }}>
+              <Stage index={active} accent={accent} active={inView} caption={items[active]?.bullets[CAPTION[active]]} className="h-full" />
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
-      <div className="flex flex-col gap-16 lg:gap-0">
-        {items.map((it, i) => <StoryRow key={i} item={it} index={i} onActive={setA} />)}
+      {/* lista zalet – kliknij, by zobaczyć; same przechodzą co kilka sekund */}
+      <div className="flex flex-col gap-3">
+        {items.map((it, i) => {
+          const open = i === active;
+          const c = ACC[accentOf(it.color)];
+          const Icon = it.icon;
+          return (
+            <div key={i} className={`overflow-hidden rounded-3xl border transition-colors duration-300 ${open ? "border-[#e9dfcc] bg-white shadow-[0_18px_40px_-24px_rgba(10,26,58,.35)]" : "border-transparent bg-white/0 hover:bg-white/60"}`}>
+              <button type="button" onClick={() => setActive(i)} aria-expanded={open} className="flex w-full items-center gap-4 px-5 py-4 text-left">
+                <span className={`mix-display w-10 shrink-0 text-3xl leading-none ${open ? "text-orange-500" : "text-[#0a1a3a]/30"}`}>{String(i + 1).padStart(2, "0")}</span>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: `linear-gradient(140deg, ${c.a}, ${c.b})`, opacity: open ? 1 : 0.55 }}><Icon className="h-5 w-5" /></span>
+                <h3 className={`mix-display text-2xl leading-tight md:text-[1.75rem] ${open ? "text-[#0a1a3a]" : "text-[#0a1a3a]/60"}`}>{it.title}</h3>
+              </button>
+                  <motion.div className="overflow-hidden" initial={false} animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }} transition={{ duration: 0.4, ease: EASE }} aria-hidden={!open} style={open ? undefined : { height: 0, opacity: 0 }}>
+                    <ul className="flex flex-col gap-2.5 px-5 pb-5 pl-[4.75rem]">
+                      {it.bullets.map((b, j) => (
+                        <li key={j} className="flex items-start gap-3 text-base leading-snug text-muted-foreground">
+                          <CheckCircle2 className={`mt-0.5 h-5 w-5 shrink-0 ${c.text}`} />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    {/* pasek czasu do następnej zalety */}
+                    <div className="hidden h-1 bg-[#0a1a3a]/5 lg:block">
+                      {open && <motion.div key={`${active}-${running}`} className="h-full bg-orange-500" initial={{ width: "0%" }} animate={{ width: running ? "100%" : "0%" }} transition={{ duration: running ? STEP_MS / 1000 : 0.2, ease: "linear" }} />}
+                    </div>
+                  </motion.div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
