@@ -79,8 +79,8 @@
 
   --background: 0 0% 100%;
   --foreground: 220 13% 9%;
-  --border: 214 13% 90%;
-  --card: 210 20% 98%;
+  --border: 216 22% 90%;
+  --card: 216 33% 98%;
   --card-foreground: 220 13% 9%;
   --card-border: 214 13% 90%;
   
@@ -103,8 +103,8 @@
   --secondary: 220 9% 46%;
   --secondary-foreground: 0 0% 100%;
   
-  --muted: 220 9% 46%;
-  --muted-foreground: 220 13% 9%;
+  --muted: 216 25% 95%;
+  --muted-foreground: 218 15% 38%;
   
   --accent: 152 100% 33%;
   --accent-foreground: 0 0% 100%;
@@ -123,16 +123,16 @@
   --app-font-sans: 'Inter', sans-serif;
   --app-font-serif: Georgia, serif;
   --app-font-mono: Menlo, monospace;
-  --radius: 0.75rem;
+  --radius: 1rem;
 
-  --shadow-2xs: 0px 2px 0px 0px hsl(211 100% 40% / 0.05);
-  --shadow-xs: 0px 2px 0px 0px hsl(211 100% 40% / 0.05);
-  --shadow-sm: 0px 2px 0px 0px hsl(211 100% 40% / 0.05), 0px 1px 2px -1px hsl(211 100% 40% / 0.05);
-  --shadow: 0px 2px 0px 0px hsl(211 100% 40% / 0.05), 0px 1px 2px -1px hsl(211 100% 40% / 0.05);
-  --shadow-md: 0px 2px 0px 0px hsl(211 100% 40% / 0.05), 0px 2px 4px -1px hsl(211 100% 40% / 0.05);
-  --shadow-lg: 0px 2px 0px 0px hsl(211 100% 40% / 0.05), 0px 4px 6px -1px hsl(211 100% 40% / 0.05);
-  --shadow-xl: 0px 2px 0px 0px hsl(211 100% 40% / 0.05), 0px 8px 10px -1px hsl(211 100% 40% / 0.05);
-  --shadow-2xl: 0px 2px 0px 0px hsl(211 100% 40% / 0.05);
+  --shadow-2xs: 0 1px 2px hsl(222 47% 11% / 0.04);
+  --shadow-xs: 0 1px 2px hsl(222 47% 11% / 0.05);
+  --shadow-sm: 0 1px 2px hsl(222 47% 11% / 0.04), 0 2px 6px -2px hsl(222 47% 11% / 0.06);
+  --shadow: 0 1px 3px hsl(222 47% 11% / 0.05), 0 4px 12px -4px hsl(222 47% 11% / 0.08);
+  --shadow-md: 0 2px 4px hsl(222 47% 11% / 0.04), 0 8px 20px -6px hsl(222 47% 11% / 0.10);
+  --shadow-lg: 0 2px 6px hsl(222 47% 11% / 0.04), 0 16px 36px -12px hsl(222 47% 11% / 0.14);
+  --shadow-xl: 0 4px 10px hsl(222 47% 11% / 0.04), 0 24px 48px -16px hsl(222 47% 11% / 0.18);
+  --shadow-2xl: 0 8px 16px hsl(222 47% 11% / 0.05), 0 36px 72px -20px hsl(222 47% 11% / 0.25);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 
@@ -311,4 +311,60 @@ html, body { overflow-x: clip; }
 .marquee-track:hover, .marquee-track:focus-within { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ── Nowoczesna warstwa wyglądu (wspólna dla wszystkich stron) ─────────── */
+:root {
+  --gb-ease: cubic-bezier(.22,1,.36,1);
+  --gb-navy: #0a1a3a;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { font-feature-settings: "cv11", "ss01"; text-rendering: optimizeLegibility; }
+h1, h2, h3 { text-wrap: balance; }
+h1, h2 { letter-spacing: -0.025em; }
+p { text-wrap: pretty; }
+main h2.text-3xl, main h2.text-4xl { line-height: 1.12; }
+::selection { background: hsl(211 100% 40% / .18); }
+
+/* Etykieta nad nagłówkiem: zamiast „pigułki” spokojny napis z kreską. */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .55rem;
+  font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: hsl(var(--primary)); margin-bottom: 1rem;
+}
+.eyebrow svg { width: 1rem; height: 1rem; }
+.eyebrow::before { content: ""; width: 1.75rem; height: 2px; border-radius: 2px; background: currentColor; opacity: .55; }
+.eyebrow-light { color: #fdba74; }
+.text-center > .eyebrow, .eyebrow.mx-auto { justify-content: center; }
+
+/* Delikatne tło sekcji z poświatą */
+.bg-glow { position: relative; isolation: isolate; }
+.bg-glow::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40rem 24rem at 12% 0%, hsl(211 100% 60% / .08), transparent 70%),
+    radial-gradient(36rem 22rem at 92% 100%, hsl(25 95% 60% / .07), transparent 70%);
+}
+.bg-navy { background: radial-gradient(80rem 40rem at 80% -10%, #1d4ed8 0%, transparent 55%), radial-gradient(50rem 30rem at -10% 110%, #0e7490 0%, transparent 60%), var(--gb-navy); }
+.grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* Karty: uniesienie przy najechaniu */
+.lift { transition: transform .45s var(--gb-ease), box-shadow .45s var(--gb-ease), border-color .3s; }
+.lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-xl); }
+
+/* Przewijany pasek (telefon) */
+.rail { display: grid; grid-auto-flow: column; grid-auto-columns: 82%; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: .25rem; overscroll-behavior-x: contain; }
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { scroll-snap-align: start; }
+@media (min-width: 768px) { .rail { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(3, minmax(0,1fr)); overflow: visible; } }
+
+/* Przyciski: płynniejsze */
+[data-slot="button"], button, a { -webkit-tap-highlight-color: transparent; }
+
+/* Akordeony i details – płynne strzałki */
+details > summary { transition: color .2s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .lift:hover { transform: none; }
 }

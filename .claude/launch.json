@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "podglad", "runtimeExecutable": "npm", "runtimeArgs": ["run", "preview", "--", "--port", "4317", "--strictPort", "--base", "/gobrain-podglad/"], "port": 4317 }
+  ]
+}

@@ -4,7 +4,7 @@ import { Star, MessageSquare } from "lucide-react";
 import { motion, type Variants } from "framer-motion";
 const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
 };
 export interface Review {
     name: string;
@@ -51,7 +51,7 @@ function ReviewCard({ review }: {
 }) {
     const initials = review.name.split(" ").map((n) => n[0]).join("").slice(0, 2);
     const hue = review.name.charCodeAt(0) * 7 % 360;
-    return (<div className="flex-shrink-0 w-80 bg-white border border-gray-100 rounded-2xl p-5 shadow-sm flex flex-col gap-3 select-none">
+    return (<div className="flex-shrink-0 w-80 bg-slate-50 ring-1 ring-slate-200/70 rounded-3xl p-6 transition-colors hover:bg-white hover:shadow-lg flex flex-col gap-3 select-none">
       <div className="flex items-start justify-between gap-2">
         <StarRating rating={review.rating}/>
         
@@ -94,14 +94,14 @@ interface ReviewsCarouselProps {
     showBadge?: boolean;
 }
 export default function ReviewsCarousel({ title = "Co mówią rodzice i terapeuci?", subtitle = "Ponad 5 000 zadowolonych rodzin i setek terapeutów w całej Polsce.", showBadge = true, }: ReviewsCarouselProps) {
-    return (<section className="py-20 bg-[#f7f9fc] border-y border-gray-100 overflow-hidden">
+    return (<section className="py-24 md:py-32 bg-white overflow-hidden">
       <div className="container mx-auto px-4 mb-10">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center">
-          {showBadge && (<div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-50 border border-yellow-200 text-yellow-700 text-sm font-medium mb-4">
+          {showBadge && (<div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 ring-1 ring-amber-200 text-amber-800 text-sm font-bold mb-5">
               <Star className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"/>
               4.9 / 5.0
             </div>)}
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+          <h2 className="text-3xl md:text-[2.75rem] font-extrabold tracking-tight text-gray-900 mb-4">
             {title}
           </h2>
           <p className="text-lg text-gray-500 max-w-xl mx-auto">{subtitle}</p>
