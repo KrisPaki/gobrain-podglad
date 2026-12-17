@@ -19,7 +19,7 @@ import productTerapeutaImg from "@/assets/product-terapeuta.webp";
 import heroGobrainVideo from "@/assets/hero-gobrain.mp4";
 import heroPoster from "@/assets/hero-video-poster.jpg";
 import heroPoster2 from "@/assets/hero-video-poster-2.jpg";
-import { VideoCard, CountUp, Expandable, Reveal, EASE, fadeUp, stagger } from "@/components/site/motion";
+import { VideoCard, CountUp, Expandable, Reveal, Tilt, EASE, fadeUp, stagger } from "@/components/site/motion";
 import AdaptationDiagram from "@/components/site/AdaptationDiagram";
 import szkoleniaHeaderImg from "@/assets/aneta-pakiela.jpg";
 import { AuroraBackground } from "@/components/ui/aurora-background";
@@ -458,43 +458,43 @@ export default function HomePage() {
               </Reveal>
             </div>
 
-            <motion.ol initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-60px" }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
+            <motion.ol initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-60px" }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {/* 1: Bez frustracji */}
-              <motion.li variants={fadeInUp} className="relative border-t border-[#0a1a3a]/15 pt-6">
-                <div className="flex items-baseline justify-between mb-4">
-                  <span className="text-xs font-bold tracking-[0.14em] text-slate-400">01</span>
+              <motion.li variants={fadeInUp} className="relative"><Tilt className="h-full rounded-[28px] bg-white p-6 md:p-7 ring-1 ring-[#e9dfcc] shadow-[0_24px_50px_-30px_rgba(10,26,58,.4)]">
+                <div className="flex items-center justify-between mb-5 [transform:translateZ(30px)]">
+                  <span className="mix-display text-5xl leading-none text-orange-500">01</span>
                   <span className="text-4xl font-black text-primary tracking-tight">{cmsText("pages/HomePage.tsx", "7fb1301379d11a", "100%")}</span>
                 </div>
                 <h3 className="text-xl font-bold text-foreground mb-2">{cmsText("pages/HomePage.tsx", "bd2d6339d846dc", "Bez frustracji")}</h3>
                 <p className="text-[15px] text-muted-foreground leading-relaxed">{cmsText("pages/HomePage.tsx", "321dac24248ae7", "Program sam rozpoznaje, kiedy dziecku jest za trudno lub za łatwo, i dostosowuje zadania na bieżąco. Dziecko nie musi wołać rodzica — radzi sobie samo.")}</p>
-              </motion.li>
+              </Tilt></motion.li>
 
               {/* 2: Skuteczny tam, gdzie inne zawodzą */}
-              <motion.li variants={fadeInUp} className="relative border-t border-[#0a1a3a]/15 pt-6">
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-bold tracking-[0.14em] text-slate-400">02</span>
+              <motion.li variants={fadeInUp} className="relative"><Tilt className="h-full rounded-[28px] bg-white p-6 md:p-7 ring-1 ring-[#e9dfcc] shadow-[0_24px_50px_-30px_rgba(10,26,58,.4)]">
+                <div className="flex items-center justify-between mb-5 [transform:translateZ(30px)]">
+                  <span className="mix-display text-5xl leading-none text-orange-500">02</span>
                   <span className="inline-flex items-center gap-2 rounded-full bg-primary/[0.07] px-3 py-1 text-xs font-semibold text-primary"><span className="h-1.5 w-1.5 rounded-full bg-primary"/>{cmsText("pages/HomePage.tsx", "6f3a6654172339", "Motywacja")} · {cmsText("pages/HomePage.tsx", "27a7a54d7d72d4", "92% skupienia")}</span>
                 </div>
                 <h3 className="text-xl font-bold text-foreground mb-2">{cmsText("pages/HomePage.tsx", "174f520ef38377", "Skuteczny tam, gdzie inne zawodzą")}</h3>
                 <p className="text-[15px] text-muted-foreground leading-relaxed">{cmsText("pages/HomePage.tsx", "49794a99b3e273", "Działa nawet przy braku motywacji dziecka — nie wymaga, żeby rodzic stale nadzorował i zaznaczał odpowiedzi za dziecko.")}</p>
-              </motion.li>
+              </Tilt></motion.li>
 
               {/* 3: Unikalne podejście */}
-              <motion.li variants={fadeInUp} className="relative border-t border-[#0a1a3a]/15 pt-6">
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-bold tracking-[0.14em] text-slate-400">03</span>
+              <motion.li variants={fadeInUp} className="relative"><Tilt className="h-full rounded-[28px] bg-white p-6 md:p-7 ring-1 ring-[#e9dfcc] shadow-[0_24px_50px_-30px_rgba(10,26,58,.4)]">
+                <div className="flex items-center justify-between mb-5 [transform:translateZ(30px)]">
+                  <span className="mix-display text-5xl leading-none text-orange-500">03</span>
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/[0.07] text-primary"><Shield className="h-5 w-5" strokeWidth={1.75}/></span>
                 </div>
                 <h3 className="text-xl font-bold text-foreground mb-2">{cmsText("pages/HomePage.tsx", "22c31d6e460e95", "Unikalne podejście")}</h3>
                 <p className="text-[15px] text-muted-foreground leading-relaxed">{cmsText("pages/HomePage.tsx", "bc7c3855a19e25", "Zaczynamy od prostszego łączenia patrzenia ze słuchaniem. Wizualne podpowiedzi z czasem stopniowo zanikają, stymulując sam słuch.")}</p>
-              </motion.li>
+              </Tilt></motion.li>
 
               {/* 4: Trening jak gra */}
-              <motion.li variants={fadeInUp} className="relative border-t border-[#0a1a3a]/15 pt-6 md:col-span-2 lg:col-span-3">
+              <motion.li variants={fadeInUp} className="relative md:col-span-2 lg:col-span-3"><Tilt max={3} className="h-full rounded-[28px] bg-white p-6 md:p-7 ring-1 ring-[#e9dfcc] shadow-[0_24px_50px_-30px_rgba(10,26,58,.4)]">
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
                   <div className="lg:col-span-5">
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="text-xs font-bold tracking-[0.14em] text-slate-400">04</span>
+                    <div className="flex items-center justify-between mb-5 [transform:translateZ(30px)]">
+                      <span className="mix-display text-5xl leading-none text-orange-500">04</span>
                       <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/[0.07] text-primary"><Gamepad2 className="h-5 w-5" strokeWidth={1.75}/></span>
                     </div>
                     <h3 className="text-xl font-bold text-foreground mb-2">{cmsText("pages/HomePage.tsx", "5d33d364df820a", "Trening jak gra")}</h3>
@@ -524,7 +524,7 @@ export default function HomePage() {
                     </div>
                   </div>
                 </div>
-              </motion.li>
+              </Tilt></motion.li>
             </motion.ol>
           </div>
         </section>

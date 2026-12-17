@@ -1,6 +1,6 @@
 // Wspólne animacje i klocki wyglądu. Jedno tempo i jedna krzywa ruchu na wszystkich stronach.
 // Ruch wyłącza się sam przy „ogranicz ruch” w systemie (MotionConfig reducedMotion="user" w App.tsx).
-import { motion, useInView, useReducedMotion, animate, AnimatePresence, type Variants } from "framer-motion";
+import { motion, useInView, useReducedMotion, useMotionValue, useSpring, animate, AnimatePresence, type Variants } from "framer-motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Play, ChevronDown } from "lucide-react";
 
@@ -155,4 +155,28 @@ export function ScrollProgress() {
     return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf); };
   }, []);
   return <div aria-hidden="true" className="absolute bottom-0 left-0 h-[2px] origin-left bg-gradient-to-r from-primary via-sky-400 to-orange-400" style={{ width: "100%", transform: `scaleX(${p})` }} />;
+}
+
+/** Karta, która lekko obraca się w 3D za kursorem. Dzieci z [transform:translateZ(..)] „wychodzą” z karty. */
+export function Tilt({ children, className = "", max = 8 }: { children: ReactNode; className?: string; max?: number }) {
+  const reduce = useReducedMotion();
+  const rx = useMotionValue(0), ry = useMotionValue(0);
+  const srx = useSpring(rx, { stiffness: 160, damping: 16 }), sry = useSpring(ry, { stiffness: 160, damping: 16 });
+  return (
+    <div style={{ perspective: 900 }} className="h-full">
+      <motion.div
+        onPointerMove={(e) => {
+          if (reduce || e.pointerType !== "mouse") return;
+          const r = e.currentTarget.getBoundingClientRect();
+          ry.set(((e.clientX - r.left) / r.width - 0.5) * max * 2);
+          rx.set(-((e.clientY - r.top) / r.height - 0.5) * max * 2);
+        }}
+        onPointerLeave={() => { rx.set(0); ry.set(0); }}
+        style={{ rotateX: srx, rotateY: sry, transformStyle: "preserve-3d" }}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
 }
